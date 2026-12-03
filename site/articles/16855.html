@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cisco、セキュリティパッチのギャップを埋めるShirudoを発表 - THE ELEC、韓国電子産業メディア — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">Cisco、セキュリティパッチのギャップを埋めるShirudoを発表 - THE ELEC、韓国電子産業メディア</h1>
+  <div class="r-orig">Cisco Unveils Shirudo to Bridge Security Patch Gaps - THE ELEC, Korea Electronics Industry Media</div>
+  <div class="r-meta"><span class="site">Cisco 発表</span><span>2026-12-03 21:00</span><span>発表</span></div>
+  <article class="r-body">
+<p>Cisco は OpenAI と提携し、セキュリティパッチが利用可能になる前にシステムを保護するよう設計されたオープンソースの人工知能（AI）サイバー防御ツール「Shirudo」を発表した。日本語で盾を意味する言葉にちなんで名付けられた Shirudo は、AI エージェントを用いて脆弱性固有の防御コードを生成し、業務を妨げることなく動作できるかどうかを自律的にテストする。対象範囲は Cisco 製品にとどまらず、より広い Linux エコシステムに及ぶ。</p>
+<p>Cisco は現地時間 11月23日、OpenAI のフロンティア AI 研究と自社のインフラおよびセキュリティ技術を組み合わせて Shirudo を開発したと述べた。</p>
+<p>サイバーセキュリティ業界によると、セキュリティパッチの展開には通常 7日から30日かかり、その間、組織は攻撃の可能性にさらされる。金融機関、医療提供者、通信ネットワーク事業者など、事業継続が重要な組織では、システムをオフラインにすることも難しい。</p>
+<p>AI の進歩により、攻撃者はパッチが利用可能になる前だけでなく、公開される前にさえ脆弱性を悪用できるようになってきている。AWS の脅威インテリジェンスチームは 10月、PHP のリモートコード実行の脆弱性である PHP2Shell を悪用する試みを、公開の4日前に検知したと述べた。Cloudflare の CEO である Matthew Prince も、正式な公開に先立つ10時間に、同社のネットワーク全体で数千件の攻撃の試みが観測されたと述べた。その数は公開から45分以内に数万件に、2時間以内に数十万件に増加した。</p>
+<p>このセキュリティ上の空白を埋めるために、従来は仮想パッチが使われてきた。Cisco は Live Protect を提供しており、これはシステムの再起動を必要とせずに、同社のネットワークおよびインフラ製品の脆弱性を悪用しようとする試みをブロックする。ただし、Live Protect は Cisco 製品のみに対応しているのに対し、Shirudo は Linux 環境全般に向けた基盤的なセキュリティフレームワークとして設計されている。</p>
+<p>両技術は AI エージェントの役割においても異なる。Live Protect は事前に分析された対策を適用するのに対し、Shirudo では AI エージェントが脆弱性を特定し、シールドと呼ばれるカスタマイズされた防御コードを生成する。Shirudo はまた、オペレーティングシステム（OS）カーネル内でプログラムを安全に実行できる extended Berkeley Packet Filter（eBPF）を組み込んでおり、サービスを中断することなくセキュリティ機能を追加できる。</p>
+<p>OpenAI と Cisco は Shirudo を用いて、Java4Shell 脆弱性に対する防御をテストした。OpenAI のコード生成ツール Codex を使い、両社は Java の Base64 デコーダーに入力検証を組み込んだシールドを作成し、稼働中の Elasticsearch プロセスに展開した。このシールドは、脆弱性の悪用が試みられた際に悪意ある入力を拒否し、Elasticsearch サービスを再起動することなく攻撃をブロックした。</p>
+<p>Cisco は Shirudo のソースコードを BSD 2-Clause ライセンスの下で GitHub に公開した。</p>
+<p>「フロンティア AI の出現により、脆弱性が公開から数時間以内に武器化される、マシンスピードの攻撃の時代が到来した」と Cisco の関係者は述べた。「グローバルなインターネットと企業サービスを支える Linux インフラを保護するには、単一の企業の技術だけでは足りない。防御能力はエコシステム全体で強化されなければならない。」</p>
+<p>Shirudo の登場は、仮想パッチなどの一時的な防御技術に課金しているサイバーセキュリティベンダーに圧力をかける可能性がある。自由に利用できるオープンソースのツールが、既存の有料製品に代わる選択肢となりうるためだ。逆に、オープンソースのセキュリティ技術に基づく商用サービスを開発する企業にとっては、新たなビジネスチャンスを生む可能性もある。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.thelec.net/news/articleView.html?idxno=15912" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('16855'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
