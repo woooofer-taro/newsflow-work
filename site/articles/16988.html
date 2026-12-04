@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>AWS European Sovereign Cloud：アーキテクチャ、保証、コンプライアンス — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">AWS European Sovereign Cloud：アーキテクチャ、保証、コンプライアンス</h1>
+  <div class="r-orig">AWS European Sovereign Cloud: architecture, assurance, and compliance</div>
+  <div class="r-meta"><span class="site">The Register (Networks)</span><span>2026-12-04 21:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>こんにちは、Amazon Web Services のソブリンクラウド担当チーフテクノロジストの Mustafa Isik です。私は、デジタルソブリンティに焦点を当てた技術・コンプライアンスの専門家チームを率い、お客様、パートナー、規制当局、さらに欧州および世界のナショナルおよび国際的なサイバーセキュリティ当局と緊密に連携しています。このプレゼンテーションでは、AWS European Sovereign Cloud の包括的な概要として、それが何であるか、どのように構築されているか、なぜ重要か、そして現在何を利用できるかをお話しします。私たちがアーキテクチャに組み込んだソブリンティの保証、すでに達成したコンプライアンス上のマイルストーン、利用可能なサービスと機能、そして現在その上で構築している組織の実例をご紹介します。</p>
+<p>ソブリンクラウドの選択肢を評価している方、DORA や NIS2 などの規制要件に対応している方、あるいは管理を損なうことなくイノベーションを起こす方法を探っている方、いずれの方にもこのセッションは役立ちます。</p>
+<h3><strong>デジタルソブリンティは従来のデータレジデンシーとどう違うのか？</strong></h3>
+<p>デジタルソブリンティには単一の定義はありません。業界、規制環境、リスク姿勢によって、組織ごとに意味が異なります。しかし、何千ものお客様、パートナー、規制当局との対話から、一貫したテーマを特定しました。AWS では、これらを 2 つの中核的な側面に整理しています。</p>
+<h3><strong>AWS European Sovereign Cloud の主要な柱は何か？</strong></h3>
+<p>第一に、データソブリンティです。</p>
+<p>これはデータレジデンシー、つまりデータが物理的にどこに存在するかに関するものです。また、オペレーターのアクセス制限、つまり誰がどのような条件でデータにアクセスできるかに関するものです。</p>
+<p>第二に、オペレーショナルソブリンティです。</p>
+<p>これはインフラストラクチャのレジリエンスと存続性に関するものであり、また独立性と透明性、つまりクラウドがどのように運用されているかを理解し、さまざまな種類の障害シナリオにさらされたときにも機能し続けられることを確保することに関するものです。これらは、デジタルソブリンティに関して私たちが構築し運用するすべてを導く原則です。抽象的なものではなく、実際の設計上の判断を左右するエンジニアリング要件です。</p>
+<p>AWS Cloud は設計段階からソブリン (sovereign-by-design) です。その意味を説明します。私たちは、データがどこに置かれるか、誰がそれにアクセスできるか、どのように使用されるかについて、お客様が管理できるようにする、最先端の技術的対策、運用上の統制、契約上の保護を包括的に提供しています。</p>
+<p>セキュリティは AWS における最優先事項であり、これまでもそうでした。それはデジタルソブリンティの基盤です。</p>
+<p>セキュリティなしにソブリンティはあり得ません。私たちは初日から、その両方をクラウドの基盤に組み込んできました。</p>
+<p>私たちは、あらゆるクラウドプロバイダーの中で最も実績のある運用経験を有しています。お客様は、地球上で最もセキュリティに敏感な組織の要件を満たすように設計されたクラウドおよびネットワークアーキテクチャの恩恵を受けています。世界中の何百万ものお客様が、革新的なテクノロジーだけでなく、そのテクノロジーが動作する安全で信頼できる基盤として AWS に依拠しています。</p>
+<p>透明性と保証をより高めるため、私たちは第三者による証明、認定、認証の追求と取得を続けています。現在、AWS は世界で 140 を超えるセキュリティ標準およびコンプライアンス認証をサポートしています。しかし、一部のお客様、特に欧州の公共部門や高度に規制された業界のお客様、そしてそのワークロードの一部では、データプライバシー、データ保護、サイバーセキュリティ、レジリエンス、透明性の各分野における特定の要件の異なる解釈に対応する、補完的なものが必要であることを私たちは承知しています。まさにそれが、これからご説明するものを構築した理由です。</p>
+<p>AWS は、分散クラウドからエッジコンピューティングまで幅広い機能を提供し、お客様が必要とするあらゆる場所で、その機能で要件を満たせるようにしています。お客様は、すべての環境で同じサービス、同じアーキテクチャ、同じ API、同じツールを利用できます。その一貫性は極めて重要です。それはイノベーションを加速し、運用効率を高め、コストを削減し、アーキテクチャを再設計することなく業界および政府固有のコンプライアンス標準を満たす助けとなります。これには、AWS リージョン、ローカルゾーン、Outposts、専用ローカルゾーン、AI ファクトリー、そして EKS Anywhere や IoT のようなハイブリッドクラウドおよびファーエッジのソリューションが含まれます。そしてそれには AWS European Sovereign Cloud も含まれます。</p>
+<h3><strong>AWS European Sovereign Cloud は通常の AWS リージョンと何が違うのか、そしてなぜ欧州の組織にとって重要なのか？</strong></h3>
+<p>私たちは 2026 年 1 月 15 日に AWS European Sovereign Cloud の一般提供開始を発表しました。AWS European Sovereign Cloud リージョンはドイツのブランデンブルク州に所在し、インフラストラクチャ、人材、スキル開発への 78 億ユーロの投資に支えられています。</p>
+<p>AWS European Sovereign Cloud を運用するために必要なものはすべて、EU 域内にあります。人材、テクノロジー、インフラストラクチャ、リーダーシップです。</p>
+<p>AWS European Sovereign Cloud で得られるのは、他の AWS リージョンでおなじみの体験です。複数のアベイラビリティーゾーンによるレジリエンス、AWS Nitro システムのセキュリティ、暗号化機能、そして AWS サービスの全面的な奥行きです。</p>
+<p>AWS European Sovereign Cloud には、リージョン内で完全に稼働する、独立した請求および使用量計測システムもあります。しかし、それだけではありません。AWS European Sovereign Cloud は、4 つの基本的な保証の上に構築されています。</p>
+<p>第一の保証は、強化された<strong>データレジデンシー</strong>です。お客様は、AWS におけるデータの所在地を常に管理してきました。お客様のコンテンツ、すなわち S3 バケットにアップロードするデータや RDS データベースに保存するデータなどは、お客様が選択した AWS リージョン内にとどまります。これは世界中のすべての AWS リージョンに当てはまります。</p>
+<p>AWS European Sovereign Cloud はさらに進んでいます。お客様が作成するすべてのメタデータを EU 域内に保持できます。AWS 上で運用するために使用するロール、権限、リソースタグ、設定などの要素です。これは、広範な EU データレジデンシー要件を持つ組織にとって意味のある違いです。ソブリンティは連続体であることに留意することが重要です。</p>
+<p>お客様は、データを欧州内で安全に保つために既存の 8 つの AWS 欧州リージョンのいずれかにデプロイすることも、特定の EU データレジデンシー要件を満たすために EU 加盟国内にある 6 つのリージョン上で構築することもできます。</p>
+<p>AWS European Sovereign Cloud は、それを必要とする方々に、最も広範なレジデンシーの保証を提供します。</p>
+<p>第二の保証は、<strong>オペレーショナルオートノミー</strong>です。</p>
+<p>AWS European Sovereign Cloud は、EU 域外のいかなる AWS インフラストラクチャにも、物理的にも論理的にも、重大な依存関係を持ちません。それはリージョン以上のものであり、独立したクラウドです。</p>
+<p>日常の運用、技術サポート、カスタマーサービスは、EU 加盟国に所在し EU 法の適用を受ける EU 居住者のみによって提供されます。データセンターは、EU 域内に所在する EU 居住者のみによって管理されています。</p>
+<p>また、AWS European Sovereign Cloud を、EU 域内に所在する EU 市民のみによって運用される体制へ段階的に移行しています。この移行期間中は、EU 域内に所在する EU 居住者と EU 市民の混合チームで引き続き業務を行います。</p>
+<p>その独自の設計により、世界の他の地域との通信が途絶した場合でも、無期限に運用を継続できます。</p>
+<p>極端な状況でも継続性を支えるため、European Sovereign Cloud の権限を与えられた AWS 従業員は、サービスの維持に必要なソースコードのレプリカへ独立してアクセスできます。</p>
+<p>これは AWS European Sovereign Cloud に固有の運用上の独立性のレベルです。</p>
+<p>第三の保証は、<strong>欧州のガバナンス</strong>です。</p>
+<h3><strong>AWS European Sovereign Cloud を管理するのは誰か？</strong></h3>
+<p>AWS は欧州に専用のガバナンス構造を確立しました。ドイツに新しい親会社 AWS European Sovereign Cloud GMBH を設立し、あわせて 3 つの現地子会社を設けました。1 つはインフラストラクチャ用、1 つは研究開発用、もう 1 つは信頼および証明書プロバイダーとして機能します。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.theregister.com/paas-and-iaas/2026/12/04/partner-content-partner-content-aws-european-sovereign-cloud-architecture-assurance-and-compliance/5312386" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('16988'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
