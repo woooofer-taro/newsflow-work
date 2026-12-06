@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Lispマシンは、歴史の括弧の中に追いやられたままになることを拒んでいる — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">Lispマシンは、歴史の括弧の中に追いやられたままになることを拒んでいる</h1>
+  <div class="r-orig">Lisp machines refuse to stay consigned to the parentheses of history</div>
+  <div class="r-meta"><span class="site">The Register (Networks)</span><span>2026-12-06 21:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>Lisp マシンは歴史の括弧の中に追いやられることを拒んでいる</h2>
+<p>Lisp マシンが復活しつつある。エミュレータが古いソフトウェアを現代のハードウェアにもたらし、Symbolics は Genera 環境の開発を再開している。</p>
+<p>一見の価値がある。この講演は、オリジナルの Lisp Machines の進化と開発を扱っていた。それらは、画期的な Xerox Alto と同じ起源から、グラフィカルな単一ユーザーのワークステーションへと進化した。Xerox Alto のウィンドウ式 Smalltalk インターフェースは、Apple Lisa の先駆的な GUI に影響を与えたことで有名である。</p>
+<p>1970年代から1980年代にかけて、複数の企業が Lisp Machines を作った。CPU のマイクロコードから上のすべてで Lisp を実行するよう設計・製造された、非常に高価で高性能なマシンである。Kaisler は、Xerox、Tektronix、Texas Instruments、そしておそらく最も有名な Symbolics など、Lisp Machine のさまざまなファミリーについて語った。この会社はインターネット上で最初の dotcom ドメインを持っており、2023年後半の War of the Workstations で、同社の OS と Unix の世界との根本的な違いについて詳しく書いた。Kaisler は、各社のマイクロコードのアプローチ、その違いが意味するもの、その他についても分析した。</p>
+<p>今年の講演には主な2つのテーマがあった。1つは、Lisp マシンが可能にする、多くの人が今日知っている Unix モデルとはまったく異なる開発モデルである。Unix や Windows での従来の開発は、一般にソースファイル、開発ツール、実行可能プログラムを別々のコンポーネントとして扱う。Lisp マシンはこれらを1つの統合された全体として保っていた。OS は編集しているのと同じ言語で書かれており、プログラムを停止し、いくつかの変数の値を変更し、中断した場所から実行を続けることができる。もう1つのテーマはより時宜にかなったものだった。1970年代式の記号的 AI と現代の生成 AI の違いについて語っている。</p>
+<p>現代の LLM は、訓練データから統計的パターンを学習し、連続するトークンを予測することでテキストを生成する。同じプロンプトを与えても応答が変わることがあり、テストや検証が複雑になる。一方、記号的システムは、知識を明示的なルールで表現し、操作する。</p>
+<p>Kaisler は同じ会場で以前にも講演しており、それについては2023年に報じた。その講演は Medley Interlisp を復活させ近代化する取り組みに焦点を当てていた。近代化プロジェクトは現在も進行中で、彼は人々に Medley を試すよう勧めた。</p>
+<p>The Register がその記事を公開した数日後、Interlisp はいくつかの重要な新しいプログラムを獲得した。故 Doug Lenat は、これまでで最も野心的な記号的 AI の取り組みの1つである継続中の Cyc Project の創設者であり、2つの先駆的な記号的 AI プロジェクトで早くから名声を得た。どちらもそれぞれ独自の Wikipedia 記事があるほど有名である。Artificial Mathematician、略して "AM"、そして Eurisko だ。</p>
+<p>どちらも Interlisp で書かれており、Kaisler の2023年の講演の時点では、長らく失われたものと考えられていた。しかし数日後、両方のソースコードが再発見された。現在、どちらも GitHub にある。1977年の AM と1981年の Eurisko である。ただし、再発見の発表にはこうあった。「コーディングスタイルはその時代のもので、密度が高く、コメントがないことが多い。」</p>
+<p>Kaisler が述べた点の1つは、1970年代の Lisp Machines の実装の違いがマイクロコードにまで及んでいたため、異なる Lisp Machines の間の互換性が限られ、問題を抱えていたということである。Xerox のマシンは Interlisp を実行しており、それは現在オープンソースである。MIT AI Lab の CADR Lisp Machines 向けのバージョンは2004年に回収され、この初期の環境を実行するエミュレータがある。</p>
+<p>それは Symbolics の Lisp Machines のファミリーへと進化した。これは Free Software 運動のきっかけとなった出来事である。Symbolics は最後の Lisp ハードウェアベンダーであり、独立したワークステーションではなく、同社の Ivory プロセッサの最終世代のいくつかは Apple Macintosh II 用の増設カードだった。「MacIvory」である。Dr Cameron Kaiser は、2024年10月にこれの1つを動作させた経緯を、徹底した記事 theSymbolics MacIvory Lisp machine I have hated で詳述した。</p>
+<p>Symbolics のシステムは今も大きな熱意を呼び起こしており、この優雅にミニマルなサイトがそれを示している。少数の熱心なユーザーは今日でも Symbolics のハードウェアを動かしている。Ivory プロセッサ独自の40ビットのタグ付きメモリアーキテクチャは、あらゆる現行のプロセッサとはまったく異なる。現行のプロセッサはいずれも、本質的に従来の汎用アーキテクチャを実行するよう設計されている。</p>
+<p>しかし1990年代初頭までに、Symbolics 自身のシリコンは RISC チップの速度に追いつけなくなり、Symbolics の次の一手は Virtual Lisp Machine で、DEC の OSF/1 Unix（後に Tru64 と呼ばれた）の DEC 版の下で DEC Alpha ワークステーション上で動作するよう作られた。1993年、Symbolics はこれについて "The Symbolics Virtual Lisp Machine, or, Using the DEC Alpha as a Programmable Micro-engine" と題した論文を発表した。拡張アブストラクトは今もオンラインにある。この注目すべき Lisp インタープリタは、Alpha CPU の小さなオンボードキャッシュの中だけで完全に動作した。約20年前、Brad Parker はその "VLM" を64ビット Linux 上で実行させ、その方法についてのかなり最新のドキュメントが今もある。Unix の上で動作する VLM は、OpenGenera と呼ばれるバージョンの OS を実行した。</p>
+<p>講演の終盤で、Kaisler は OpenGenera を「ZetaLisp の再実装」と説明し、「Symbolics の現代の後継者がそれをオープンソースにしつつある」と述べ、それは「再び2つの競合する Lisp 環境ができる」ことを意味すると説明した。これはわずかなカテゴリの誤りである。Symbolics Technologies に確認したところ、これから登場するのは無料で使えるバージョンであり、Free Software や Open Source にはならない。</p>
+<p>それでも、これは The Reg の FOSS デスクが何年も関心を持って見守ってきた話の公的な承認である。私たちは、Gary Palter という元 Symbolics エンジニアをオンラインで追っている。彼は2021年の Twitter スレッドで、「約30年ぶりに」初めて OpenGenera を近代化したと述べ、Apple Silicon 向けの Genera 12.1 バージョンのスクリーンショットを示した。</p>
+<p>現在、Genera と OpenGenera は Symbolics Technologies が所有している。8月に Palter は Mastodon にこう投稿した。「Symbolics Technologies は、Symbolics Genera と Virtual Lisp Machine (VLM) が、非商用利用に限り無料のライセンスの下で利用可能になったことを喜んでお知らせします。」</p>
+<p>同社の John C. Mallery に尋ねたところ、The Register に次のように語った。「Portable Genera は現在ベータテスト中です。今後数か月以内に商用版を提供できる見込みで、その時点で詳細を記したプレスリリースを出す予定です。</p>
+<p>「それまでの間、ANSI Common Lisp と Lisp Machines の経験を持つソフトウェアエンジニアと研究者に無償ライセンスを提供する『Friends of Symbolics』プログラムを設けました。</p>
+<p>「このプログラムは MIT Artificial Intelligence Laboratory の『tourist』の伝統に着想を得ています。そこでは、才能があり好奇心のある人々が、自ら進んで新興技術を探究し、貢献することができました。私たちは Portable Genera を中心に同様のコミュニティを育てたいと考えています。</p>
+<p>「私たちは特に、Portable Genera および関連システムのコーディングを支援する LLM ベースのツールチェーンの拡張と応用を手伝ってくださる参加者に関心があります。」</p>
+<p>そして最後に… 新しいエミュレータ</p>
+<p>Kaisler の講演以降、Symbolics 自身のハードウェア向けの元の OS を復活させる他の新しいプロジェクトが登場している。</p>
+<p>Portable Genera は、物理的な Ivory プロセッサ向けに作られたバージョンとは少し異なる OS である。11月30日、ポーランドの開発者 Paweł Lasek は、元の Symbolics XL1200 を対象としたエミュレータを発表した。彼が慎重に述べているように、彼は「この週末に作成を監督したものについて、ようやくもう少し公にする」ところだった。</p>
+<p>そう、これは LLM の支援で作られたが、VLM が使用する改変されたアーキテクチャではなく完全な XL1200 をエミュレートしているため、バイブコーディングとして即座に退けられるよりは、いくらか多くの敬意に値すると私たちは考える。もっとも、同意しない人もいるだろうが。開発履歴が述べているように、Lasek は2018年に、計画していたエミュレータのために、特に Symbolics のドキュメントなどの情報を集め始めた。最初の試みは Rust で、その後 C11 によるこの置き換えが続いた。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.theregister.com/os-platforms/2026/12/06/lisp-machines-refuse-to-stay-consigned-to-the-parentheses-of-history/5314377" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17098'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
