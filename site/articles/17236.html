@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>南アフリカの大規模ウェブサイトのほぼ半数が1社の背後に：Takealot、銀行、SARSの前面に立つのはどこか — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">南アフリカの大規模ウェブサイトのほぼ半数が1社の背後に：Takealot、銀行、SARSの前面に立つのはどこか</h1>
+  <div class="r-orig">Nearly half of South Africa’s big websites sit behind one company: who fronts Takealot, the banks and SARS</div>
+  <div class="r-meta"><span class="site">businessnewssouthafrica.co.za</span><span>2026-12-08 21:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>Takealot、Capitec、SARS のウェブサイトを開くと、そのページは各社自身のサーバーから直接届くわけではない。まず「玄関」を通る。これは、リクエストに応答し、攻撃を除去し、可能な場合はキャッシュされたコピーを提供するネットワークである。私たちは、公開記録のみを用いて、南アフリカで最もよく知られたウェブサイト 34 件について、この玄関を運営しているのは誰かを調べた。読み取れたサイトのうち半数近くが、同じ会社である Cloudflare の背後にある。</p>
+<h2>調べた方法と、これで示せること・示せないこと</h2>
+<p>2026年12月4日の朝、私たちは小売、銀行、通信、メディア、政府、大手グループにわたる手作業で選んだ 34 サイトの公開 DNS レコードを調べ、各サイトがホームページとともに返すヘッダーを読んだ。DNS レコードは、サイトがどのネームサーバーとネットワークを指しているかを示す。レスポンスヘッダーは、応答したエッジサービスの名前を示すことが多い。34 サイトのうち 33 サイトが名前解決できた。いくつかのサイトは、アクセス拒否エラーにより私たちの自動リクエストを拒否したため、それらについては DNS レコードだけが証拠である。サンプルは私たちが選んだリストであり、全数調査ではなく、またスナップショットである。企業はプロバイダーを変更することができ、実際に変更している。</p>
+<p>最も重要な点として、これが示すのは各サイトの*エッジ*に立っているのは誰かということである。企業が顧客記録をどこに保管しているか、あるいは中核システムをどこで稼働させているかは示さない。サイトがあるプロバイダーの背後にありながら、バックエンドを別のプロバイダー上で稼働させていることもある。</p>
+<h2>わかったこと</h2>
+<p>名前解決できた 33 サイトのうち、16 サイトが、そのネットワーク、ネームサーバー、またはその両方を通じて Cloudflare の背後にある。このグループには Takealot、Woolworths、Dis-Chem、Clicks、Capitec、Standard Bank、Investec、Vodacom、News24、IOL、SARS、Eskom、Naspers、Prosus が含まれる。Amazon のクラウドがさらに 7 サイトの前面に立っており、4 サイトは CloudFront コンテンツネットワーク経由（Pick n Pay、Absa、Telkom、Old Mutual）、3 サイトは直接（Checkers、Shoprite、MultiChoice の企業サイト）である。Akamai は Makro と Game の前面に立っている。FNB と Transnet はどちらも Radware のクラウドセキュリティサービスを指している。Discovery のアドレスは Imperva の Incapsula を経由し、DStv のものはネットワーク会社 Zenlayer に属し、Nedbank、MTN、政府ポータル gov.za、Bidvest は南アフリカのネットワークに名前解決される。</p>
+<h2>誰も考えない詳細</h2>
+<p><strong>玄関とバックエンドは別の会社であることがある。</strong> Takealot のホームページには Cloudflare が応答する。データベース会社 DataStax が公開した事例研究によれば、Takealot のデータ層は Google Cloud 上で稼働しており、BigQuery や Pub/Sub などのサービスを使っているという。これは Takealot ではなくベンダー側の説明である。あわせて読むと、1 つの小売業者が少なくとも 2 つの大手プロバイダーを使っており、そのどちらも南アフリカの会社ではないことになる。</p>
+<p><strong>リクエストは国内で処理される。</strong> 私たちのリクエストに応答した Cloudflare のサイトでは、cf-ray というレスポンスヘッダーが JNB、すなわちヨハネスブルグの拠点を表すコードで終わっていた。私たちのリクエストは南アフリカ国内から発信されたため、ホームページはここから提供された。大手クラウドにも南アフリカのリージョンがある。Amazon は 2020年にケープタウンにリージョンを開設し、Microsoft は 2019年にヨハネスブルグとケープタウンのリージョンを開設し、Google はアフリカ初のクラウドリージョンとして南アフリカを選んだ。クラウドは Teraco のデータセンターなどの施設を通じて顧客のネットワークと接続している。</p>
+<p><strong>スーパーマーケットごとに異なる賭けをした。</strong> Checkers と Shoprite は Amazon のネームサーバーとアドレス範囲を使っており、Pick n Pay のアドレスは CloudFront の名前である。Woolworths と Takealot は Cloudflare を使い、Woolworths のレスポンスヘッダーには、一般的なロードバランサーである F5 BIG-IP の機器の名前も含まれている。親会社を共有する Makro と Game は、どちらも Akamai を使っている。最大手の銀行のうち 2 行、Capitec と Standard Bank は Cloudflare を使い、FNB は Radware、Absa は Amazon のネットワークを使っている。Nedbank のネームサーバーは南アフリカのプロバイダーのもので、そのレスポンスには Microsoft のエッジサービスを示す Azure の参照ヘッダーが含まれていた。</p>
+<p><strong>企業サイトは他者によって運営されていることが多い。</strong> Naspers と Prosus のウェブサイトは、Cloudflare に到達する前に、第三者の企業ウェブサイトプラットフォームのホスト名を指している。これは、グループ自身のエンジニアではなく外部の会社がそれらを構築・ホストしていることを示唆する。</p>
+<p><strong>政府は両方の世界にまたがる。</strong> SARS と Eskom は Cloudflare を使っており、Eskom のネームサーバーは MTN Business が運営している。一方、gov.za は State Information Technology Agency 自身のネットワーク上にある。</p>
+<h2>なぜ重要か</h2>
+<p>多くの大手サイトが 1 つのエッジプロバイダーを共有していると、そのプロバイダーの障害がそれらすべてに同時に及ぶ可能性がある。私たちは Microsoft 365 のメール障害で似たことを見た。1 つの供給元の問題がすべての顧客の問題になった。これはデータ保護にも関わる。玄関はトラフィックを見るが、法律が関心を持つのは個人情報が保存・処理される場所であり、このギャップは私たちの Copilot ローカル処理の記事で取り上げた。そして、あらゆる事業主にとって、自社のサイトは普段目にすることのない供給元の連鎖に依存しているという注意喚起でもある。私たちのデータ侵害対応ガイドは、誰が何を保持しているかを把握することから始まる。</p>
+<p>私たちは、南アフリカのサイトが使用している技術に関する集計調査は見つけたが、調べた情報源の中に、この種の企業ごとの公開された表は見つからなかった。私たちはこの確認を定期的に繰り返し、変化があれば報告する。ここで名前を挙げた企業は、編集者のアドレスを通じて、どの詳細についても訂正することができる。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://businessnewssouthafrica.co.za/tech-telco/who-hosts-takealot-banks-sars-websites-cloudflare-aws-akamai/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17236'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>

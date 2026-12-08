@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Hammerspace、米国戦争省のPatriot AIスーパーコンピューターで使用 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">Hammerspace、米国戦争省のPatriot AIスーパーコンピューターで使用</h1>
+  <div class="r-orig">Hammerspace used by US Department of War’s Patriot AI supercomputer</div>
+  <div class="r-meta"><span class="site">Blocks &amp; Files</span><span>2026-12-08 21:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>米国戦争省のPatriot AIスーパーコンピュータで使われるHammerspace</h2>
+<p>Hammerspace Data Systemは、米国戦争省（DoW）の、超知能（SI）と機械学習（ML）に特化した高性能コンピューティング（HPC）システムであるPatriotに使われている。</p>
+<p>このシステムは、Nvidia、Cisco、Vertivの技術とともに、DEVCOM U.S. Army Research LaboratoryのSupercomputing Resource Center（ARL DSRC）で稼働しており、DOWのHigh Performance Computing Modernization Program（HPCMP）の一部である。</p>
+<p>「膨大なGPU演算能力」、包括的なSI（Super Intelligence、つまりAIを意味する）およびシミュレーションのソフトウェアエコシステム、高速ネットワーク、高度なストレージを組み合わせたものだと説明されている。その構成は次のとおり。</p>
+<ul><li>160基のNvidia Hopper GPUと48基のRTX PRO 6000 GPU。これを補完するのが、シミュレーションとデジタルツイン向けのNvidia SI Enterprise、Base Command、Omniverseライブラリである。</li><li>Nvidia GPUによるアクセラレーションとソフトウェアを備えたCisco UCSサーバーと、800GのスパインリーフGPU間ファブリックおよび400Gの統合フロントエンド／ストレージネットワークを含むCisco Nexus Oneアーキテクチャのネットワーク。</li><li>グローバルネームスペースと、コンピューティング環境およびストレージ環境にまたがってデータファブリックを拡張する自動データオーケストレーションを備えた、標準ベース（pNFS）のHammerspace Data System並列ファイルシステム。</li><li>Vertivの電源・冷却インフラ：電源および冷却システム。</li></ul>
+<p>ARL DSRCはメリーランド州のAberdeen Proving Groundにある。</p>
+<p>「膨大なGPU演算能力」という説明は、Patriotが合計208基のGPUであることからすると誇張に思える。比較すると、AWS、Microsoft、Google、Metaなどのハイパースケーラーや大規模なAIラボは、10,000〜100,000基以上のGPUのクラスターを運用している。例えば、Metaは24,576基のH100 GPUクラスターを運用しており、xAIのColossusは100,000基以上のH100に達し、H200やBlackwellシステムでさらに拡大している。これらの真に巨大なシステムと比べると、PatriotのGPU演算能力はわずかである。</p>
+<p>既存のARL DSRCのHPCシステムには次のものがある。</p>
+<p>Fran - ARL DSRCにあるHPE Cray EX4000システム。792基の標準演算ノード、24基の大容量メモリノード、24基の可視化ノード、32基のAI/MLノード、30基のPSF（Persistent System Framework）ノード（演算コアは合計173,760）を備える。使用可能メモリは434 TBで、ピーク性能は8.826 PFLOPSと評価されている。</p>
+<p>Jean - ARL DSRCにあるLiqidシステム。494基の標準演算ノード、24基の大容量メモリノード、36基のAI/MLノード、24基の可視化ノードを備える。</p>
+<p>Ruth - ARL DSRCにあるHPE Cray EXシステム。640基の標準演算ノード、4基の大容量メモリノード、16基のAI/MLノード、24基の可視化ノードを備える。</p>
+<p>これらはPatriotよりも多くの演算ノードを持つ。</p>
+<p>Patriotには本番環境と、別個のテスト・開発環境がある。どちらの環境もHammerspaceの並列ファイルシステムと、自動化されたポリシー駆動のデータオーケストレーションソフトウェアを使用しており、UCSストレージサーバー上で稼働し、約20パーセントのNVMeフラッシュと80パーセントのハードディスクドライブ（HDD）を組み合わせることで、SSDのコストを節約している。</p>
+<p>Hammerspaceは、本番環境とテスト／開発環境の両方で、データ集約型のSIおよびML、ならびに従来のHPCシミュレーションのワークロード向けに最適化された、高スループットかつ低レイテンシの並列データアクセスを提供する。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.blocksandfiles.com/ai-ml/2026/12/07/hammerspace-used-by-us-department-of-wars-patriot-ai-supercomputer/5314953" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17231'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>

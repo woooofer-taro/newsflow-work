@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>TeamViewer、10点満点中10の深刻な脆弱性を修正 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">TeamViewer、10点満点中10の深刻な脆弱性を修正</h1>
+  <div class="r-orig">TeamViewer Patches Critical Vulnerability Rated 10 Out of 10</div>
+  <div class="r-meta"><span class="site">cwibc.co.id</span><span>2026-12-08 21:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>TeamViewer、10点満点中10と評価された重大な脆弱性にパッチを適用</h2>
+<p>TeamViewer は、認証されていない攻撃者が影響を受けるデバイス上でリモートからコードを実行できる可能性のある重大な脆弱性チェーンを特定したことを受け、リモートアクセスソフトウェア向けに緊急のセキュリティアップデートを発行した。CVE-2026-125690 として追跡されているこの欠陥は、CVSS の深刻度スコアで最大の 10 点満点中 10 点であり、TeamViewer Remote、TeamViewer Tensor、TeamViewer ONE に影響する。</p>
+<p>同社は、セキュリティ修正が利用可能であることを確認したが、顧客がシステムを更新する時間を得る前に悪用されるリスクを減らすため、技術的な詳細を公開していない。</p>
+<p>TeamViewer は、セキュリティ情報を公開した時点で、活発な悪用の証拠はなかったと述べた。また同社は、自社の知る限り、この脆弱性はこれまで公には知られておらず、開示されてもいなかったと報告した。</p>
+<p>月曜日のセキュリティ速報で、同社は、調査担当者が攻撃者によるこの脆弱性チェーンの悪用を示す兆候を見つけていないと述べた。</p>
+<p>TeamViewer は、脆弱なソフトウェアバージョンを実行しているデバイスに対して、サーバー側の保護措置を追加で導入した。この一時的な制限の下では、影響を受けるデバイスは、セキュリティアップデートがインストールされるまで、以前に接続したことのあるパートナーとのみ接続を確立できる。</p>
+<p>同社は、このサーバー側の制限は、利用可能なセキュリティパッチをインストールする必要性に代わるものではないと強調した。</p>
+<p>TeamViewer はまた、ソフトウェア更新の緊急性が高まっていることを強調し、攻撃者が脆弱性の開示と実際に機能する攻撃の公開との間の縮小する猶予をますます悪用していると警告した。</p>
+<p>「業界全体で、セキュリティアップデートのリリースから、更新されていないシステムへの最初の攻撃までの時間は短くなり続けています」と TeamViewer は警告した。「したがって、セキュリティアップデートを遅滞なく展開することは、組織を守るうえで極めて重要です。アップデートがすべてのデバイスにできるだけ早く届くよう、自動更新を有効にすることをお勧めします。」</p>
+<p>この警告は、攻撃者が人工知能を使ってセキュリティパッチを分析し、より迅速にエクスプロイトを開発することについて、サイバーセキュリティ業界全体で広がっている懸念を反映している。セキュリティ研究者、ソフトウェアベンダー、連邦機関は、こうした能力により、組織が脆弱なシステムを保護するための時間が減っているとの懸念を示している。</p>
+<p>業界全体の警告で引用されている文書化された一部の事例では、攻撃者は脆弱性の開示から 24 時間以内に未パッチのシステムを標的にしている。</p>
+<p>TeamViewer は CVE-2026-125690 に関するこれ以上の技術情報を公開していない。同社は、ユーザーがセキュリティアップデートをインストールするのに十分な時間を得た後に、追加の詳細を公開する予定である。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://cwibc.co.id/en/teamviewer-critical-vulnerability-patch" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17237'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
