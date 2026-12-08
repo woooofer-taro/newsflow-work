@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cisco Decision Model 1: AgenticOps のための意思決定プレーン — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">Cisco Decision Model 1: AgenticOps のための意思決定プレーン</h1>
+  <div class="r-orig">Cisco Decision Model 1: The decision plane for AgenticOps</div>
+  <div class="r-meta"><span class="site">Cisco Blogs</span><span>2026-12-08 13:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>*このブログは Slava Agafonov、Elango Ganesan、Raj Rikhy との共同で執筆された。*</p>
+<p>ネットワークのコンテキストとアクションの間にある、限定された意思決定のための Cisco 製モデル。</p>
+<p><strong>AI エージェント</strong>が次のチケットを受け取る場面を想像してほしい。「*バックアップ BGP ピアから学習した経路が、プライマリピアよりも優先されている。*」障害のトラブルシューティングを行う前に、エージェントは<strong>一連の意思決定を行わなければならない。</strong>これは直接回答でよいのか、複数ステップの調査が必要なのか。最初にどのツールを実行すべきか。原因を選ぶのに十分な証拠があるか。このケースをエスカレーションすべきか。これらの判断が<strong>ワークフローの意思決定プレーン</strong>、すなわちネットワークのコンテキストとアクションの間の層を形成する。</p>
+<p><strong>Cisco Decision Model 1 はその層のために構築されている。</strong>このモデルは Cisco Deep Network Model の能力を、AI 駆動のネットワーク運用における意思決定という新しい種類の問題へ拡張する。エージェントやハーネスが次に何をすべきかを選ぶのを支援する。それは診断ツールの選択、証拠の評価、あるいはエスカレーションの判断の時期の決定などである。自由形式のテキストを生成する代わりに、選択肢の集合を評価し、確率付きの構造化された決定を返すことで、より効率的で予測可能なエージェントワークフローを可能にする。</p>
+<h3>意思決定がトラブルシューティングのワークフローに入る箇所</h3>
+<p>BGP の障害を考える。エージェントは調査中に 3 つの異なる意思決定ポイントに遭遇しうる。</p>
+<ol><li><strong>リクエストをどう扱うべきか。</strong></li></ol>
+<p>BGP の挙動に関する単純な質問は、直接回答だけで足りる場合がある。予期しない経路の優先は、複数ステップのトラブルシューティングを必要とする場合がある。</p>
+<ol><li><strong>エージェントは次に何を調査すべきか。</strong></li></ol>
+<p>利用可能なコンテキストに応じて、BGP ピアの状態を調べる、経路属性を比較する、あるいはルーティングポリシーを調べる、ということがありうる。</p>
+<ol><li><strong>結論を出すのに十分な証拠があるか。</strong></li></ol>
+<p>テレメトリを収集した後、エージェントは、証拠が結論を裏付けているか、別の診断ステップが必要か、あるいはエスカレーションすべきかを判断しなければならない。</p>
+<p>*図 1:* *BGP トラブルシューティングのワークフローにおける意思決定ポイントの例示。Decision Model 1 は調査内の選択を支援する。証拠の収集、推論、アクションの実行は引き続きエージェントが担う。*</p>
+<p>重要な違いは、Decision Model はネットワークエージェントに取って代わるものではないという点である。<strong>エージェントが次に何をすべきかを決めるのを支援する。</strong>同じアプローチは、インシデントのルーティング、ツールやエージェントの選択、証拠の評価、そして AI ワークフロー全体のその他の意思決定にも当てはまる。</p>
+<h3>インターフェースは意図的に小さい</h3>
+<p>Decision Model 1 は 3 種類の質問タイプ、すなわち choice、score、noul（yes/no）をサポートする。リクエストは、アプリケーションの状態と 1 つ以上の名前付き質問を含む。モデルは許可された回答のみをスコアリングし、サービスは型付き JSON を返す。</p>
+<h3>結果</h3>
+<p>我々は Decision Model 1 を、TypeSafe AI の意思決定モデルである Jev 1.14.0 と、5 つのベンチマークスイートにわたる 7,979 件の例で比較評価した。この評価は、構造化された意思決定、意図分類、証拠の検証、関数選択、ネットワーク侵入検知を対象とする。<strong>Decision Model 1 は 5 つのベンチマークのうち 4 つで Jev に並ぶか上回り、証拠の検証と侵入検知では明確にリードした。</strong>主な知見は以下の通り。</p>
+<ol><li><strong>証拠の検証で最も強い:</strong> RAGTruth の裏付けのない主張の検出において、Decision Model 1 は Jev の 77.1% に対し<strong>3% の一致率</strong>に達した。<strong>7.2 ポイントの優位</strong>であり、5 つの評価の中で最大の差である。これは、エージェントがテレメトリ、ログ、設定に裏付けられた結論と、単にもっともらしく聞こえるだけの回答とを区別しなければならないネットワーク運用において重要である。</li><li><strong>一般的な意思決定タスクで競争力がある:</strong> JevBench では、Decision Model 1 は Jev の 88.3% に対し<strong>7% の一致率</strong>に達した。MASSIVE の意図分類では、<strong>83.2% 対 81.8%</strong> のスコアだった。これらを合わせると、リクエストのルーティング、ツール選択、エージェントのオーケストレーションなどのネットワークのユースケースに対する、堅実なベースラインが確立される。</li><li><strong>侵入検知で高い性能:</strong> NSL-KDD では、Decision Model 1 は Jev の 80.4% に対し<strong>7% の F1 スコア</strong>を達成した。<strong>6.3 ポイントの優位</strong>である。ここでは NSL-KDD を、2 つのモデルが良性トラフィックと悪性トラフィックをどのように分離するかを比較できる標準化された侵入検知タスクとして使用する。</li><li><strong>250 ms 未満の意思決定レイテンシ:</strong> Decision Model 1 は 5 つすべてのベンチマークで <strong>135〜239 ms</strong> で決定を返し、関数選択では Jev とほぼ同等のレイテンシに近づいた（<strong>135 ms 対 128 ms</strong>）。評価したワークロード全体では Jev の方が高速なままであるため、さらなるレイテンシの最適化は開発者プレビュー期間中の優先事項である。</li></ol>
+<p>これらの結果は Decision Model 1 にとって強力な出発点となる。また、評価した構成で Jev の方が優れていた関数選択とレイテンシを中心に、継続的な最適化の機会も浮き彫りにする。次のステップは、この基盤の上に、現実のネットワークおよびエージェントのワークフローに合わせた評価と最適化を構築することである。</p>
+<h3>ベンチマークの概要</h3>
+<p>*表 1:* *各種ベンチマークにおける Decision Model 1 の性能比較。*</p>
+<p>Decision Model 1 の 9 つの使い方*図 2: Decision Model 1 が AgenticOps と AI のユースケースを支援できる 9 つの方法。*</p>
+<p>1.<br><strong>モデルルーティング:</strong> 単純なステータス照会は高速なモデルへ、ドメインをまたぐトラブルシューティングのリクエストはより深い推論へルーティングする<br>2.<br><strong>ガードレール:</strong> ポリシー外のリクエスト、裏付けのない結論、疑わしいコンテキストを、推論モデルに到達する前に検出する<br>3.<br><strong>ツール呼び出しのゲート制御:</strong> 提案された設定または診断のツール呼び出しを、許可する、承認を求める、または拒否する<br>4.<br><strong>受信箱とインシデントのトリアージ:</strong> チケットを製品、プロトコル、重大度、影響を受けるサービス、または運用チームごとにルーティングする<br>5.<br><strong>リランキング:</strong> 生成の前に、取得したテレメトリ、ランブックのセクション、類似インシデント、または候補となる原因を順位付けする<br>6.<br><strong>LLM 評価:</strong> ネットワークに関する回答が、裏付けられているか、完全か、ポリシーに準拠しているか、またはオペレーターに表示する準備ができているかを判定する<br>7.<br><strong>一括ラベリング:</strong> 過去のインシデント、テレメトリウィンドウ、フロー、アラート、またはサポートリクエストにオフライン分析用のラベルを付ける<br>8.<br><strong>リアルタイム制御:</strong> ラボエージェント、トラブルシューティングボット、テストハーネス、または監督的な自動化ループで、次のアクションを選択する<br>9.<br><strong>信頼度のゲート制御:</strong> しきい値を超えれば自動的に実行し、中間では確認を求め、信頼度の低いケースは人間に回す</p>
+<h3>今後</h3>
+<p>Decision Model 1 は現在、開発者プレビュー中である。ネットワークおよびエージェントのワークフロー全体で評価を拡大しながら、精度、信頼度のキャリブレーション、レイテンシ、堅牢性の改善を続ける。モデルとプラットフォームが進化しても、API は意図的にシンプルなままとする。</p>
+<h3>自分で試す</h3>
+<p>Decision Model 1 は Cisco Cloud Control の <strong>Cisco Model Foundry</strong> から利用できる。アクセス権がある場合は、<strong>Model Catalog</strong> で見つけ、<strong>Playground</strong> を開いて独自の意思決定タスクをテストし、OpenAI 互換 API を使ってエージェント、アプリケーション、ワークフローに統合できる。</p>
+<p>*免責事項: ここに記載されている製品や機能の多くは、さまざまな開発段階にあり、提供可能になり次第、提供される予定である。*</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://blogs.cisco.com/ai/cisco-decision-model-1-the-decision-plane-for-agenticops" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17213'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
