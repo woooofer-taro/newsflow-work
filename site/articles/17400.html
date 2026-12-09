@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cisco、AIサイトを接続するScale-Acrossを発表 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">Cisco、AIサイトを接続するScale-Acrossを発表</h1>
+  <div class="r-orig">Cisco Launches Scale-Across to Connect AI Sites</div>
+  <div class="r-meta"><span class="site">Brief IA</span><span>2026-12-10 07:00</span><span>発表</span></div>
+  <article class="r-body">
+<h2>Cisco、AIサイトを接続するScale-Acrossを発表</h2>
+<p>Ciscoは、複数のサイトに分散して行われるAI学習向けに設計された新しいルーティングのカテゴリとして、Scale-Acrossを発表する。同社は、最大規模のクラスターの電力要件が、単一サイトの能力を超えていると主張している。</p>
+<h2>GPUにはサイト間の同期が必要</h2>
+<p>CiscoのSVP（Silicon and Systems Architecture担当）でありCisco Fellowでもある Rakesh Chopra によると、GPUのトラフィックは、非常に大きく、同期的で、ロスレスなストリームの形をとる。同氏は、学習セッションに関わるグラフィックプロセッサは同期して動作し、1つの遅延が他のすべてに影響すると説明する。</p>
+<p>さらに同氏は、パケットが1つ失われると、学習全体を停止し、復元し、再開しなければならなくなると述べている。同氏は、サイト間リンクには信頼性と決定論的な動作が求められ、これは汎用トラフィックで許容される散発的な損失とは相容れないと結論づけている。</p>
+<h2>Ciscoは自社のネットワークを従来の相互接続と区別</h2>
+<p>データセンターを接続することは新しい概念ではない。DCIは長年これらのやり取りを支えてきており、業界はこの課題を長らく解決済みと見なしてきた。Rakesh Chopra は、汎用コンピューティングや、損失を許容する多数の小さな非同期ストリームに関連するこうした従来のネットワークと、GPUに必要なリンクとを区別している。</p>
+<p>Ciscoは、電力の制約により、同じ学習を複数の場所に分散させる必要があると主張しており、Scale-Acrossはそれに対応するネットワークを指す。Cisco提供のHot Seatインタビューで、Tim Phillips は Rakesh Chopra にこの区別について尋ね、Scale-Acrossは本当に新しいカテゴリなのか、それとも単にAI向けにDCIを名称変更しただけなのかを問うた。</p>
+<h2>Ciscoは物理的な距離の解消を目指す</h2>
+<p>Ciscoが掲げる目標は、拠点間を隔てる距離を無効化し、分散クラスターが決定論的な動作を持つ単一のマシンのように動作するようにすることである。</p>
+<p>Rakesh Chopra が挙げた手段には、Silicon Oneチップに統合されたディープバッファのほか、コヒーレント光学技術がある。同氏のインタビュー全編では、電力とセキュリティに関する影響にも触れている。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.briefia.fr/en/article/cisco-presente-scale-across-pour-relier-les-sites-d-ia" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17400'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>

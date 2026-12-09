@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>AI Smart Searchのご紹介: インシデント報告から映像まで、より速く — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">AI Smart Searchのご紹介: インシデント報告から映像まで、より速く</h1>
+  <div class="r-orig">Introducing AI Smart Search: From incident report to footage, faster</div>
+  <div class="r-meta"><span class="site">Cisco Blogs</span><span>2026-12-10 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>物理セキュリティチームは、インシデント報告から、何が起きたかを把握できる映像の分析へと素早く移る必要がある。Cisco Smart Cameras は Cisco のネットワーキングプラットフォームを物理セキュリティへ拡張し、チームが Meraki Vision Portal で映像を検索・確認するためのクラウド管理の方法を提供する。本日、Cisco Smart Cameras の新機能である AI Smart Search を発表する。これは、人物や車両を平易な英語で記述することで、レビュー担当者が関連する映像を見つけるのを支援する機能である。</p>
+<h2>インシデント報告で時計が動き出すとき、検索も始めるべきだ</h2>
+<p>報告が検索ツールの言葉で届くことはほとんどない。それは一文として届く。「赤いトップスと黒いズボンの人物、午後2時頃、東口付近」。これはレビュー担当者に、記述と行動する理由を与える。しかし映像を見つけるには、まずその記述を属性に置き換え、カメラを選び、時間範囲を設定し、システムが求めるフィルターを順に操作しなければならないことがある。</p>
+<p>その置き換えは小さな手順だが、大きなコストを伴う。経験豊富な調査担当者にとっては、手がかりを追う作業の中断になる。たまに使うユーザーにとっては、検索を始める前に検索インターフェースを覚えなければならないことを意味しうる。チームが報告に対応しているときは、最初の検索は、チームがすでに知っていることをもとに、すぐに始められるべきである。</p>
+<p>AI Smart Search は、Event Search を始めるためのより直接的な方法をユーザーに提供する。人物や車両を平易な英語で記述し、対応しているカメラや時間の詳細で検索を絞り込む。</p>
+<h2>記述を出発点に変える</h2>
+<p>Cisco Smart Cameras は、対応する Gen 3 カメラで人物、車両、属性のメタデータを生成する。AI Smart Search は、衣服の色、車両の色、車両タイプなどの対応する属性を、それぞれ別々のフィルターとして組み立てる代わりに、ユーザー自身の言葉で記述できるようにすることで、その情報を検索しやすくする。</p>
+<p>最初から適切な結果にたどり着ける。「午後2時頃、東口付近で赤いトップスと黒いズボンを着た人物」という報告を例にとる。それを書かれたとおりに入力し、カメラ名またはタグを追加すれば、あとは AI Smart Search が処理する。</p>
+<h2>最初の検索から映像の確認まで</h2>
+<p>AI Smart Search は現在、対応する Gen 3 ドームカメラモデル（MV13、MV23、MV63、MV73）を使用している対象組織向けに、Meraki Vision Portal で利用できる。アクセス方法は次のとおり。</p>
+<ol><li>Meraki Vision Portal にサインインし、<strong>Event Search</strong> を開く。</li><li>人物または車両の英語の記述を入力する。対応する属性には、衣服の色、車両の色、車両タイプが含まれる。</li><li>必要に応じて、カメラ名やタグで検索を絞り込む。一度に最大4台のカメラを検索できる。</li><li>セレクターで日付と時間範囲を設定する。1回の検索で最大3日間を対象にでき、対象となるクリップは最大2週間前まで検索できる。</li><li>検索を実行し、結果を確認する。車両の結果を開くと関連する映像を表示でき、人物の結果を選択するとクロスカメラ検索に進める。</li></ol>
+<p>これらの手順に従えば、施設管理チームやセキュリティチームは、報告を受け取り、手元にある人物や車両の詳細を特定し、可能性の高いカメラと時間帯を選び、記述の各部分をどのフィルターが表すかを先に覚えることなく、映像の確認に移ることができる。</p>
+<h2>より簡単で速い Gen 3 Event Search のために構築</h2>
+<p>AI Smart Search は、対応する Gen 3 ドームカメラ上の既存の人物、車両、属性のメタデータを使用する。新しい検出機能を追加するものではなく、任意の物体、動作、シーンを理解するものでもない。クエリは、対応する属性を使って人物または車両を記述しなければならない。検索結果も引き続き、カメラの対象要件とユーザーのカメラ権限の対象となる。カメラのファームウェアの変更は不要で、追加のライセンスも不要である。</p>
+<p>これは調査の始め方に関する実用的な変更である。ユーザーは報告そのものにより近いところから始められ、検索は引き続きすでに利用可能なカメラ情報を使用する。日々の調査担当者にも、たまに使うユーザーにも、既存の Event Search の機能をより使いやすくする。</p>
+<p><strong>AI Smart Search は現在利用可能である。</strong> 対象の Gen 3 ドームカメラで試すには、Meraki Vision Portal の <strong>Event Search</strong> を開く。オプションが表示されない場合は、Meraki Support に連絡して、組織とカメラが対象かどうかを確認する。</p>
+<p><strong>次のステップは？</strong></p>
+<p>AI を試してみよう。無料のカメラトライアルはこちらから開始。</p>
+<h3>無料90日間トライアル | Cisco Meraki smart cameras</h3>
+<p>よりスマートなセキュリティを体験</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://blogs.cisco.com/networking/introducing-ai-smart-search-from-incident-report-to-footage-faster" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17420'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>

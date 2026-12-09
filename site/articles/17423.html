@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>平文のメール: 5つのメールボックス、1つの暗号化されていない接続 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">平文のメール: 5つのメールボックス、1つの暗号化されていない接続</h1>
+  <div class="r-orig">Mail in the Clear: Five Mailboxes, One Unencrypted Connection</div>
+  <div class="r-meta"><span class="site">Cisco Blogs</span><span>2026-12-10 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>Cisco Live APJC のメルボルン開催中、私たちの Agentic Security Operations Centre（SOC）チームは、暗号化されていない IMAP で5つのメールボックスにサインインしているデバイスを発見した。パケット分析により、メールアプリがメールボックスの認証情報を平文で送信していたことが示された。サーバーはそのログインを受け付け、認証情報は各やり取りでネットワーク上で読み取れる状態だった。</p>
+<p>調査は、平文の認証情報の探索（ハント）から始まった。Splunk 内の Corelight の接続レコードには、そのデバイスから同じメールサービスへの複数の IMAP 接続が示されており、TLS へのアップグレードの形跡はなかった。</p>
+<p>私たちは該当するトラフィックを Endace から取得して Wireshark で確認した。そこでは、クライアントが認証情報を送信し、サーバーが各ログインを確認している様子が見えた。また、Zeek の DHCP レコードにより、2つの IP アドレスからのトラフィックが同じデバイスに紐づけられ、アドレスが変わる前にそのデバイスがメールサービスへ接続していたことが示された。</p>
+<p>このキャプチャにより、認証情報が通信中に露出していたことが確認された。私たちは参加者に個別に通知し、メールボックスのパスワードを変更すること、およびメールアプリを IMAPS または STARTTLS を使用するよう設定することを依頼した。</p>
+<h2>私たちの連携がネットワークログをパケット証拠にどう結び付けるか</h2>
+<p>Cisco Live APJC SOC は、ネットワークテレメトリを Splunk Enterprise Security に取り込み、Endace を使って個々の接続の背後にあるパケットを取得した。以下に示すとおりである。この調査では、複数の Corelight の接続レコードが、1台のデバイスから同じメールサービスへの繰り返される IMAP トラフィックを示していた。クライアントが何を送信したかを確認するため、該当するトラフィックを Endace から取得し、Wireshark で確認した。キャプチャされた2つのやり取りでは、メールアプリがメールボックスの認証情報を平文で送信し、サーバーは両方のログインを受け付けた。</p>
+<h2>接続レコードからパケットへ</h2>
+<p>Tier-3 アナリストの Brendan Kuang は、すでに調査を開始するルールを設定しており、それが Analyst Queue に表示された。Splunk 内の Corelight/Zeek の接続データにより、そのデバイスとメールサービスの間の平文 IMAP 通信の接続レコードが示された。サービスのメタデータには SSL を示す指標がなく、STARTTLS によるアップグレードがなかったことと整合していた。</p>
+<p>Splunk Enterprise Security 内の調査から、対応するパケットキャプチャを Endace で直接開いた。</p>
+<h2>5つのメールボックスにわたる露出をどう確認したか</h2>
+<p>接続レコードはエンドポイント間の通信を記述するが、パケット証拠はクライアントが何を送信し、サーバーがどう応答したかを立証できる。私たちは該当するトラフィックを Endace から取得し、Wireshark で確認した。キャプチャには2つのログインのやり取りが含まれていた。クライアントはアカウントの認証情報を平文で送信し、サーバーは各ログインを確認した。</p>
+<p>そのデバイスは異なるネットワークアドレスで現れた。DHCP とリンク層のコンテキストにより、アナリストはそれらの出現を同じデバイスに対応付け、複数のセッションにわたって同じメールサービスに結び付けることができた。これにより、アドレスだけに頼ることなく、アクティビティの範囲を定めることができた。</p>
+<h2>IMAP で TLS が重要な理由</h2>
+<p>メールアプリは、2つの方法で TLS を使って IMAP ログインを保護できる。IMAPS では、アプリは最初から暗号化された接続を開き、通常はポート 993 を使う。STARTTLS では、ユーザー名とパスワードを送信する前に、接続を TLS にアップグレードする。</p>
+<p>私たちが確認した2つのログインでは、メールアプリは認証情報を平文で送信していた。そのトラフィックを見ることができる者であれば誰でも、それを読み取ることができた。パケットキャプチャにより、認証情報が通信中に露出していたことが確認された。</p>
+<h2>Splunk SOAR を利用した平文認証情報の露出の報告</h2>
+<p>Wireshark で平文の IMAP ログインを確認した後、私たちは参加者に直接通知するため、Splunk SOAR で <strong>Password in Clear Text</strong> プレイブックを実行した。そのメールでは、メールアプリがパスワードを暗号化せずに送信していたこと、および同じ接続でやり取りされたメッセージも、ネットワークトラフィックを見ることができる者には読み取れることを説明した。私たちは、参加者がメールプロバイダーと協力して暗号化を有効にできるよう、調査結果を一緒に確認することを申し出た。</p>
+<h2>得られた教訓</h2>
+<ul><li><strong>接続ログでセッションを見つけ、パケットキャプチャで何が起きたかを検証する。</strong> ログは私たちを IMAP トラフィックへと導いた。パケットは、メールアプリが認証情報を平文で送信し、サーバーがそのログインを受け付けたことを示した。</li><li><strong>プロトコル全体で検知のカバレッジを確認する。</strong> 暗号化されていない HTTP で送信された認証情報を捕捉するルールは、メールプロトコルでの同じ露出を見逃す可能性がある。IMAP などのプロトコルについてカバレッジを見直すことで、チームはハントで見つける前にギャップを特定できる。</li><li><strong>通知を自動化し、メッセージについてはアナリストが責任を持ち続ける。</strong> Splunk SOAR のプレイブックにより、連絡を一貫したものにできる。それでも、アナリストは、誰が受け取るべきかを確認し、証拠が何を示しているかを説明し、参加者に実用的な次のステップを示す必要がある。</li></ul>
+<p>私は以前 SOC で働いていたが、Cisco Live APJC は Agentic SOC での初めての経験だった。最も楽しかったのは、エージェントと人間のチームと一緒に働いたこと、そしてアナリストがライブの調査でネットワークログ、パケットキャプチャ、自動化をどのようにまとめ上げるかを見たことだ。イベントを通じて常に指導と支援をくれた Jessica Oppenheimer と Shaun Coulter に感謝する。</p>
+<p>Cisco Live APJC Agentic SOC のチームによる他のブログもぜひ確認してほしい。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://blogs.cisco.com/security/clapjc-agentic-soc-mailboxes" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17423'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
