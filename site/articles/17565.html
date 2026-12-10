@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ハッカー、完全なroot権限を与えかねないCisco Secure Email Gatewayの欠陥を悪用 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">ハッカー、完全なroot権限を与えかねないCisco Secure Email Gatewayの欠陥を悪用</h1>
+  <div class="r-orig">Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access</div>
+  <div class="r-meta"><span class="site">The Hacker News</span><span>2026-12-11 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>Cisco は、実環境で積極的に悪用されている、Secure Email Gateway に影響を及ぼす深刻度 Critical のセキュリティ上の欠陥に対するセキュリティ更新プログラムを公開した。</p>
+<p><strong>CVE-2026-131530</strong>（CVSS スコア: 6.5）として追跡されているこの脆弱性は、Cisco Secure Email Gateway 向け Cisco AsyncOS Software の Anti-Spam エンジンに影響を及ぼすコードインジェクションの事例であり、認証されていないリモートの攻撃者が、任意のコードを注入し、基盤となるオペレーティングシステム上で root 権限で任意のコマンドを実行できる可能性がある。</p>
+<p>「この脆弱性は、メールヘッダーの解析ロジックにおける保護が不十分であることに起因する。攻撃者は、特定の SMTP ヘッダーに任意のコードを隠した細工されたメールメッセージを、影響を受けるデバイス経由で送信することで、この脆弱性を悪用できる可能性がある」と Cisco はアドバイザリで述べた。</p>
+<p>「悪用に成功すると、攻撃者は任意のコードを注入でき、基盤となるオペレーティングシステム上で root 権限によるコマンド実行につながる可能性がある。」</p>
+<p>CVSS スコアはより低いものの、Cisco は、個別には最大でも Medium の深刻度と評価される複数の弱点の連鎖であり、組み合わされると攻撃者が権限を root に昇格させることが可能になり得るため、Security Impact Rating（SIR）を Medium ではなく Critical と割り当てたと述べた。</p>
+<p>この脆弱性は、デバイスの構成にかかわらず、物理・仮想の両方の Cisco Secure Email Gateway に影響を及ぼす。Secure Email and Web Manager および Secure Web Appliance は、この欠陥の影響を受けない。</p>
+<p>このネットワーク機器企業が公開したソフトウェア更新プログラムは、攻撃チェーン全体を阻止する。この問題は、ライセンスされサポートされているすべての Cisco AsyncOS Software リリースにおいて、Anti-Spam エンジンのバージョン 3.13.3-118 以降で対処されている。</p>
+<p>Cisco Secure Email Cloud Gateway を使用している顧客には、対応は不要である。Cisco が、その環境の標準的なアップグレードプロセスの一環として、すでに修正を適用しているためである。</p>
+<p>Cisco はまた、Anti-Spam エンジンの更新にはソフトウェアのアップグレードも製品の再起動も不要であると述べた一方、自動更新を無効にしている場合は更新を手動で適用すべきだと強調した。自動更新を有効にしている顧客は、更新を完了するために何らかの対応を取る必要はない。</p>
+<p>同社は、この欠陥を武器化した攻撃の性質を明らかにしなかったが、2026年12月に「積極的な悪用」を認識したことを認めた。この問題は社内のセキュリティスキャン中に発見されたという。</p>
+<p>この脆弱性の悪用試行の兆候を確認するため、Cisco は顧客に対し、コマンド esa-appliance&gt; grep "System Security" system_logs を使用して system_logs を確認し、出力に以下のログメッセージのいずれかがないか確認するよう促している -</p>
+<ul><li><strong>System Security: Suspected compromise indicator was found. Contact TAC for further recommendations.</strong> - 侵害を検出</li><li><strong>System Security: Security scan did not complete. Contact TAC for further recommendations.</strong> - さらなるサポートについては Cisco Technical Assistance Center（TAC）に連絡する。</li><li><strong>System Security: No compromise indicator was found.</strong> - 侵害は検出されていない。Anti-Spam エンジンを修正済みバージョンに更新する。</li></ul>
+<p>「この脆弱性の悪用に成功すると、攻撃者は root 権限でコマンドを実行できる可能性がある」と Cisco は述べた。「このレベルのアクセス権があれば、攻撃者は悪用の証拠や侵害の痕跡を削除または隠蔽できる可能性がある。」</p>
+<p>同社はまた、顧客に以下の手順を実施するよう推奨している -</p>
+<ul><li>影響を受けたデバイスの外部にあるネットワークログとファイアウォールログを照合し、疑わしい可能性のある活動を特定する</li><li>影響を受けたデバイスから外部 IP アドレスに対して開始された予期しないアップロード</li><li>悪意のある IP アドレスからのダウンロード</li></ul>
+<p>この動きを受け、米国サイバーセキュリティ・インフラストラクチャセキュリティ庁（CISA）は、この欠陥を Known Exploited Vulnerabilities（KEV）カタログに追加し、連邦文民行政機関（FCEB）に対し、2026年12月12日までに修正を適用することを義務付けた。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17565'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>F5、悪用された2件の脆弱性を報告、うち1件はAIツールの脆弱性 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">F5、悪用された2件の脆弱性を報告、うち1件はAIツールの脆弱性</h1>
+  <div class="r-orig">F5 Reports Two Exploited Vulnerabilities, One in Its AI Tools</div>
+  <div class="r-meta"><span class="site">Brief IA</span><span>2026-12-11 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>F5、悪用された2件の脆弱性を報告、うち1件はAIツールの脆弱性</h2>
+<p>F5は12月9日、BIG-IP Access Policy Manager (APM) と、AI Guardrails および AI Red Team における、すでに悪用されている2件の脆弱性を公表した。CISAは同日、これらを Known Exploited Vulnerabilities (KEV) カタログに追加した。悪用の条件は異なり、一方は認証なしで攻撃できるが、もう一方は昇格された管理者権限を必要とする。</p>
+<h2>CISA、別個の期限を設定</h2>
+<p>連邦民間機関に対し、CISAはBIG-IP APMについて12月12日の期限までの是正を求めている。また、フォレンジック調査も求めている。侵害が発生している場合、パッチの適用だけでは不十分な可能性がある。F5は、影響を受けるブランチ向けの利用可能なアップデートを、各バージョンに合わせた指針とともに詳述している。</p>
+<p>F5は侵害指標を公開しており、攻撃されたデバイスによって異なる可能性があるとしている。熟練した攻撃者は痕跡を隠すこともできると、同社は警告している。同社によれば、侵害がないことを証明することはできず、疑わしいデバイスはすべて侵害されたものとみなすべきである。</p>
+<p>AI製品については、CISAは連邦機関に対し遅くとも12月23日までの是正を義務付けており、対応するKEVエントリには別個のフォレンジック調査の要求はない。修正はバージョン10.160.5.1で提供されている。</p>
+<h2>AIツールの脆弱性は特権アクセスを必要とする</h2>
+<p>AIアプリケーションの保護とテスト向けに設計された AI Guardrails および AI Red Team は、CVE-2026-144435 の影響を受ける。このサーバーサイドリクエストフォージェリ (SSRF) のCVSSスコアは10点満点中8.5である。脆弱なバージョンは10.102.0から10.160.5.1より前のものまでである。</p>
+<h3>プロが毎晩読むAIブリーフ</h3>
+<p>最良のAI記事7本、要点を5分で。無料。</p>
+<p><strong>登録時に付属:</strong> 最良のAIガイドと比較の厳選。</p>
+<p>ペースを選ぶ</p>
+<p>無料 · スパムなし · 1クリックで登録解除</p>
+<p>F5によれば、この攻撃にはWebインターフェース上で昇格された管理者権限を持つ認証済みアカウントが必要である。また、CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL 設定が、デフォルト構成に反して True に設定されていることも前提となる。これらの条件下で、攻撃者はローカルネットワーク内の内部サービスにHTTPリクエストを送信できる可能性がある。</p>
+<p>F5は、攻撃が正規の認証済みユーザーによって実行され得るため、これらの製品への同時アクセスを可能にする実行可能な緩和策はないと述べている。同社によれば、唯一の緩和策は、完全には信頼できないユーザーのアクセスを取り消すことである。</p>
+<h2>BIG-IP APMは認証なしの攻撃を可能にする</h2>
+<p>CVE-2026-145717 として識別されるBIG-IP APMの脆弱性は、eval インジェクションであり、CVSSスコア10点満点中9.8で、クリティカルに分類されている。これは、動的に評価されるコード内のディレクティブの不適切な無害化に相当するカテゴリであるCWE-95に該当する。F5は、認証されていないリモートの攻撃者が、Traffic Management Microkernel (TMM) によって自らのコードを実行させることができる可能性があると述べている。</p>
+<p>F5によれば、悪用にはBIG-IP APMが有効化されており、Virtual Desktop Infrastructure (VDI) プロファイルが構成されていることが必要である。同社は、この欠陥の所在を、機器を管理するコントロールプレーンではなく、アプリケーショントラフィックを処理するデータプレーンとしている。影響を受けるバージョンには、BIG-IP 21.1.0、17.5.x、17.1.x が含まれる。</p>
+<p>F5は、この報告をMandiantのMagnus Stubman氏によるものとしている。ベンダーは、この脆弱性を悪用する攻撃を認識していることを確認している。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.briefia.fr/en/article/f5-signale-deux-failles-exploitees-dont-une-dans-ses-outils-ia" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17571'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>無料のCatalystスイッチ。本物の。 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">無料のCatalystスイッチ。本物の。</h1>
+  <div class="r-orig">Free Catalyst Switches. Real Ones.</div>
+  <div class="r-meta"><span class="site">Cisco Blogs</span><span>2026-12-11 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>DevNet Sandbox カタログは、これまで仮想 IOS XE を惜しみなく提供してきた。Cat8000v と Catalyst 9000v は、多くのエンジニアに最初の RESTCONF コールを教えてきたし、これからもそうあり続ける。</p>
+<p>しかし、仮想スイッチで得られるものには限りがある。埋めるべき ASIC も、使い切るべき TCAM も、電力予算も、光モジュールも、コンテナを動かす場所もない。いずれ、あらゆる自動化プロジェクトは実際のシリコンと向き合わなければならず、これまでそれは購入を意味していた。</p>
+<p><strong>それが変わった。</strong></p>
+<p><strong>Cat9300: プログラマビリティのフラッグシップ</strong></p>
+<p>UADP 3.0 を搭載した物理 Catalyst 9300 で、SSH、NETCONF、RESTCONF、gNMI が利用可能。Docker イメージをビルドし、IOx と AppGigabitEthernet ポートを通じて実際にスイッチ上で実行できる。これは仮想イメージでは提供できない唯一のものである。</p>
+<p><strong>Cat9200CX: 導入そのままのキャンパスアクセス</strong></p>
+<p>コンパクトな Catalyst 9200CX を、スタックとして提供する。レイヤー 2 の挙動、スタッキングの状態、インライン給電を、配線クローゼットにある実際の機器と同じ装置で検証する場所である。</p>
+<p><strong>ハードウェアを使う価値</strong></p>
+<ul><li><strong>運用データ（oper data）は本物である。</strong> プラットフォーム YANG モデルは、空のコンテナではなく、トランシーバーの稼働状態、消費電力、環境の読み取り値をリアルタイムで返す。ここで構築したテレメトリは、本番環境で機能するテレメトリである。</li><li><strong>制限は本物である。</strong> SDM テンプレートと TCAM の割り当ては実際に作用する。仮想スイッチなら通してしまう設定がここでは失敗することがあり、それはまさにラボに教えてほしいことである。</li><li><strong>アプリケーションホスティングは本物である。</strong> ネットワークエッジのコンテナは、スライドの中の話ではなくなり、自分のイメージを使ってスイッチ上に展開した実物になる。</li><li><strong>スタッキングと PoE は本物である。</strong> StackWise の状態とインライン給電の電力予算には、仮想環境での同等物がない。</li></ul>
+<p><strong>コーヒーが冷める前に</strong></p>
+<p>どちらのラボも、より大きな予約環境で必要となる 30 分ではなく、数分でビルドされる。機器はすでにラックに設置され、待機している。起動のたびに、AAA に裏付けられた専用の認証情報が生成され、あなたに届く前に SSH と RESTCONF でテストされる。したがって、それが見えているなら、すでに動作する。権限レベルは 15、API は有効で、自動化の準備ができている。</p>
+<p>これらのラボには Web UI もある。仮想サンドボックスの多くはポート 443 を RESTCONF に割り当てているが、スクリプトを書く前に機能を画面上で操作して確かめたい場合に便利である。</p>
+<p><strong>今すぐ試す</strong></p>
+<p>無料の Cisco アカウントで developer.cisco.com/sandbox にサインインし、カタログで <strong>Cat9300</strong> または <strong>Cat9200CX</strong> を検索する。以下のリンクからも見つけられる。</p>
+<p>https://devnetsandbox.cisco.com/DevNet/catalog/cat9200CX_cat9k</p>
+<p>https://devnetsandbox.cisco.com/DevNet/catalog/cat9300_cat9k</p>
+<p>*上手に共有するための注意: これらは実在の人々が使う実在のスイッチである。管理インターフェースと AAA の設定には手を触れず、作成するオブジェクトには見分けのつく接頭辞を付けること。終了時には何も保存されないため、作業内容は実行中の設定（running config）ではなくバージョン管理に保管すること。これらのサンドボックスを楽しんでいただき、楽しいラボ作業を。*</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://blogs.cisco.com/cisco-devnet/devnet-sandbox-catalyst-9300-9200cx" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17562'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
