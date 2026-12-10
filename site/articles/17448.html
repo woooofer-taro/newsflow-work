@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Arqit、Juniper Networks、量子セキュリティを既存のネットワークと組み合わせる — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">Arqit、Juniper Networks、量子セキュリティを既存のネットワークと組み合わせる</h1>
+  <div class="r-orig">Arqit, Juniper Networks Pair Quantum Security With Existing Networks</div>
+  <div class="r-meta"><span class="site">Quantum Zeitgeist</span><span>2026-12-10 13:00</span><span>発表</span></div>
+  <article class="r-body">
+<p>サイバー暗号の脆弱性が急速に迫っている組織は、すでに NSM-10 および NCSC の移行期限による圧力を受けている。ソフトウェア定義の暗号化は、高価なハードウェアのアップグレードや暗号化装置なしに、ファイアウォールや VPN を通過する転送中のデータに量子耐性のある保護を素早く追加する。これは「Harvest Now, Decrypt Later」の脅威にさらされている重要な領域である。両社は、パートナーにとっての明確なビジネス上のインセンティブを強調し、暗号分野の新興領域では「Early movers own the market」と繰り返している。この協業は、高価なインフラの置き換えを必要とせずに量子耐性のあるセキュリティを提供することを目指している。</p>
+<h2>暗号資産群の量子リスク評価</h2>
+<p>Juniper Networks のアプローチは、脆弱な暗号がどこに存在するかを特定することに焦点を当てており、組織が直ちに高価なインフラの置き換えを行うことなく、それらのリスクを管理下に置くことを可能にする。この評価機能はパートナーシップの中心であり、量子耐性のあるソリューションを導入する前に、組織の「暗号資産群（cryptographic estate）」を把握するための道筋を提供する。このアプローチは、ミッションデータが長期的な機密性を必要とし、従来のハードウェア暗号化装置が重量、予算、柔軟性の制約をもたらす防衛・国家安全保障の用途に特に関連している。</p>
+<p>Juniper Networks は、現代の業務が認証、ネットワークアクセス、データ共有における信頼に依存しており、そのすべてが暗号によって支えられていること、そしてソフトウェア定義の暗号化をカスタムソリューションに統合できることを強調している。金融サービス向けに構築された 2 つのソフトウェア製品は、暗号リスクを迅速に評価し、その後、業務に支障を来すことなく価値あるデータを攻撃から保護する。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://quantumzeitgeist.com/juniper-networks-arqit-pair-quantum/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17448'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
