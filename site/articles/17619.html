@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>QNAP、ADRA NDR XをサードパーティスイッチへのサポートおよびネットワークふるまいのAnomaly検知に拡張 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">QNAP、ADRA NDR XをサードパーティスイッチへのサポートおよびネットワークふるまいのAnomaly検知に拡張</h1>
+  <div class="r-orig">QNAP extends ADRA NDR X to include support for third-party switches and detection of network behavior anomalies</div>
+  <div class="r-meta"><span class="site">Letem světem Applem</span><span>2026-12-11 21:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>QNAP® Systems, Inc.（ストレージ、ネットワーキング、データ保護ソリューションの大手イノベーター）は本日、ADRA NDR X v1.1.0を発表した。ADRA NDR Xは、QNAP NASをプロアクティブなネットワーク脅威検知・対応（NDR）の専用センターに変える、ライセンス不要のネットワークセキュリティソリューションである。対応スイッチに接続すると、NASは内部ネットワーク上の悪意ある活動を検知し、高リスクのデバイスを隔離できる。新バージョンでは、QNAPスイッチに加えて、一部のCisco、Aruba、HPEスイッチモデルにも対応し、ネットワーク行動異常検知、スイッチ設定の管理、Action Centerなどの新機能を導入する。これにより、企業はより低コストで内部ネットワークの保護を強化できる。</p>
+<p>「ランサムウェアはもはや境界を通じてのみネットワークに侵入するわけではありません。プリンターやIPカメラなど、放置されがちなデバイスが、攻撃の侵入口になるケースが増えています。しかし、中小企業にとって、専用のNDR設備に投資し、サイバーセキュリティ専門家チームの継続的な稼働を確保することは容易ではありません」と、QNAPのプロダクトマネージャーであるRebecca Yenは述べた。「ADRA NDR X 1.1.0により、企業が既存のNASサーバーとネットワークインフラを使って内部ネットワークの可視性を得られるようにしたいと考えています。これにより、リソースに制約のあるIT チームは、機器への投資を抑えながら、脅威をタイムリーに検知して対応できます。」</p>
+<p><strong>ADRA NDR X 1.1.0の新機能</strong></p>
+<ul><li><strong>サードパーティ製スイッチへの対応：</strong> QNAPスイッチに加えて、ADRA NDR XはCisco Catalyst 3850/3650シリーズ、Aruba 3810M、HPE FlexNetwork 5130 HIにも対応した。これらのスイッチのいずれかを追加すると、ADRA NDR Xは、選択したタグに基づいて、スイッチで有効にする必要がある設定を表示する。</li><li><strong>行動異常の検知：</strong> 脅威分析に、定期的な接続、ネットワーク内での横展開、データ流出など、デバイスのネットワーク行動に関するイベントも含まれるようになった。これらのイベントは、デバイスのリスクレベルの判定や保護ポリシーで考慮される。さらに、行動異常検知は、少なくとも7日間監視されたデバイスを1時間ごとにチェックし、新たに使用されたプロトコルや接続数の急増など、通常のトラフィックとは大きく異なるネットワーク活動を探す。検知された変化が表示されるため、管理者はその活動が想定されたものかどうかを評価できる。</li><li><strong>スイッチ設定の確認：</strong> この機能は、登録されたスイッチのACL、ポートミラーリング、VLANの設定を定期的に確認する。変更が検知された場合は、「今すぐ修正」機能を使って元の設定に復元できる。</li><li><strong>イベントセンター：</strong> 管理者の注意が必要なものがすべて1か所にまとめられ、重大度順に並べられる。直接解決できる項目には、適切な対応を実行するためのボタンがあり、日々のネットワーク管理が容易になる。</li><li><strong>IPカメラとプリンターの認識：</strong> デバイスページは、ネットワーク上のIPカメラとプリンターを認識し、デバイスの種類でラベル付けする。種類によるフィルタリングと検索により、放置されがちなデバイスを簡単に特定できる。</li></ul>
+<p><strong>ADRA NDR Xの主な機能</strong></p>
+<ul><li><strong>ネットワークを遅くしないオフストリーム分析：</strong> ADRA NDR Xは、スイッチのポートミラーリングによって得られたネットワークパケットのコピーを分析するため、企業のネットワークトラフィック自体はNASを通過しない。通常は、各デバイスから選択されたパケットのみを確認する。デバイスが疑わしいと評価された場合にのみ、その特定のデバイスのパケットの完全な分析を行う。これにより、NASの計算負荷を最小限に抑える。</li><li><strong>3段階の的を絞った防御：</strong> Threat WatchとThreat Trapが不審な活動を検知する。Deep Threat AnalysisとThreat Correlation Analysisが攻撃の種類とリスクレベルを判定する。その後、システムはネットワーク全体を停止させることなく、高リスクのデバイスを自動的に隔離する。</li><li><strong>レポート作成のための2つの主な機能：</strong></li></ul>
+<p>○ セキュリティイベント分析レポート：詳細な脅威分析によって検知された個々のイベントについて、SIDシグネチャに基づくAI生成の脅威緩和推奨事項、イベントの前後15分間のネットワーク接続履歴の可視化、MITRE ATT&amp;CK®フレームワークへのマッピングを提供する。<br>○ セキュリティ概要レポート：指定した期間の全体的なリスクを要約する。</p>
+<ul><li><strong>2層のスイッチアーキテクチャ：</strong> 個々のバックボーンスイッチの下にアクセススイッチを登録することで、それらのネットワークトラフィックにも監視を拡張でき、階層構造を持つ大規模ネットワークについて、より包括的な概要を得られる。</li></ul>
+<p><strong>システム要件</strong></p>
+<ul><li><strong>QNAP OS：</strong> QTS 5.2.9.3471以降、またはQuTS hero h5.2.9.3471以降。高可用性（HA）構成には対応していない。</li><li><strong>メモリ：</strong> 搭載メモリが8 GB以上</li><li><strong>対応スイッチ：</strong></li></ul>
+<p>○ 対応するQNAP QSWスイッチモデル（対応するファームウェアバージョンと、ADRA NDR機能の有効化が必要）<br>○ Cisco Catalyst 3850/3650シリーズ（Cisco IOS XE 16.9.3a以降）<br>○ Aruba 3810M（KB.16.10.0009以降）<br>○ HPE FlexNetwork 5130 HI（Comware 7.1.045, Release 1120P10）</p>
+<ul><li><strong>ソフトウェアの提供：</strong> ADRA NDR Xは、対応するQNAP NASサーバーのApp Center経由で無料でダウンロードしてインストールできる。</li></ul>
+<p>詳細情報とQNAPの全製品ラインアップは、www.qnap.comで確認できる。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.letemsvetemapplem.eu/en/2026/12/10/qnap-rozsiruje-adra-ndr-x-o-podporu-prepinacu-dalsich-vyrobcu-a-detekci-anomalii-v-sitovem-chovani/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17619'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
