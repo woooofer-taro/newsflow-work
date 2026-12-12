@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>今週の脆弱性: IIS、Fortinet、Palo Alto、F5の7件の欠陥 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">今週の脆弱性: IIS、Fortinet、Palo Alto、F5の7件の欠陥</h1>
+  <div class="r-orig">Vulnerabilities of the week: 7 gaps in IIS, Fortinet, Palo Alto and F5</div>
+  <div class="r-meta"><span class="site">SecNews.gr</span><span>2026-12-12 13:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>今週の脆弱性:IIS、Fortinet、Palo Alto、F5 における7件の欠陥 - SecNews.gr</p>
+<p>12月5日～11日の週の<strong>脆弱性</strong>には共通点があった。ネットワーク境界に置かれたシステムに対する攻撃が確認されたことである。ベンダーまたは CISA によれば、<strong>Microsoft IIS</strong>、<strong>Palo Alto Networks</strong> のファイアウォール、<strong>FortiManager</strong>、<strong>F5 BIG-IP APM</strong>、そして Linux カーネルが脆弱であり、Citrix と TeamViewer は重大な脆弱性にパッチを適用した。</p>
+<h3><strong>Microsoft IIS: CVE-2026-105519 に対する緊急修正</strong></h3>
+<p>Microsoft は、Windows の Web サーバーである <strong>IIS</strong> 向けに、<strong>CVE-2026-105519</strong> を修正する月次外の更新プログラムを公開した。12月10日付の MSRC のガイダンスによれば、同社はこの欠陥がすでに悪用されていることを把握しており、深刻度を重大と評価している。認証されていない攻撃者がアクセス制限を回避でき、設定によってはリモートコード実行を達成することさえ可能である。</p>
+<p><strong>概要</strong><br><strong>影響を受ける対象:</strong> Windows および Windows Server 上の IIS サーバー。主に ASP.NET フォーム認証のアプリケーションをホストするもの。<br><strong>パッチ:</strong> Windows のバージョンごとの標準外パッケージと、.NET Framework の更新プログラム。再起動が必須。<br><strong>悪用の状況:</strong> あり。Microsoft によれば（「active exploitation を把握している」）。<br><strong>対処:</strong> まずインターネットに面したサーバーを更新し、再起動し、盗まれたマシンキーがないか確認する。</p>
+<p>バージョンごとのパッケージとサーバーの確認方法は、IIS の緊急パッチに関する当社の記事にまとめている。同じ週の前には ASP.NET の NemesIIS 脆弱性があった。</p>
+<h3><strong>Palo Alto PAN-OS: SAML 認証エラー</strong></h3>
+<p>Palo Alto Networks は12月9日、CVE-2026-0342 に関するセキュリティ情報を公開した。エクスプロイト成熟度スコアは 8.3 で、「ATTACKED」の評価である。認証されていないユーザーが、細工した SAML レスポンスを送信することで、ファイアウォールを停止させたり、内部サービスへ不正なリクエストを送信させたりすることができる。</p>
+<p><strong>概要</strong><br><strong>影響を受ける対象:</strong> 有効な SAML 認証プロファイルを持つ PA-Series および VM-Series のファイアウォールと Panorama。Cloud NGFW は影響を受けない。<br><strong>パッチ適用済みバージョン:</strong> PAN-OS 12.2.4-h5、12.1.11-h1、11.2.16-h4、11.1.16-h8、10.2.18-h16 以降。追加のバージョンは12/16に提供予定。<br><strong>悪用の状況:</strong> あり。セキュリティ情報では「ATTACKED」に分類されている。<br><strong>対処:</strong> パッチが提供されているものは更新し、管理機能と Captive Portal を信頼できる内部 IP アドレスに制限する。</p>
+<p>12月16日の修正を待つ場合は、今すぐアクセス制限を実施すべきである。業界および報告要件の詳細については、PAN-OS の SAML バグに関する当社の記事を参照のこと。</p>
+<h3><strong>FortiManager と FortiAnalyzer: アカウントなしでのコマンド実行</strong></h3>
+<p>Fortinet は FG-IR-26-290 のセキュリティ情報で、CVSS スコア 9.6 の <strong>CVE-2026-147577</strong> が FortiManager に対する攻撃ですでに悪用されていることを確認した。これは管理インターフェースにおける不適切な認証であり、認証されていない攻撃者が、細工した HTTP または HTTPS リクエストを通じてコードまたはコマンドを実行できる。</p>
+<p><strong>概要</strong><br><strong>影響を受ける対象:</strong> FortiManager、FortiAnalyzer およびそのクラウド版。8.0.1 から 8.0.2 および 7.6.8。ブランチ 7.4 と 7.2 は影響を受けない。<br><strong>パッチ適用済みバージョン:</strong> 8.0.3 および 7.6.9 以降。<br><strong>悪用の状況:</strong> あり。Fortinet は、このバグが FortiManager で「悪用されているのが確認された（was found being exploited in the wild）」と報告している。<br><strong>対処:</strong> 更新し、管理機能を信頼できる IP アドレスに制限し、/tmp/a_auth_keys.bak ファイルがないか確認する。</p>
+<p>Fortinet は攻撃者の IP アドレスを4つも公開した。CISA は、当社の FortiManager に関する記事で書いたとおり、12月10日にこの脆弱性を KEV リストに追加した。</p>
+<h3><strong>F5 BIG-IP APM: VDI プロファイルを介したコード実行</strong></h3>
+<p>F5 は、悪用可能な2件の脆弱性について警告しており、CISA は12月9日の発表でこれらを KEV リストに追加した。最も深刻な <strong>CVE-2026-145717</strong> は、BIG-IP Access Policy Manager における eval インジェクションの欠陥である。Help Net Security によれば、APM が VDI プロファイルとともに有効である場合に、リモートの認証されていない攻撃者が Traffic Management Microkernel に任意のコードを実行させることができる。</p>
+<p><strong>概要</strong><br><strong>影響を受ける対象:</strong> VDI プロファイルを持つ BIG-IP APM 21.1.0、17.5.0 から 17.5.1、および 17.1.0 から 17.1.3。また F5 AI Guardrails と AI Red Team（CVE-2026-144435）。<br><strong>修正済みバージョン:</strong> BIG-IP APM の各ブランチ向けのエンジニアリング hotfix。AI Guardrails と AI Red Team は 10.160.5.1。<br><strong>悪用の状況:</strong> あり。F5 は「この脆弱性が悪用されたことを把握した」と報告している。<br><strong>対処:</strong> hotfix を適用する。または暫定措置として F5 サポート経由で iRule による対策を行い、公開されているエクスプロイトの痕跡を確認する。</p>
+<p>F5 は、侵害されたすべてのシステムが同じ痕跡を示すわけではないと述べており、そのため監査は更新で終わらない。詳細は BIG-IP APM に関する当社の記事を参照のこと。</p>
+<h3><strong>Linux カーネル: CVE-2026-52910 による root 権限</strong></h3>
+<p>12月9日の同じ CISA の発表には、Linux カーネルの BPF reuseport メカニズムにおけるレースコンディションである <strong>CVE-2026-52910</strong> も含まれていた。当社の分析で説明したとおり、ローカルユーザーはこれを悪用して root 権限を取得でき、コンテナを持つノードではそこから脱出できる。詳細はカーネルの脆弱性に関する当社の記事を参照のこと。</p>
+<p><strong>概要</strong><br><strong>影響を受ける対象:</strong> 「bpf: Free reuseport cBPF prog after RCU grace period」パッチが適用されていない Linux カーネルを使用するサーバーおよびコンテナホスト。<br><strong>パッチ適用済みバージョン:</strong> ディストリビューションの更新されたカーネル。Ubuntu はこの脆弱性の優先度を「High」としている。<br><strong>悪用の状況:</strong> あり。CISA は active exploitation の証拠に基づいて KEV に追加した。<br><strong>対処:</strong> カーネルを更新して再起動する。まず複数ユーザーのサーバーとコンテナノードから行う。</p>
+<h3><strong>Citrix NetScaler: 12件のバグのうち4件が重大</strong></h3>
+<p>Citrix は、NetScaler ADC、Gateway、SVM の12件の脆弱性について、セキュリティ情報 CTX697390 を公開した。スコア 9.4 の <strong>CVE-2026-141110</strong> は、攻撃者が SVM 管理アドレスに到達した場合に認証バイパスを許す。スコア 9.3 の CVE-2026-141111 から 141113 は、サービス拒否およびコード実行の可能性につながりうるメモリエラーである。</p>
+<p><strong>概要</strong><br><strong>影響を受ける対象:</strong> NetScaler ADC、NetScaler Gateway、NetScaler SVM。<br><strong>パッチ適用済みバージョン:</strong> 14.1-73.64 および 13.1-64.43 以降。FIPS/NDcPP 版は 13.1-37.296。<br><strong>悪用の状況:</strong> まだ報告されていない。<br><strong>対処:</strong> アップグレードし、デバイスが Gateway、AAA、またはロードバランサーとして構成されているかを確認する。これらは重大なエラーの前提条件である。</p>
+<p>各エラーの条件については、12件の NetScaler 脆弱性に関する当社の記事で説明している。</p>
+<h3><strong>TeamViewer: CVSS 10 の脆弱性チェーン</strong></h3>
+<p>TeamViewer は、TV-2026-1017 のセキュリティ情報で、ネットワーク経由でのコード実行を可能にしうる最大評価 10.0 の脆弱性チェーンである CVE-2026-125690 にパッチを適用した。同社は、ユーザーに通知できるよう、現時点では技術的な詳細を伏せている。</p>
+<p><strong>概要</strong><br><strong>影響を受ける対象:</strong> Windows、Linux、macOS 上の TeamViewer Full Client、Host、Quick Support、Portable、モバイルアプリ、および古いブランチ。<br><strong>パッチ適用済みバージョン:</strong> デスクトップアプリは 15.84.7、Windows 7 および 8 は 15.64.12、14.7 ブランチは 14.7.48883。<br><strong>悪用の状況:</strong> なし。TeamViewer によれば（「悪用されたという兆候はない」）。<br><strong>対処:</strong> プログラムがインストールされているすべてのコンピューターを直ちに更新する。</p>
+<p>追加の措置として、脆弱なバージョンのデバイスは、過去に接続したことのあるパートナーからの接続のみを受け付けるようになったが、これは更新の代わりにはならない。詳細は TeamViewer の脆弱性に関する当社の記事を参照のこと。</p>
+<h3><strong>ギリシャにとっての意味は?</strong></h3>
+<p>我々が確認した Microsoft、Palo Alto Networks、Fortinet、F5、Citrix、TeamViewer のいずれのセキュリティ情報にも、ギリシャまたはキプロスの被害者への言及はない。国家サイバーセキュリティ機関は12月9日、Microsoft IIS システムの緊急防護に関するプレスリリースを出した。その他の脆弱性については、確認した時点で同機関のホームページに個別の発表は見つからなかった。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.secnews.gr/en/758325/eupatheies-tis-evdomadas-11-december-2026/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17678'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>F5 BIG-IP APM: 悪用が確認されている重大なRCE脆弱性 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">F5 BIG-IP APM: 悪用が確認されている重大なRCE脆弱性</h1>
+  <div class="r-orig">F5 BIG-IP APM: Critical RCE vulnerability actively exploited</div>
+  <div class="r-meta"><span class="site">SecNews.gr</span><span>2026-12-12 13:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>F5 は、<strong>BIG-IP APM</strong>、<strong>AI Guardrails</strong>、<strong>AI Red Team</strong> に影響する 2 件の深刻なセキュリティ脆弱性について警告した。これらはすでに悪用されている。<strong>BIG-IP APM</strong> の脆弱性（識別子 <strong>CVE-2026-145717</strong>）は、認証されていないリモートの攻撃者がシステム上で任意のコードを実行することを可能にする。もう 1 件の脆弱性は、同社の人工知能ツールにおける <strong>SSRF</strong> に関するものである。CISA は直ちに対応し、2026年12月9日に両方の脆弱性を <strong>Known Exploited Vulnerabilities (KEV)</strong> に追加した。</p>
+<p>この開示は、攻撃者がインターネットに公開されたネットワーク機器やアクセス管理プラットフォームをますます標的にしている時期に行われた。F5 製品は企業環境で <strong>ID 管理、アプリケーション配信、リモートアクセス</strong> のために広く使われており、特に魅力的な標的となっている。攻撃の詳細が広く公開される前から有効なエクスプロイトが存在していることは、これらの製品を使用するあらゆる組織にとって重大な危険信号である。</p>
+<p>The Hacker News によると、F5 は両方の脆弱性が実際の攻撃で悪用されていることを把握していると確認したが、攻撃者、被害者の数、作戦の規模についてはこれ以上の詳細を明らかにしていない。<strong>米国</strong>、<strong>カナダ</strong>、<strong>ベルギー</strong>の政府機関が直ちに対応したことは、この脅威が高い重大度と評価されていることを示唆している。</p>
+<p><strong>関連記事：</strong> F5 BIG-IP APM Zero-Day: Critical RCE vulnerability exploited</p>
+<h3><strong>BIG-IP APM：直ちに対応が必要な重大な RCE 脆弱性</strong></h3>
+<p>脆弱性 <strong>CVE-2026-145717</strong> は <strong>CVSS v3: 9.8</strong>、<strong>CVSS v4: 9.3</strong> と評価されており、重大なセキュリティ問題である。この欠陥は、APM が有効で、かつ <strong>Virtual Desktop Infrastructure (VDI)</strong> が有効な場合の <strong>BIG-IP Access Policy Manager (APM)</strong> に影響する。これらの状況下では、認証されていないリモートの攻撃者が、<strong>Traffic Management Microkernel (TMM)</strong> に攻撃者が与えたコードを実行させることができる。</p>
+<p>エクスプロイトに有効な認証情報が不要である可能性があることから、この脆弱性は極めて危険である。攻撃者は、<strong>BIG-IP システム上でコードを実行し、アクセスポリシーやシステム構成を変更し、セッションおよび認証データを取得または操作し</strong>、デバイスを保護対象アプリケーションへの侵入口として使用し、VDI インフラストラクチャや内部管理ネットワークへ横方向に移動する可能性がある。CISA は、連邦機関がパッチを適用する期限を <strong>2026年12月12日</strong> に設定した。</p>
+<p><strong>BIG-IP APM</strong> は通常、企業インフラストラクチャの重要な箇所、すなわち ID、リモートアクセス、アプリケーション配信、仮想デスクトップの境界に配備される。このレベルの脆弱性は、アクセスゲートウェイの背後にある ID インフラストラクチャ全体およびアプリケーションを露出させ、企業ネットワークにとって全面的な侵害のシナリオを生み出す可能性がある。</p>
+<h3><strong>BIG-IP APM と AI Guardrails：脆弱性の技術的詳細</strong></h3>
+<p>2 件目の脆弱性 <strong>CVE-2026-144435</strong> は、<strong>CVSS v3 スコア 6.5</strong>、<strong>CVSS v4 スコア 8.5</strong> で、<strong>F5 AI Guardrails</strong> と <strong>F5 AI Red Team</strong> の Web インターフェースに影響する。この欠陥は、<strong>CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL</strong> 設定パラメータがデフォルト以外の値 <strong>True</strong> に設定されている場合に引き起こされる。この条件下では、昇格された管理者アクセス権を持つ認可された攻撃者が、アプリケーションにローカルネットワーク上のサービスへ <strong>HTTP</strong> リクエストを送信させることができる。</p>
+<p><strong>関連記事：</strong> Drupal Core: Critical vulnerability CVE-2026-136716 actively exploited</p>
+<p>この <strong>Server-Side Request Forgery (SSRF)</strong> の挙動は、内部管理パネル、<strong>Kubernetes</strong> やコンテナ管理エンドポイント、クラウドインスタンスのメタデータサービス、監視およびオーケストレーション API、ならびに内部ネットワーク発のリクエストを信頼するその他のサービスへアクセスするために使用できる。影響を受けるバージョンは <strong>10.102.0 から 10.160.5</strong> までで、修正はバージョン <strong>10.160.5.1</strong> にある。CISA は連邦機関の期限を <strong>2026年12月23日</strong> に設定した。</p>
+<p><strong>AI Guardrails</strong> と <strong>AI Red Team</strong> は、内部のサービスモデリング、オーケストレーション、テスト、監視システムに接続されていることが多いため、AI ツールの脆弱性は特に懸念される。このようなインターフェースにおける SSRF の状態は、アプリケーション層から、インターネットに直接公開されていない内部サービスへの橋渡しを作り出し、攻撃者が組織内で横方向に移動することを可能にする。</p>
+<p><strong>BIG-IP APM</strong> の <strong>CVE-2026-145717</strong> 脆弱性については、カナダサイバーセキュリティセンターのアドバイザリによると、修正にはホットフィックス <strong>21.1.0.4.0.48.3-EHF</strong> のインストールが含まれる。管理者は、使用している <strong>BIG-IP</strong> ブランチと公式の <strong>F5</strong> アドバイザリに基づいて、正確なアップグレード経路を確認すべきである。<strong>F5 AI Gateway</strong>、<strong>BIG-IP Cloud-Native Edition</strong>、<strong>BIG-IP Next for Kubernetes</strong> は <strong>CVE-2026-144435</strong> 脆弱性の影響を受けないと記されている。</p>
+<h3><strong>BIG-IP APM と AI Guardrails システムのセキュリティガイドライン</strong></h3>
+<p>両方の脆弱性が悪用されていることを踏まえ、パッチの適用は緊急の優先事項として扱うべきである。組織は直ちに <strong>AI Guardrails</strong> と <strong>AI Red Team</strong> をバージョン <strong>10.160.5.1</strong> 以降にアップグレードし、<strong>BIG-IP APM</strong> には対応するホットフィックスをインストールすべきである。さらに、<strong>CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL</strong> パラメータが <strong>True</strong> に設定されているかを確認し、絶対に必要でない場合は安全なデフォルト値に戻すことが重要である。</p>
+<p><strong>関連記事：</strong> CVE-2026-65660: Critical SharePoint vulnerability actively exploited</p>
+<p>パッチ適用の前後で、侵害の可能性を調査することも同様に重要である。管理者は、プライベート IP アドレス、クラウドメタデータアドレス、内部管理ポートへの異常なリクエスト、予期しない管理者ログイン、構成変更、異常なプロセス実行についてログを確認すべきである。露出していたシステムは侵害された可能性があるものとして扱い、認証情報、API キー、証明書、セッションシークレットを直ちに変更すべきである。</p>
+<p>加えて、<strong>管理インターフェースを信頼できる管理ネットワークに制限し</strong>、可能な限り<strong>インターネットへの露出を取り除き</strong>、<strong>許可リストを使用し</strong>、<strong>VPN 経由でアクセスし、強力な管理者統制を行う</strong>ことが推奨される。最後に、組織は、<strong>VDI</strong> ホスト、ID プロバイダー、内部 <strong>HTTP</strong> サービス、<strong>AI</strong> モデル提供インフラストラクチャ、<strong>Kubernetes</strong> プラットフォーム、クラウドコントロールプレーンのログといった下流システムを監視し、最初の侵害後の横方向への移動を示す可能性のある不審な活動がないか確認すべきである。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.secnews.gr/en/757619/big-ip-apm-eyepatheies-f5/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17677'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>

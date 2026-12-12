@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>OpenAI、Cisco、障害発生を受けてオープンソースのセキュリティツールを公開 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">OpenAI、Cisco、障害発生を受けてオープンソースのセキュリティツールを公開</h1>
+  <div class="r-orig">OpenAI, Cisco Launch Open-Source Security Tool in Wake of Outages</div>
+  <div class="r-meta"><span class="site">Analytics India Magazine</span><span>2026-12-12 13:00</span><span>発表</span></div>
+  <article class="r-body">
+<h2>主な要点</h2>
+<ul><li>Shirudo は、OpenAI と Cisco が公開したオープンソースのツールで、更新や再起動を必要とせずに Linux システムのセキュリティを強化する。</li><li>このツールは eBPF 技術を用いて悪意のある活動を監視・ブロックし、正当な操作は継続できるようにする。</li><li>Shirudo は shield と呼ばれる小さなプログラムを使って脆弱性を標的にし、Elasticsearch に対する Java4Shell エクスプロイトをブロックすることで実演された。</li><li>この提携は、恒久的な修正を開発している間にチームがシステムを保護できるよう支援することを目的としており、脆弱性の即時解決という課題に対処する。</li><li>ツールを共同で構築することで、組織は共有された解決策を活用し、ゼロから始めることなくサイバーセキュリティを強化できる。</li></ul>
+<p>OpenAI と Cisco は、ソフトウェアの更新やシステムの再起動を必要とせずに、稼働中の Linux システムを脆弱性から保護するオープンソースのセキュリティツール Shirudo を発表した。</p>
+<p>Shirudo は、extended Berkeley Packet Filter（eBPF）と呼ばれる Linux の技術を使ってシステムの活動を監視し、特定の悪意ある挙動をブロックする。これは shield と呼ばれる小さなプログラムを通じて行われ、アプリケーションをオフラインにすることなく、ソフトウェアの脆弱な部分を標的にする。</p>
+<p>両社は、OpenAI の Codex で生成された shield を使ってこのツールを実演した。この shield は、稼働中の Elasticsearch サービスを標的とした Java4Shell エクスプロイトをブロックした。Java の Base64 デコーダーにチェックを追加し、その保護を稼働中のプロセスに適用した。悪意のある入力は拒否され、Elasticsearch は動作を続けた。</p>
+<p>「私たちは防御側に、脆弱性をより速く見つけて修正するためのより優れたモデルとツールを提供していますが、今日バグを見つけたからといって、明日すべてのシステムにパッチを適用できるわけではありません」と、OpenAI の社長兼共同創業者である Greg Brockman はブログ記事で述べた。</p>
+<p>「私たちは Shirudo で Cisco と緊密に提携し、チームが修正を構築して展開する間、稼働し続ける必要のあるシステムを保護できるよう支援しています。非常に多くのチームが同じソフトウェアに依存しているため、こうしたツールをオープンに構築することには意味があります。あるチームがシステムを保護するより良い方法を見つければ、他のチームはゼロから始める必要がなくなります」と彼は付け加えた。</p>
+<p>このツールは、よくあるサイバーセキュリティ上の問題に対処するよう設計されている。それは、脆弱性を見つけても、すぐに修正できるとは限らないということだ。</p>
+<p>恒久的なパッチの開発、テスト、展開には、数日から数週間かかることがある。その間、セキュリティチームは、脆弱性のある可能性のある操作をブロックして正当なユーザーにも影響を与えるか、システムを無防備なままにするかを決めなければならない。</p>
+<p>Shirudo は、チームが恒久的な修正に取り組む間、一時的な保護を導入する手段を提供する。</p>
+<p>その Guardian エージェントは、システムとネットワーク全体の活動を監視し、不審な挙動を探し、特定の脆弱性に対する shield の開発を支援する。チームは、shield に何かをブロックさせる前に、まず監視モードで shield をテストし、通常のアプリケーションの活動にどのような影響があるかを確認できる。</p>
+<p>このランタイムは、4 つの機能を中心に設計されている。システムを再起動せずに保護すること、AI エージェントを使って脆弱性を調査し shield を開発すること、展開前に保護を検証すること、そしてハードウェアを使ってセキュリティ変更の記録を保持することである。</p>
+<p>すべての shield は、読み込まれる前に電子署名され、検査されなければならない。Linux も、プログラムが安全性の要件を満たしているかを確認し、カーネルのセキュリティ制御が不正な変更を防ぐ。Shirudo は、ハードウェアのセキュリティコンポーネントである Trusted Platform Module（TPM）を使って、shield の追加や削除の記録を維持する。</p>
+<p>AI エージェントは、脆弱性の調査、shield の生成、既知のエクスプロイトや通常のワークロードに対するテストを支援できる。ただし、どの保護を展開するかを決定する責任は、引き続きセキュリティチームにある。</p>
+<p>OpenAI と Cisco は、Shirudo を、AI エージェントを使って脆弱なシステムを見つけ、防御をテストし、インフラ全体に保護を展開することに向けた初期の一歩と見ている。両社の長期的な計画には、Linux カーネルとコアサービスの保護、ワークロードが利用できる権限の制限、セキュリティ侵害後のシステム復旧の支援が含まれる。</p>
+<p>両社は Shirudo を BSD 2-Clause ライセンスの下で公開した。その eBPF プログラムは、BSD と GPL の両方のライセンスで利用できる。両社は、開発者、セキュリティ研究者、インフラ運用者に対し、プロジェクトに貢献し、追加の shield を構築するよう呼びかけている。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://analyticsindiamag.com/ai-news/openai-and-cisco-launch-shirudo-to-protect-linux-systems-from-exploits" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17658'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
