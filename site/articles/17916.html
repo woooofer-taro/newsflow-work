@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cloudflareの撤退を受け、Ciscoがベルギーからのリゾルバー提供を停止 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">Cloudflareの撤退を受け、Ciscoがベルギーからのリゾルバー提供を停止</h1>
+  <div class="r-orig">Cisco pulls DNS from Belgium following Cloudflare retreat</div>
+  <div class="r-meta"><span class="site">SDxCentral</span><span>2026-12-16 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>Cisco は、著作権を侵害するドメインのブロックを義務付けるベルギーの裁判所命令を受け、ベルギーでのドメインネームシステム（DNS）サービスを引き揚げる最新の企業となった。</p>
+<p>同社のパブリックリゾルバー OpenDNS は、Cloudflare が撤回した 1.1.1.1 サービスに続き、12月17日にこの欧州の国から撤退する。</p>
+<p>両社は、ブリュッセル商事裁判所が、ベルギーの ISP のほか Cloudflare、Cisco、Google に対し、リストに挙げられた海賊版ドメインをブロックするよう命じたことを受けて対応を取った。昨年4月に下されたこの決定は、スポーツ放映権者の Dazn と The 12th Player が違法なライブストリーミングサイトに対して法的措置を求めたことを受けたものだ。</p>
+<p>命令に従わない場合、1日あたり最大 €100,000（約 $107,577）の罰金が科され、相手方1社あたり €20 million（$21.5 million）が上限となる。Cloudflare と同様に、Cisco もこの決定に対して控訴しており、その法的な詳細は OpenDNS の撤退を発表するコミュニティ投稿で明らかにされた。</p>
+<p>Cisco は、最初のブリュッセルの命令が出された際に OpenDNS をベルギーから引き揚げたが、裁判所が同社に対するブロック命令の執行を一時的に停止したことを受け、2025年7月にサービスを再開した。</p>
+<p>非営利団体 Internet Corporation for Assigned Names and Numbers（ICANN）の CTO である David Huberman は、LinkedIn 上でベンダー各社の決定についてコメントし、次のように書いた。「これらの決定はいずれも、知的財産権者が求めるたびに再帰リゾルバーの運営者が DNS の応答を変更することを要求する、考えの足りない裁判所命令の結果である。撤退のたびに、ヨーロッパにおけるリゾルバーの選択肢は減っていく。一方、海賊版ストリームは依然として元の場所で利用可能であり、EU（欧州連合）のユーザーはいくつかの設定を変更するだけでそれらにアクセスできる。</p>
+<p>「DNS の安定性と回復力は、知的財産権者の執行方針に屈する EU の裁判所によって弱められ続けている。執行は、海賊版ストリームの運営者と契約関係にあるインフラ要素を通じて、より元に近い場所で行われる必要がある」と Huberman は付け加えた。</p>
+<p>Cisco は以前、Canal+ が求めたスポーツ海賊版に関する命令を受け、2024年6月に OpenDNS をフランスから引き揚げており、Cisco が2026年3月に控訴で敗訴した後も、同サービスはオフラインのままである。また、同様の現地の命令を受けてポルトガルからも撤退したが、リスボン控訴裁判所の判決を受けて2024年7月にサービスを復旧させた。</p>
+<h2>Cloudflare の欧州での火種</h2>
+<p>一方、Cloudflare のベルギーでの姿勢は、他の欧州諸国における DNS ブロック要求に対するこれまでの反発に続くものである。ベルギーのパブリックリゾルバー撤退に関するブログで、このウェブ大手は、同様のブロック要求を退けることに成功してきたと述べ、ドイツの裁判所が2023年に DNS ブロックを義務付ける試みを退けたこと、ポルトガルの裁判所が手続き上の理由で要求を却下したこと、またフランスの裁判所が、Cloudflare は 1.1.1.1 サービス以外の手段によって命令に十分従ったと判断したことを挙げた。</p>
+<p>「しかし、新たな訴訟のたびに、基盤となる技術と考慮事項に不慣れな裁判所が、この問題を改めて判断することになる」と Cloudflare は不満を述べた。「1年以上にわたり、われわれは［ベルギーの］命令に異議を唱え、1.1.1.1 のようなパブリック DNS リゾルバーをコンテンツブロックのために再設計することを求められるべきではないというわれわれの立場を裏付ける専門家の報告書やその他の証拠を提示してきた。また、この件が係争されている間の罰金の停止を求めて、権利者と直接協議することも試みた。</p>
+<p>「国からグローバルリゾルバーを撤退させるには技術的な変更が必要であり、それは簡単ではないが、その変更は、フィルタリングされないリゾルバーを再設計して個々のウェブサイトのリストについて国別のブロックを可能にすることに比べれば、複雑さ、負担、問題のいずれの点でもはるかに小さい」と Cloudflare は決定の説明に付け加えた。</p>
+<p>サンフランシスコに本社を置く Cloudflare のその他の欧州での頭痛の種にはスペインがあり、サッカーの試合が行われている間は、同社のサービス上で稼働するすべてのサイトが事実上アクセス不能になる。この週末の障害は、同国のトップリーグであるサッカーリーグ La Liga からの法的申立てが原因で発生しており、Cloudflare はこれに対して裁判で異議を唱えようとしている。</p>
+<p>その他にも、Cloudflare は今年初め、イタリアの自動化された海賊版対策システムの下で 1.1.1.1 リゾルバーのフィルタリングを拒否したとして、$17 million（€14 million）の罰金を科された。Cloudflare はこのシステムを「従来の法的保護措置なしに、権利者がインターネット上で利用可能なものを管理するための鈍器」と表現した。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.sdxcentral.com/news/cisco-pulls-dns-from-belgium-following-cloudflare-retreat/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17916'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
