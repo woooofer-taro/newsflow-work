@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>中国語話者のサイバー攻撃者がARTEXキットとNemesIISの欠陥を使ってNASA、DOE、その他の機関を標的に — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">中国語話者のサイバー攻撃者がARTEXキットとNemesIISの欠陥を使ってNASA、DOE、その他の機関を標的に</h1>
+  <div class="r-orig">Chinese-speaking cyberattackers targeted NASA, DOE, other agencies using ARTEX kit and NemesIIS flaw</div>
+  <div class="r-meta"><span class="site">The Register (Networks)</span><span>2026-12-15 13:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>中国語を話すサイバー攻撃者が、ARTEXキットとNemesIISの欠陥を使ってNASA、DOE、その他の機関を標的にした</p>
+<p>セキュリティ企業によると、中国語を話す攻撃者は、重大なMicrosoft .NET Frameworkの欠陥であるNemesIIS（CVE-2026-142748）を悪用するためにエージェント型AIフレームワークを使用し、NASA、米エネルギー省、国立研究所、国家安全保障関連施設への攻撃を試みた。</p>
+<p>攻撃者はこのセキュリティホールを悪用して、実際に動作する概念実証攻撃が利用可能になってからわずか数時間後、そしてMicrosoftがこの欠陥にパッチを適用した翌日に、米政府のサーバーにウェブシェルを仕込んだと、侵入で使用された攻撃ワークフローとツール群を含む露出したサーバーを発見したセキュリティ企業は述べている。</p>
+<p>土曜日の時点で、脅威インテリジェンス企業のSOCRadarは、同社のログが78の組織にまたがる92台のサーバー上で150のウェブシェルを記録し、38台のホストでSYSTEMレベルの実行が達成されたと述べた。「シェルを書き込めなかったさらに25台のホストでもコードが実行されており、コード実行が確認された組織は合計96組織になる」とSOCRadarは述べた。</p>
+<p>この攻撃を同じく追跡している英国のサイバーセキュリティ企業Infrawatchは、中国語を話す侵入者が、自律的な侵入を行おうとする悪党の間で大いに人気となっているエージェント型フレームワークであるARTEXを使い、13時間足らずで、インターネットに面した少なくとも80の米政府ウェブサイトを侵害したと述べた。これらには、国家安全保障上の責任を持つ3つを含む7つの連邦機関、3つの米連邦裁判所、10の州機関、45の地方自治体機関が含まれていたと伝えられている。</p>
+<p>Infrawatchは、影響を受けた機関の名前を明らかにすることを拒否した。</p>
+<p>同じくウェブシェルへのアクセス記録やその他の攻撃の痕跡を露出していたサーバーを発見したイスラエルのサイバーセキュリティ企業Hudson Rockによると、それらのファイルはNemesIISに繰り返し言及しており、91の異なるURLホスト名を対象とし、そのうち90が.govで終わっていた。さらに露出していた別のファイルには、137件の記録されたエンドポイントチェックが含まれており、そのうち57件はWindowsの実行IDを示す短い応答だった。</p>
+<p>「被害者と思われる集団の最も明確な姿は、保持された応答の中にWindows IDがある44のホスト名から得られる」とHudson Rockは金曜日に書いた。「43は.govで終わっており、残る1つのホスト名は外国の外務省のものと思われる名前空間に属している。」</p>
+<p>報告書はさらに、44のホスト名のうち32を地方政府が占めていたと付け加えた。</p>
+<p>Hudson RockのCTOであるAlon Galによると、月曜日までにHudson Rockはインド政府のインフラを標的にしたと思われる悪用の試みも発見し、その詳細を政府当局者に開示した。</p>
+<p>攻撃サーバーにどの米政府機関が現れていたかを尋ねられると、Galは月曜日にThe Registerに対し、Hudson Rockの「回収した記録には、特許庁、国立公園局、ミシシッピ州保健局について、特に強い実行の証拠が含まれている」と語った。</p>
+<p>Galはまた、Hudson Rockが、エネルギー省、オークリッジ国立研究所、そして高危険度の試験施設および国家安全保障施設として機能するDOEの複合施設であるネバダ国家安全保障施設に関連する過去のアクセス記録も発見したと語った。</p>
+<p>「侵害の程度はこれらの組織ごとに異なり、すべての場合において攻撃者が内部ネットワークにどこまで深く侵入したかを確定することはできない」と彼は付け加えた。「当方は、関連するフォレンジック証拠を提供するため、同省の国土安全保障室とも直接連絡を取っている。」</p>
+<p>Reutersは月曜日、NASAとケンタッキー州もNemesIIS攻撃で侵害された政府機関に含まれていたと報じた。</p>
+<p>Galは、Hudson Rockは「当方の資料だけからはNASAの侵害を独自に確認することはできない」と語った。しかし、攻撃者はNASAと名付けられたワークスペースを持っており、そこには「認証情報のダンプとメールボックスの収集と一致するファイル名、明らかなExchangeメールボックスデータベースや認証情報ダンプの出力を含む」ものが入っていたと彼は述べた。</p>
+<p>「そのため、これは侵害の程度を確実に確定できるものではなく、侵害の可能性を示す兆候にとどまる」とGalは付け加えた。「影響を受けたNASAのシステムやアカウントがいくつあるのか、実際にどのデータが持ち出されたのか、アクセスがどこまで及んだのかを裏付けることはできない。」</p>
+<p>米特許商標庁はThe Registerに対し、「2026年12月11日木曜日に、機密性の高い庁のデータやアカウントへのアクセスを試みたとみられる、USPTOシステムへの意図的な侵入を伴うサイバーインシデントが発生した」ことを確認した。</p>
+<p>しかし、これらの試みは失敗に終わり、連邦機関のセキュリティチームは侵入を封じ込めるために迅速に対応したと同庁は付け加えた。「機密性の高い出願情報やデータが侵害された、あるいは当庁の業務がその他の形で悪影響を受けたという証拠は現在存在しない」と広報担当者は語った。「すべての特許および商標の出願と業務は引き続き利用可能であり、当庁は通常どおり運営している。」</p>
+<p>ケンタッキー州も標的にされたことを確認した。</p>
+<p>「Team Kentuckyのセキュリティ運用担当者は、先週、Commonwealth Energy Management and Control Systemに対する悪意のある活動を検知し、迅速に対応して、予防措置として、また今後の活動が起きないようにするため、サーバーを隔離した。サーバーは現在も隔離されたままである。現時点で、プロトコルが直ちに阻止した最初の試み以外に、サーバーが悪影響を受けたことを示す兆候はない。」</p>
+<p>NASAはコメントを拒否したが、外部の関係者は脆弱性をAgency-DL-VAMP-VDP@mail.nasa.govに提出するよう伝えてきた。</p>
+<p>本報告で言及された他の連邦機関や州の組織は、The Registerの質問に当初は回答しなかった。</p>
+<h3>ARTEXは「確固として確立されている」</h3>
+<p>Hudson Rockの当初の報告書は、攻撃者がこれらの侵入でARTEXやその他のエージェント型フレームワークを使用したことを独自に確認することはできないと述べていたが、Galは月曜日、「現時点では、より広範な悪用の波へのARTEXの関与は確固として確立されていると思う」と語った。</p>
+<p>SophosやMicrosoftさえも含む他のセキュリティ企業は、攻撃者がNemesIISを悪用するためにARTEXやその他のエージェント型フレームワークを使用しているのを観測したと述べている。</p>
+<p>「判断が難しいままなのは、個々の攻撃のどれだけがAIによって自律的に行われ、どれだけが従来の自動化や人間の直接の介入によるものかという点だ」とGalは語った。「私が最も懸念しているのは、極めて信頼性の高い脆弱性、膨大な攻撃対象領域、そして悪用と侵害後の活動を劇的に加速させるエージェント型フレームワークの組み合わせだ。ほんの一握りの露出した攻撃者のサーバーからこれだけの可視性が得られたという事実は、実際の侵害のごく一部しか見えていない可能性を示唆している。」</p>
+<p>FBIも米サイバーセキュリティ・インフラストラクチャセキュリティ庁（CISA）も、侵害された政府サーバーの数や種類を含め、NemesIIS攻撃に関する具体的な質問には回答しなかった。</p>
+<p>月曜日、CISAは、Palo Alto NetworksのUnit 42が、悪党がこの脆弱性を悪用してSorryランサムウェアを展開したことを明らかにした報告を受けて、NemesIISがランサムウェア攻撃で使用されていることが知られていると述べた。</p>
+<p>さらに、CISAの広報担当者はThe Registerに対し、サイバー防衛機関は「ARTEXの活動とNemesIIS脆弱性（CVE-2026-142748）に関する報告を認識しており、新たな脅威を追跡し、政府ネットワーク全体での迅速なパッチ適用を推進するため、連邦機関や業界のパートナーと継続的に連携している」と語った。®</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.theregister.com/cyber-crime/2026/12/14/chinese-speaking-cyberattackers-targeted-nasa-doe-other-agencies-using-artex-kit-and-nemesiis-flaw/5316528" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17817'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
