@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ローカルのリサーチフォルダを Antigravity に渡したところ、Gemini を上回る結果が出た — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">ローカルのリサーチフォルダを Antigravity に渡したところ、Gemini を上回る結果が出た</h1>
+  <div class="r-orig">I gave Antigravity my local research folder; it outperformed Gemini</div>
+  <div class="r-meta"><span class="site">Android Police</span><span>2026-12-15 21:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>見出し</h2>
+<p>Gemini は私の調査作業を大いに助けてくれるが、より大きな、複数ファイル・複数ステップのタスクを扱う場合には限界がある。</p>
+<p>そうした状況では、チャットベースの AI の回答をもう一つ生成するツールではなく、有用な成果物がほしい。既存のファイルを管理し、作業を手伝い、独立して成果物を提供してくれる AI がほしい。</p>
+<p>Antigravity に最初に興味を引かれたのは、エージェントベースのやり取りに焦点を当てたフレームワークの上に構築されていることだ。</p>
+<p>私はノート PC に Antigravity をインストールし、普段 Gemini を使っている調査タスクを実行した。見事だった。その優位性を本当に証明した。</p>
+<h2>Gemini にもっと求めて、Antigravity を試した</h2>
+<h3>Antigravity と Gemini に同じ調査タスクを実行させた</h3>
+<p>特定の調査作業で Antigravity と Gemini がどの程度対応できるかを見たかった。Antigravity の Windows アプリをダウンロードしてインストールし、Google アカウントで設定した。</p>
+<p>このプロジェクトの文脈では、与えられたトピックに関する関連情報を調べ、有用な要約を作成したい。</p>
+<p>システムはユーザーのコマンドを保持するか。また、要約を裏付けるために関連情報を整理するか。</p>
+<p>さらに、使いたいファイルをすべてアップロードする必要があるのではなく、Antigravity が私のデバイスに保存したファイルを扱えるかどうかを評価したい。</p>
+<p>次は文書分析だ。両システムが、与えられたファイルの内容をどれだけ効果的に分解して説明するかを評価したかった。</p>
+<p>システムは要点を要約し、説明できるか。内容に関する具体的な質問に答えられるか。</p>
+<p>目的は、各システムでどれだけ自動化を導入できるかを見ることだった。システムは次のステップのために、なお私から多くの入力を必要とするか。</p>
+<h2>Antigravity に調査論文のフォルダを渡して分析させた</h2>
+<h3>その AI エージェントは私の PDF を分析し、有用な調査レビューにまとめた</h3>
+<p>エージェントのツールは、その推論と行動を実行する能力と組み合わさって、時間をかけて行動を起こし、ステップを実行することを可能にする。</p>
+<p>最初のタスクは、参考資料を入れたプロジェクトフォルダをノート PC 上に作成することだった。Antigravity を開き、新しいプロジェクトを開始し、先ほど作成したフォルダをアップロードした。</p>
+<p>次は指示を入力する番だった。創造性と機転の余地を残しつつ、できるだけ詳細に記述するようにした。</p>
+<p>アップロードしたフォルダのパスのディレクトリへのアクセスやその他の権限を付与するよう求められ、それを許可した。出力が届くまでに約 2 分かかり、Gemini と比べると長かった。</p>
+<p>Antigravity は PDF のコレクションの管理が驚くほど優れている。私の資料のうち数件を「確実に関連あり」のカテゴリに正確に入れ、1 件を「境界線上」のカテゴリに残し、レビューに含めたくなかった Expressway の研究を除外した。</p>
+<p>Antigravity は、元の資料に裏付けのない数値や、省かれていた詳細を抽出した。表は、私のレビューと参考資料で注意すべき欠落を明確に示していた。</p>
+<h2>Gemini が出した出力はほぼ同じだったが、順序が異なっていた</h2>
+<h3>Antigravity のようにフォルダ全体をアップロードすることはできなかった</h3>
+<p>Gemini でも同じタスクを実行し、結果は満足のいくものだった。しかし、Antigravity のようにフォルダ全体をアップロードすることはできなかった。</p>
+<p>一度に 10 ファイルに制限されている。数百、数千のファイルを扱う場合、これは制約になる。結果は、調査と構成の有用な要約を提供してくれた。</p>
+<p>Gemini は Antigravity と似た出力を出したが、順序が異なっていた。どちらの AI モデルも、与えられた情報のまともな要約を作成した。</p>
+<p>今回は、両ツールが同じ資料と同じ無関係な資料を特定した。Gemini は非常に良い要約を提供したが、調査が薄い箇所と文献が弱い箇所を示すことについては Antigravity のほうが優れていた。</p>
+<p>検証メモも、それぞれの要約の品質を明確にした。Antigravity は情報をうまく要約していたため読みやすく、Gemini の要約はもう少し注意を要した。</p>
+<h2>Antigravity を AI ツールキットに加える</h2>
+<p>AI をデジタルアシスタントとして使うことで、調査作業ははるかに速くなった。Antigravity は、ローカルファイルの管理と、目標を達成するための複数の事柄の整理を助けてくれて、感銘を受けた。</p>
+<p>Antigravity が一度により多くのファイルを扱え、結果を整理してくれるところが気に入っている。</p>
+<p>ほとんどの場合、日常的で反復的なタスクを手伝ってもらうには Gemini で私には十分だ。しかし、Antigravity の機能は、プロンプトに答えて回答を読むことを超えて、タスクをより効率的に実行する助けになる。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.androidpolice.com/antigravity-outperformed-gemini-on-research/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('17848'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
