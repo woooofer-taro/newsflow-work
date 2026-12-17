@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>F5 BIG-IP: iControl REST の重大な脆弱性が悪用される – 対処法 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">F5 BIG-IP: iControl REST の重大な脆弱性が悪用される – 対処法</h1>
+  <div class="r-orig">F5 BIG-IP: Critical iControl REST vulnerability exploited – What to do</div>
+  <div class="r-meta"><span class="site">SecNews.gr</span><span>2026-12-17 13:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>F5 は、<strong>F5 BIG-IP</strong> の iControl REST 管理インターフェースに存在する重大な脆弱性を確認した。米国のサイバーセキュリティ機関 CISA は、12月16日にこれを Known Exploited Vulnerabilities (KEV) に登録した。この欠陥である CVE-2026-41225 により、Manager ロールを持つ攻撃者がデバイス上で任意のコマンドを実行できる。F5 はほとんどの業界向けに修正を公開している。</p>
+<p><strong>概要</strong></p>
+<p><strong>影響を受ける対象:</strong> バージョン 21.0.0、17.5.0 から 17.5.1、17.1.0 から 17.1.3、および 16.1.0 から 16.1.6 の F5 BIG-IP アプライアンス管理者。</p>
+<p><strong>修正済みバージョン:</strong> 21.0.0.2、17.5.1.6、17.1.3.2。16.x シリーズ向けの修正は記載されていない。</p>
+<p><strong>悪用の有無:</strong> あり。12月16日の CISA による KEV リストへの追加に基づく。</p>
+<p><strong>対応:</strong> 修正済みバージョンへアップグレードし、iControl REST へのアクセスを制限し、Manager ロールを持つアカウントを監査する。</p>
+<p>F5 のアドバイザリ K000160916 によると、問題は BIG-IP デバイスの管理に使われるプログラミングインターフェースである iControl REST にある。少なくとも Manager ロールを持ち、管理ネットワークにアクセスできる攻撃者は、任意のコマンドを実行する設定オブジェクトを作成できる。</p>
+<p>同社はこのバグを特権インターフェースのエラー (CWE-648) と説明しており、この悪用により権限昇格や Appliance mode の制限の回避につながる可能性があると説明している。Appliance mode で動作しているデバイスでは、攻撃者がシステムのセキュリティ上の制限を回避できる可能性がある。</p>
+<p><strong>関連記事:</strong> F5 BIG-IP APM: Critical RCE vulnerability actively exploited</p>
+<h3><strong>このエラーはどの程度深刻か?</strong></h3>
+<p>F5 は CVE-2026-41225 を、デバイスが Appliance mode で動作している場合は CVSS 3.1 で 9.1、通常のインストールでは 7.2 と評価している。一方、NVD は重大として 9.1 のスコアを記載している。同社は、データプレーンへの露出はなく、問題はコントロールプレーンのみに関係すると明確にしている。</p>
+<p>高い権限での認証を必要とするという事実があっても、リスクが理論上のものになるわけではない。KEV リストへの追加は、CISA が積極的な悪用の証拠を持っていることを意味しており、同機関は米国連邦機関に対し12月19日までに修復を完了するよう求めている。同じ指令は、更新を適用するだけでなく、オンライン上の各システムの露出を評価することも求めている。</p>
+<h3><strong>どのバージョンの BIG-IP が修正されたか?</strong></h3>
+<p>F5 の表によると、バージョン 21.0.0、17.5.0 から 17.5.1、17.1.0 から 17.1.3、ならびに 16.1.0 から 16.1.6 が脆弱である。修正はバージョン 21.0.0.2、17.5.1.6、17.1.3.2 で提供されている。</p>
+<p>16.x シリーズについては F5 は修正を記載していないため、そのバージョンに留まる場合は、サポートされているブランチへのアップグレードを検討するか、追加のアクセス制限措置を実施すべきである。F5 は、管理者がアップグレード前に iHealth ツールを使って、BIG-IP または BIG-IQ デバイスがこのバグに対して脆弱かどうかを判定できると述べている。</p>
+<p><strong>関連記事:</strong> Vulnerabilities of the week (December 5–11): IIS, Fortinet, Palo Alto and more</p>
+<h3>ギリシャは影響を受けたか?</h3>
+<p>ギリシャのサイバーセキュリティ機関 (cyber.gov.gr) のホームページを確認したところ、この特定のバグに関する発表も、ギリシャ側の被害者も、悪用の報告も見つからなかった。</p>
+<p>BIG-IP デバイスを管理するギリシャの企業、サービスプロバイダー、公的機関にとっての実務上の問題は、iControl REST がインターネットからアクセス可能かどうか、およびどのアカウントが Manager 以上のロールを持っているかである。</p>
+<h3>対応方法</h3>
+<p>最初のステップは、修正済みバージョンへのアップグレードである。すぐにアップグレードできない場合は、iControl REST が信頼できない場所からアクセスできないよう、管理ポートとセルフ管理アドレス (self IP) へのアクセスを制限すべきである。第三者や自動化ツールによってリモート管理されているデバイスには特に注意が必要である。昇格した権限を持つアカウントがそこに集中しているためである。</p>
+<p>次に、不審な設定変更や高い権限を持つ新規アカウントがないかログを確認し、管理者ロールのパスワードも見直す価値がある。CISA は、この欠陥がランサムウェアキャンペーンで使用されたという既知の事例を記録していない。</p>
+<p><strong>関連記事:</strong> Cisco ASA and FTD: Vulnerability 10.0 actively exploited – What to do</p>
+<p>この事例は、当初は権限を必要とするバグであっても、ネットワーク管理デバイスが標的であり続けることを示している。侵害されたアカウントが 1 つあれば、インフラの制御につながるのに十分である。12月16日の CISA による同じ一連の追加には、Veeam Service Provider Console、Next.js、SAP NetWeaver を含む他の 20 件の脆弱性が含まれている。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.secnews.gr/en/759767/f5-big-ip-cve-2026-41225/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18053'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
