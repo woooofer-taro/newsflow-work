@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>HN855: ソフトウェア定義車両の実現 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">HN855: ソフトウェア定義車両の実現</h1>
+  <div class="r-orig">HN855: Enabling The Software Defined Vehicle</div>
+  <div class="r-meta"><span class="site">Packet Pushers</span><span>2026-12-18 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>EthanとDrewは、ゲストのAakash Shahを迎え、自動車ネットワーキングの世界へ寄り道し、従来の自動車システムからソフトウェア デファインド ビークルへの移行について議論する。</p>
+<p>現代の自動車には、それぞれが搭載する車両システムと運ぶデータに特化した、複数の異なる（多くは旧来の）ネットワーク種別が含まれている。では、ソフトウェア デファインド ビークルを実現するには何が必要なのか。Aakashは、旧来のネットワークシステムからゾーン型アーキテクチャと車載イーサネットへのアーキテクチャ上の移行について、またソフトウェアをハードウェアから切り離すことで、どのようにオーバー・ザ・エアのアップデートが可能になり、現代の車両の寿命が延びるのかについて説明する。</p>
+<p>*Packet Pushers by* *Meter*</p>
+<h2><strong>AdSpot スポンサー: Itential</strong></h2>
+<p>ItentialのFlowAIは、インフラストラクチャ向けのエージェント型オペレーションを提供する。つまり、統制され、決定論的で、本番環境向けに構築された、エンジニアが必要とする方法で実際に機能するAIエージェントを、容易に構築できる。通常のAIの混乱を伴うことなく、ネットワークオペレーションにインテリジェントな自動化を追加できる。詳細は itential.com/flowai まで。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://packetpushers.net/podcasts/heavy-networking/hn855-enabling-the-software-defined-vehicle/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18122'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
