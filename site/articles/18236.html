@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CCIE Automation試験の準備方法：戦略的ロードマップ [パートI] — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">CCIE Automation試験の準備方法：戦略的ロードマップ [パートI]</h1>
+  <div class="r-orig">How to Prepare for the CCIE Automation Exam: A Strategic Roadmap [Part I]</div>
+  <div class="r-meta"><span class="site">Cisco Blogs</span><span>2026-12-19 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>CCIE Automation試験の準備方法：戦略的ロードマップ［パートI］ - Cisco Blogs</p>
+<p>ハードウェア中心の設定から、ソフトウェア定義の自動化されたオーケストレーションへという世界的な大変動のなかで、CCIE Automation認定の学習を始めるのに今は絶好の時期だ。見逃した場合のために付け加えると、Ciscoは Cisco Certified DevNet Expert を CCIE Automation に正式に名称変更し、エキスパートレベルのエンタープライズアーキテクチャの中核の柱に含まれることを示した。</p>
+<p>CCIE Automation認定は、複雑な自動化されたネットワーク環境を設計、展開、最適化するすべての人にとって、プロフェッショナルとしての検証の頂点である。</p>
+<p>27年以上にわたる世界的なテクノロジーリーダーシップの経験があり、今のあなたと同じ立場にいたことのある私が、この試験について、つまり何が出題されどのような理由か、どのように学習するか、ホームラボをどのようにセットアップして練習するかについての知見を共有したい。</p>
+<p>このブログは3部構成である。第1部は、試験、そのブループリント、学習方法についての背景を示す概要である。第2部では各ドメインを深く掘り下げる。最後に、ホームラボの構築方法を説明し、ショートカットを含む具体的なラボのヒントを共有する。私の知識を最大限に活用してもらえるよう、できるだけ網羅的にするよう努めた。始めよう。</p>
+<h2><strong>CCIE Automationの進化の背景</strong></h2>
+<p>DevNet Expertという呼称からCCIE Automation（v1.1）への移行は、「NetDevOps」パラダイムへ向かうより広い業界の傾向を反映している。中核となるカリキュラムはプログラマビリティとソフトウェア開発に根ざしたままだが、これをCCIEの枠組みに組み込むことで、この認定はCCIE Enterprise、Security、Data Centerの各トラックと並んで標準化される。この再編により、CCIE Automationの専門家は、インフラストラクチャ中心の同僚と同じアーキテクチャ上の権威を持つと見なされる。</p>
+<p>名称変更に伴い、更新されたv1.1ブループリントも導入される。これは、受験者のワークステーション向けのPython 3.13.9やUbuntu 24.04 LTSを含め、ソフトウェアスタックを最新の開発環境に合わせて更新するものである。</p>
+<p>現代のネットワークプロフェッショナルにとって、この認定は技術的習熟度のバッジ以上のものである。ネットワーク自動化ソリューションのライフサイクル全体を管理する個人の能力を示すものである。道のりは通常、CCNA Automation（旧DevNet Associate）から始まり、CCNP Automationレベルへと進む。しかし、エキスパートレベルへの飛躍は、複雑さの大幅な増加が特徴であり、独立したタスクから離れて、8時間の実技環境における全体的で多層的な問題解決へと移る。</p>
+<h2><strong>進歩の物語：ある受験者の旅</strong></h2>
+<p>CCIE Automationへの道のりが直線的であることはまれであり、学習、失敗、改善の厳しいサイクルを頻繁に伴う。</p>
+<p>成功した多くのエキスパートは、アソシエイトレベルのCCNA Automationから始め、PythonとREST APIの基礎を築いてから、DEVCOR（CCNP Automationのコア技術試験）や専門分野のコンセントレーション試験など、より高度なプロフェッショナルレベルのAutomation試験に取り組む。CCNPレベルから CCIEラボの初回受験に進む経験豊富なプロフェッショナルの典型的なスケジュールは、集中的な学習でおよそ4か月である。</p>
+<p>実際には、多くの受験者が8時間のCCIEラボで1回目と2回目の受験に失敗する（私の道のりのように）。ラボでの練習と、プレッシャーのかかる試験環境との間には大きな違いがあり、試験環境では、ゼロから新しいコードを書くことよりも、既存の「壊れた」スクリプトのトラブルシューティングが優先される。</p>
+<p>CCIE Automation認定が検証するのは、コードやスクリプトを書いたりトラブルシューティングしたりする能力だけでなく、他者が開発した自動化フレームワークを読み、解釈し、修正するために必要な専門知識でもある。このブログでは、私のCCIE学習の経験と、そこから学んだことを共有する。</p>
+<h2><strong>私のCCIEの旅</strong></h2>
+<p>私は体系的な学習パスに従った：</p>
+<p>CCNA Automation → CCNP Automation → CCIE Automation Lab</p>
+<p>CCNPを修了した後、<strong>最初のCCIEラボ受験に向けて4か月間準備した</strong>。</p>
+<ul><li>❌ 1回目の受験 — 不合格</li><li>❌ 2回目の受験 — 不合格</li><li><strong>🚀</strong> 3回目の受験 — 合格</li></ul>
+<p>これを心配しているだろうか？心配はいらない。これは普通のことだ。CCIE実技試験は、最も優れたエンジニアにさえ挑戦するように設計されている。</p>
+<h2>エキスパートレベルの準備のための戦略的方法論</h2>
+<p>CCIE Automationラボでの成功には以下が必要である：</p>
+<ul><li>規律ある学習</li><li>高強度の実技トレーニング。</li></ul>
+<p>v1.1ブループリントの要件に基づき、しっかりした学習教材一式と規律ある計画が必要になる。ここに私の主な2つの提案がある。すでに知っている内容に基づいて学習計画をカスタマイズしてほしい。</p>
+<ul><li>Cisco U.でネットワーク自動化のラーニングパスを探し、知識のギャップを埋めるために適切な学習レベルを選択する。</li><li>Terraformを理解していることを確認する。Browse learning &gt;&gt;</li></ul>
+<h3><strong>ラボのブループリント、ソフトウェア、ハードウェア</strong></h3>
+<p>まず、「DevNet」を「Automation」認定に名称変更したCisco認定ポートフォリオの更新について学ぶ。</p>
+<p>読む：A new era for Cisco certifications</p>
+<p>次に、必要なものの一覧を入手する：</p>
+<ul><li>CCIE Automation (v1.1) Equipment and Software List (Testing before March 23, 2027)</li><li>CCIE Automation (v1.2) Equipment and Software List (Testing on or after March 23, 2027)</li></ul>
+<h2><strong>規律ある毎日の練習が鍵である</strong></h2>
+<p>*継続、継続、継続*。ラボの厳しい制限時間内でLinuxターミナル、IDE、ネットワークCLIを操作するための筋肉記憶を身につけるには、練習が必要である。</p>
+<p>エキスパートの受験者は「Lab Everyday」の考え方を提唱しており、多くは早朝または夜遅くに集中した時間を割いて、API認証、Ansibleプレイブックの作成、pyATSスクリプトの実行といった中核タスクを繰り返す。この毎日のリズムにより、実際の8時間の試験中に技術的な障害が貴重な時間を消費しないようにできる。</p>
+<p>毎日の練習の設定方法について、私が推奨するのは次のとおりである：</p>
+<ul><li>学習計画を作成し、試験の採点システムを念頭に置きながら、扱ったトピックに分解する。</li><li>すぐに解決できるものはすべて終わらせ、難しい問題は、実際の試験のときと同じように最後に回す。そうしないと、時間を失い、試験の最後の時間帯に困難と苛立ちに直面することになる。</li><li>高い配点が得られる問題に集中する。だからこそ、勢いとスピードを維持するために、より多く練習する必要がある。</li></ul>
+<h2>深い概念的習熟</h2>
+<p>プロフェッショナルからエキスパートへレベルアップするとは、ツールを設定する「方法」を超えて、その基盤となるフレームワークの「理由」を理解することを意味する。</p>
+<p>これには、NETCONF、RESTCONF、gRPCといったプロトコルの理論的基盤や、Cisco NSOやpyATSといったフレームワークの内部ロジックへの深い掘り下げが含まれる。受験者がある概念を十分に理解していない場合、たとえばYANGモデルにおける「must」文と「when」文の違いのような場合は、理論が身につくまで、ラボの作業を中断して正式なドキュメントを調べなければならない。</p>
+<h2>マルチメディアとコミュニティのリソースの活用</h2>
+<p>今日、CCIE受験者は豊富なデジタル学習のエコシステムに支えられている。YouTubeは、深掘りしたチュートリアルの貴重な蓄積場所となっており、「Learn with Cisco」、「DevNet Academy」といったチャンネルや、コミュニティ主導のアカウントが、最新のブループリント変更のウォークスルーを提供している。</p>
+<p>さらに、確立されたエキスパートをフォローすることで、受験者は、抽象的な理論とラボでの成功との間のギャップを埋める、体系的なeラーニング、ラボトポロジー、メンタリングを得られる。</p>
+<p>Cisco Learning NetworkのAutomation Certifications Communityに参加する &gt;&gt;</p>
+<h2>体系的な計画とブループリントの認識</h2>
+<p>場当たり的な学習方法は、不合格の主な原因である。</p>
+<p>受験者は、公式Ciscoブループリントのすべての試験トピックを特定の学習セッションに対応づける、体系的な学習計画を立てなければならない。この計画は動的であるべきで、APIテストのBrunoへの移行やPython環境管理のためのuvツールの採用といった、v1.1でのハードウェアおよびソフトウェアのリストの更新を考慮に入れる。</p>
+<p>更新された試験トピックに照らして定期的に自分の知識を点検することで、探索されないままのドメインがなくなる。最新情報、リリースノート、試験ブループリントについては、Cisco Certification Roadmapsを参照すること。</p>
+<h2>CCIE Automation v1.1ラボ環境</h2>
+  </article>
+  <nav class="r-foot">
+    <a href="https://blogs.cisco.com/learning/the-comprehensive-guide-to-ccie-automation-exam-a-strategic-roadmap-part-i" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18236'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
