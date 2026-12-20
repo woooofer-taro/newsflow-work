@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>今週の脆弱性（12月12～18日）: Cisco、IIS、FortiWeb、Drupal — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">今週の脆弱性（12月12～18日）: Cisco、IIS、FortiWeb、Drupal</h1>
+  <div class="r-orig">Vulnerabilities of the Week (December 12–18): Cisco, IIS, FortiWeb, and Drupal</div>
+  <div class="r-meta"><span class="site">SecNews.gr</span><span>2026-12-21 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>今週の脆弱性（12月12日〜18日）: Cisco、IIS、FortiWeb、Drupal - SecNews.gr</p>
+<p>12月12日〜18日の週の脆弱性リストの先頭は Cisco で、同社の ASA および FTD ファイアウォールにある最大深刻度の欠陥は、すでに攻撃者によって悪用されている。続いて Microsoft IIS、FortiWeb、F5 BIG-IP、Drupal、SonicWall SMA 1000、VMware が挙がっており、その大半が CISA の KEV リストに載った。</p>
+<h3><strong>Cisco ASA と FTD: VPN サービスにある CVSS 10.0 の欠陥</strong></h3>
+<p>CVE-2026-131524 は、Cisco Secure Firewall ASA および FTD の VPN Web サーバーにある。12月16日に公開された Cisco の更新によると、認証されていない攻撃者は、特別に細工した HTTP リクエストによって、root としてコードを実行するか、デバイスを再起動させることができる。この問題はヒープメモリのオーバーフロー（CWE-122）であり、回避策はない。</p>
+<p>SSL VPN（webvpn）が有効なデバイス、またはクライアントサービスを伴う IKEv2 Remote Access VPN が有効なデバイスが影響を受け、FMC は影響を受けない。CISA は12月16日にこの脆弱性を KEV に追加し、連邦機関の期限を12月19日とした。技術的な詳細は、Cisco ASA と FTD に関する当社のレポートで確認できる。</p>
+<p><strong>概要</strong><strong>影響を受ける対象:</strong> SSL VPN または IKEv2 Remote Access VPN を使用する Cisco Secure Firewall ASA および FTD<strong>修正バージョン:</strong> 各バージョンについて Cisco Software Checker が示すもの<strong>悪用の有無:</strong> あり、CISA の KEV に登録済み<strong>対処:</strong> 回避策がないため、直ちにアップグレードし、侵害の兆候を確認する</p>
+<h3><strong>Microsoft IIS: IIS2Bleed の稼働開始</strong></h3>
+<p>IIS2Bleed として知られる CVE-2026-145705 は、Windows の HTTP.sys ドライバーにおける境界外メモリ読み取りで、CVSS スコアは 7.5 である。修正は12月8日の Patch Tuesday で公開されたが、12月16日に Microsoft は MSRC のページを更新し、悪用の信頼できる証拠があるとした。</p>
+<p>メモリリークによって ASP.NET の machineKeys が露出し、リモートコード実行の連鎖につながり得るため、リスクはスコアが示すより大きい。IIS2Bleed に関する当社の記事で説明しているとおり、更新を適用した場合でも、キーを変更する必要がある。CISA は12月16日にこれを KEV に載せた。</p>
+<p><strong>概要</strong><strong>影響を受ける対象:</strong> IIS と HTTP.sys を備えた Windows サーバー<strong>修正バージョン:</strong> 12月8日の Windows セキュリティ更新プログラム<strong>悪用の有無:</strong> あり、Microsoft および KEV による<strong>対処:</strong> 更新をインストールし、公開されているサーバーの machineKeys を変更する</p>
+<h3><strong>Fortinet FortiWeb: オフラインの管理者権限</strong></h3>
+<p>FortiWeb の CVE-2026-142383 は、管理インターフェースにおけるパストラバーサルで、CVSS は 9.8 であり、認証されていない攻撃者が管理操作を実行できる。アドバイザリ FG-IR-26-280 は12月9日に公開され、脆弱なバージョンに対して12月14日に修正が提供され、12月18日には、この脆弱性が悪用されていると記載されている。</p>
+<p>特筆すべき点は、攻撃者が隠し管理者アカウントを作成するため、すでに侵害されたデバイスではアップグレードだけでは不十分なことである。FortiWeb に関する当社のレポートは、脆弱なバージョンを 8.0.2–8.0.5、7.6.5–7.6.9、7.4.10–7.4.13、7.2.12 と記している。</p>
+<p><strong>概要</strong><strong>影響を受ける対象:</strong> FortiWeb 8.0、7.6、7.4、7.2<strong>修正バージョン:</strong> 8.0.6、7.6.10、7.4.14、7.2.13<strong>悪用の有無:</strong> あり、Fortinet および KEV による<strong>対処:</strong> アップグレードし、不明な管理者アカウントを確認し、パスワードと TLS 証明書を変更する</p>
+<h3><strong>F5 BIG-IP: iControl REST 経由のコマンド</strong></h3>
+<p>CVE-2026-41225 は BIG-IP の iControl REST に関するもので、少なくとも Manager ロールを持つユーザーが、任意のコマンドを実行する構成オブジェクトを作成できる。更新 K000160916 では、Appliance モードで CVSS 9.1、通常のインストールで 7.2 とされており、データプレーンへの露出はない。</p>
+<p>更新はすでに2026年5月13日に公開されていたが、CISA は12月16日にこれを KEV に追加した。これは、古い脆弱性が再浮上していることを示している。詳細は F5 BIG-IP に関する当社の記事にある。</p>
+<p><strong>概要</strong><strong>影響を受ける対象:</strong> BIG-IP 21.x、17.5.x、17.1.x、16.1.x<strong>修正バージョン:</strong> 21.0.0.2、17.5.1.6、17.1.3.2。ブランチ 16.1 には修正なし<strong>悪用の有無:</strong> あり、KEV に登録済み<strong>対処:</strong> アップグレードし、管理ポートを制限し、Manager ロールを持つアカウントを確認する</p>
+<h3><strong>Drupal core: JSON:API 経由の情報漏えい</strong></h3>
+<p>Drupal セキュリティチームは、JSON:API モジュールの情報漏えいの脆弱性である CVE-2026-154269 について、深刻度 Critical 17/25 のアドバイザリ SA-CORE-2026-020 を発行した。アドバイザリは、この脆弱性がすでに悪用されていると述べている。</p>
+<p>Drupal 10 向けには、サポートが終了しているものの、特別リリースが公開された。CISA は12月17日にこれを KEV に追加した。詳細は Drupal core に関する当社の記事にある。</p>
+<p><strong>概要</strong><strong>影響を受ける対象:</strong> JSON:API が有効な Drupal サイト<strong>修正バージョン:</strong> 12.0.1、11.5.1、11.4.15、10.6.24<strong>悪用の有無:</strong> あり、Drupal および KEV による<strong>対処:</strong> アップグレードするか、不要な場合は JSON:API を一時的にアンインストールする</p>
+<h3><strong>SonicWall SMA 1000: REST API の認証バイパス</strong></h3>
+<p>CVSS 9.8 の CVE-2026-152654 は、ファームウェア 12.4.3-03670 以前の SMA 1000（6210、7210、8200v）の REST API 管理における認証バイパスを許す。SonicWall のアドバイザリは、顧客システムでは確認されていない、疑われる悪用に言及している。</p>
+<p>この脆弱性は KEV には載っていないが、リモートアクセス機器は一般的な標的である。SonicWall SMA 1000 に関する当社のレポートは、緩和策を説明している。</p>
+<p><strong>概要</strong><strong>影響を受ける対象:</strong> ファームウェア 12.4.3-03670 以前の SonicWall SMA 1000<strong>修正バージョン:</strong> 12.4.3-04052。12.5.0 は影響を受けない<strong>悪用の有無:</strong> 疑わしい試行あり、未確認<strong>対処:</strong> アップグレードし、Web からの管理へのアクセスを制限する</p>
+<h3><strong>VMware: KEV 入りした vCenter と VM エスケープ</strong></h3>
+<p>CISA のアドバイザリによると、CISA は12月15日に vCenter Server の CVE-2026-123903 を KEV に追加した。修正については当社の vCenter の記事で扱っている。</p>
+<p>12月17日には、ESX、Workstation、Fusion の 13 件の CVE を含む VMSA-2026-0012 が続いた。最も深刻な CVSS 9.3 の CVE-2026-149556 は、VM エスケープに関する当社のレポートで説明しているとおり、3D アクセラレーションが有効な VM 内の管理者がホスト上でコードを実行できる。エクスプロイトは報告されていない。</p>
+<p><strong>概要</strong><strong>影響を受ける対象:</strong> vCenter Server、ESX、Workstation、Fusion<strong>パッチ:</strong> VMSA-2026-0012 および vCenter のノートに記載のとおり<strong>悪用の有無:</strong> vCenter はあり、VMSA-2026-0012 はなし<strong>対処:</strong> vCenter を優先し、不要な場合は 3D アクセラレーションを無効にする</p>
+<h3><strong>ギリシャにとって何を意味するか</strong></h3>
+<p>国家サイバーセキュリティ機関は12月18日、Cisco のファイアウォールに関する声明を発表し、公共、病院、エネルギー、金融の各分野を含め、国内で約 350 の Cisco SSL VPN ゲートウェイがインターネットに公開されていると指摘した。同機関は、バージョンは外部から見えないため、この数がすべて脆弱であることを意味するわけではないと述べている。</p>
+<p>同日、同機関は FortiWeb に関する発表を公開し、アップグレードしても攻撃者がすでに作成したアカウントは削除されないと警告した。その他の製品については、ギリシャの組織に関する公開データは見つからなかった。</p>
+<h3><strong>今週の脆弱性への対処</strong></h3>
+<p>優先されるのは境界デバイスである。Cisco、FortiWeb、SonicWall、BIG-IP では、アップグレード後に、見覚えのないアカウントや設定を確認する必要がある。次に IIS サーバー、Drupal サイト、vCenter が続く。Barracuda ESG と PingAM、また Chrome 159 は 236 件のセキュリティ修正をもたらす。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.secnews.gr/en/760561/eupatheies-evdomadas-cisco-iis-18-december-2026/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18317'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>

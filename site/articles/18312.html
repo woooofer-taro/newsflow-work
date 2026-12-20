@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CiscoとOpenAIのShirudoランタイム、ダウンタイムなしでLinuxを保護 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">CiscoとOpenAIのShirudoランタイム、ダウンタイムなしでLinuxを保護</h1>
+  <div class="r-orig">Cisco and OpenAI’s Shirudo runtime protects Linux without downtime</div>
+  <div class="r-meta"><span class="site">Techzine Global</span><span>2026-12-21 07:00</span><span>発表</span></div>
+  <article class="r-body">
+<p><strong>パッチ適用は依然として必要だが、再起動を意味する必要はない。OpenAI と Cisco による eBPF ベースの Shirudo ランタイムは、パッチが展開される間も Linux システムを安全に保つ。</strong></p>
+<p>正当なリクエストと脆弱性のエクスプロイトは非常によく似ているため、パッチ適用の過程で攻撃者がシステムに侵入するリスクがある。しかし、サービスを完全にオフラインにすれば、ダウンタイムが生じかねない。OpenAI と Cisco は、オープンソースの Shirudo プロジェクトでこれらの問題に共同で取り組んでいる。</p>
+<p>Shirudo は日本語で「盾」を意味し、悪意ある動作を防ぐための一時的なセキュリティ対策として機能する。LLM による分析を用いて正当なリクエストを識別する。テストでは、OpenAI の Codex が Java の Base64 デコーダーに入力チェックを追加するシールドを生成した。そのシールドは、稼働中の Elasticsearch プロセスに直ちに紐付けられ、Java4Shell エクスプロイトによる悪意ある入力をブロックした。その間、Elasticsearch は通常どおり動作し続けた。</p>
+<h2>署名と検証</h2>
+<p>Shirudo は eBPF 上で動作する。eBPF は、オペレーティングシステム内の特定のポイントで小さなプログラムを実行できる Linux の技術である。カーネルモードの特性を持ちながら、そのモードほどリスクは高くない。この機能は Windows にはなく、Windows ではカーネルモードとユーザーモードの間に eBPF のような「グレーゾーン」が存在しない。シールドは暗号署名され、ロードされる前に検証される。Linux の eBPF ベリファイアも、確立されたセキュリティルールに照らしてそれらを検査する。Trusted Platform Module（TPM）を使用して、Shirudo はどのシールドがロードまたは削除されたかについての検証可能な記録を保持する。</p>
+<p>セキュリティチームは、シールドを展開する前に、それがアプリケーションにどのように影響するかをまず評価できる。AI エージェントは、シールドの調査、構築、検証を行うことが許可されている。ただし、最終的に何を展開するかは、あくまでチーム自身が決定する。これは典型的な「ヒューマン・イン・ザ・ループ」のアプローチに沿ったものだが、防御側のための追加の安全策が加えられている。</p>
+<h2>Tetragon を土台として</h2>
+<p>このアプローチには前身がある。The Register によると、Shirudo は、Isovalent のオープンソース eBPF プラットフォームである Tetragon を、エージェント向けに書き直したものである。Cisco はすでに、Live Protect で Tetragon 由来のコントロールを使用しており、これは特に IOS XE スイッチを一時的に保護する。Cisco は以前、セキュリティインフラを近代化する手段として eBPF に言及している。同社はまた、脆弱性を特定するために OpenAI のサイバーセキュリティモデルを使用している組織の一つでもある。</p>
+<p>Shirudo は BSD 2-Clause ライセンスでライセンスされており、BPF プログラムは BSD/GPL のデュアルライセンスである。SecurityWeek によると、このツールはまだ一般利用の準備ができていない。OpenAI と Cisco は、最終的に、テスト済みのシールドを脆弱性の開示とあわせて提供する予定である。技術ウェビナーが 12 月 15 日に開催される。開発者、セキュリティ研究者、IT 管理者は、プロジェクトのさらなる開発への参加を呼びかけられている。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.techzine.com/news/security/146033/cisco-and-openais-shirudo-runtime-protects-linux-without-downtime/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18312'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
