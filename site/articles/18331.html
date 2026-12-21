@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>サンタにはデータベースがある… でもそれはどう動くのか？ — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">サンタにはデータベースがある… でもそれはどう動くのか？</h1>
+  <div class="r-orig">Santa has a database... But how does it work?</div>
+  <div class="r-meta"><span class="site">The Register (Networks)</span><span>2026-12-21 21:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>サンタにはデータベースがある……でも、どう動くのか？</h2>
+<p>databases</p>
+<p>特集：パート I</p>
+<p>El Reg は、毎年の最も厄介なコンピューター上の難題、すなわち「いたずらっ子かいい子か」のリストを作り、適切なツリーの下にプレゼントを届けることを解くため、専門家を招いた。対象は20億人の子どもたち。期間は1日。</p>
+<p>🎶彼はリストを作っている、そして二度確認する／誰がいたずらっ子でいい子なのかを見つけ出すんだ🎶</p>
+<p>「ちょっと待って」という声が聞こえる。「リスト？ 何億人、もしかすると何十億人もの子どもたちの？ いたずらかいい子かのスコアをどうやって最新に保つのか？ 適切な時に確定スコアをどうやって呼び出すのか？ 各々の子どもはどうやって適切なプレゼントを受け取るのか？ 明らかに、この歌は間違っている。サンタはリストを持っているのではなく、データベースを持っているに違いない！ しかし、どんな種類のデータベースなのか？ そして彼は、あるいはクロース夫人やエルフたちは、それをどう構築するのか？」</p>
+<p>The Register の影響力の範囲は広大だが、どうやら赤と白のスーツを着た陽気な老妖精にまでは及ばない。そこで、おそらく洗練され広大であろう彼のデータシステムをどう構築したのかをサンタに尋ねる代わりに、私たちは世界有数のデータベース専門家数名に、世界中に散らばる値する子どもたちに、たった1日のお祭りの日のうちに適切なプレゼントを届けるという問題への解決策を示してもらった。</p>
+<p>登場するのは、DuckDB の共同作成者でありオランダの Radboud University のデータエンジニアリング元教授である Hannes Mühleisen、DBtune の CEO で Lund University の元准教授である Luigi Nardi、ClickHouse Labs の研究担当 VP で Carnegie Mellon University の Professor of Databaseology である Andy Pavlo、そしてオープンソースデータベースのコンサルティング会社 Percona の PostgreSQL およびコミュニティエバンジェリストである Alastair Turner だ。</p>
+<p>提案には、ベクトル埋め込み、耐量子暗号、Santa Claude AI、PolarDB、そして世界で最も難しい巡回セールスマン問題への取り組み方が含まれる。もっと良い案があれば、コメントで教えてほしい。ただし、優しくお願いする！</p>
+<h2>20億通のウィッシュリスト、1夜：クリスマスの背後にある、重大な賭けのかかったデータアーキテクチャ</h2>
+<h3>執筆：Hannes Mühleisen</h3>
+<p>サンタクロースには、本格的なデータ管理と推論のインフラが必要だ。1年を通じて、彼は世界の20億人の子どもたちそれぞれについて、1日あたり意味のある行動イベントを10件と仮定して収集する。</p>
+<p>イベントは、サンタのセンサーネットワークとして働く、棚の上のエルフたちの世界規模の部隊によって報告される。各イベントには、ランダム化された一意の子ども識別子（UINT64）、タイムスタンプ、そして平均でおよそ250バイトと仮定される行動の記述が含まれ、これは約20〜40語に相当する。それらのメッセージは、短期の取り込みバッファとして機能する小規模な Kafka クラスターに送られる。そこから、メッセージは構造化された表現で拡充され、Parquet ファイルとしてオブジェクトストレージに書き込まれる。例えば、「Emma は他の子のおもちゃを断りなく取ったが、相手の子が動揺していることに気づくと、それを返して謝った」という観察は、次のような JSON イベントとして拡充され保存され得る。</p>
+<p>```<br>{<br>"child_id": 123456789,<br>"timestamp": "2026-12-08T14:32:00Z",<br>"observation": "Emma took another child's toy without asking, but returned it and apologized when she realized the other child was upset.",<br>"event_type": "taking_without_permission",<br>"severity": "low",<br>"intent": "unclear",<br>"context": "playground",<br>"impact": "another_child_upset",<br>"corrective_action": true,<br>"apology": true<br>}<br>```</p>
+<p>もちろん、リレーショナル純粋主義のエルフたちは、何兆ものイベントのそれぞれについて構造を保存するのは非効率だとすぐに叫ぶだろう。しかし心配は要らない。Santabricks の優れた人々のおかげで、shredded VARIANT エンコーディングが Parquet に導入されたからだ。したがって、この表現は手作業で作ったスキーマと同じくらい効率的になる。世に喜びを！ 有意な圧縮を行うと、年末時点でのストレージ使用量はおよそ500 TBになる。</p>
+<p>実際の特徴抽出を行うために、私たちは1,200基の B200 GPU のクラスター上で動くシステム（コードネーム「Santa Claude」）を使い、平均しておよそ毎秒200,000イベントに、少し余裕を持って追従する。この GPU クラスターだけで、サンタの財務エルフたちには定価で毎年約80M USDかかる。この規模では、おそらく彼らは希望するクラウドベンダーと交渉すべきだ。</p>
+<p>もちろん、各子どもについてより公正な基準を持てるように、過去の年のデータも保持する。結局のところ、行動は相対的な観点でのみ比較すべきだ。サンタは、たとえその行動が絶対的な基準を満たさなくても、行動の改善に報いたいと考えている。18年間の子ども期の期間（議論の余地あり）を仮定すると、定常状態でシステムはおよそ9 PBのデータ、合計でおよそ130兆件の観察を保存することになる。恒例のとおり、このストレージコストは GPU コストに比べれば無視できる。</p>
+<p>Parquet ファイルは年でパーティション分割し、第2のパーティションキーとして子ども識別子で範囲パーティション分割するべきだ。また、個々のファイルのサイズは約1 GBを目指し、各ファイルに約50個の行グループを持たせるべきだ。</p>
+<p>クリスマスの1週間前に、私たちは決断を下さねばならない。いたずらっ子かいい子か。そのために、各子どもの行動プロファイルを作成する。プロファイルエンジンは、その年の子ども1人あたりの全イベントを取り込み、集計を作成する。</p>
+<p>```<br>{<br>"child_id": 123456789,<br>"assessment_year": 2026,<br>"profile": {<br>"kindness": {<br>"event_count": 145,<br>"severity_weight": 1.2,<br>"trend": "improving"<br>},<br>"honesty": {<br>"event_count": 82,<br>"severity_weight": 4.1,<br>"trend": "stable"<br>},<br>...<br>}<br>}<br>```</p>
+<p>これは再び GPU クラスターを使うことになるが、それは主にデータエンジニアリングの問題だ。そして良いニュースがある。年をまたいでも、子ども ID の範囲パーティションを維持するのだ。各範囲について、現在の年の観察を読み込み、行動イベントを子どもごとに集計できる。したがって、範囲内の子どもの各バッチについて、対応する生涯プロファイルを読み込み、今年のプロファイルを生成し、判断を下す。いたずらっ子かいい子か？ その後、今年の合計を生涯の合計にマージし、来年のために新しい生涯プロファイルを書き込む。</p>
+<h3>子どもたちへのプロのヒント：クリスマスの1週間前に特別にいい子にしても、このアーキテクチャでは今年のクリスマスには関係ない</h3>
+<p>Hannes Mühleisen、DuckDB 共同作成者、DuckLabs 共同創業者兼 CEO</p>
+<p>進行中の抽出と比べると、これには1週間でおよそ200基の GPU が必要なだけで、大海の一滴にすぎない。さらに購入する代わりに、抽出クラスターから借りるだけだ。公平のため、全員が、クリスマスの1週間前に同じいたずら／いい子の基準線を適用される。借りた GPU が判断に忙殺されている間、抽出は縮小した能力で動き、1日分より少し多いイベントのバックログが Kafka に溜まる。子どもたちへのプロのヒント：クリスマスの1週間前に特別にいい子にしても、このアーキテクチャでは今年のクリスマスには関係ない。いたずらをしても関係ないが、クラスターは新年にバックログを処理し、来年のクリスマスにはこの行動が考慮される。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.theregister.com/databases/2026/12/21/santa-has-a-database-but-how-does-it-work/5317407" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18331'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
