@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Linux 7.4、TCP性能を向上させネットワークハードウェアオフロードを前進 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">Linux 7.4、TCP性能を向上させネットワークハードウェアオフロードを前進</h1>
+  <div class="r-orig">Linux 7.4 boosts TCP performance and advances network hardware offload</div>
+  <div class="r-meta"><span class="site">Network World</span><span>2026-12-22 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>「Ok, a pretty big final week to cap off a big release（さて、大きなリリースを締めくくる、かなり大きな最終週だった）」とLinux創設者のLinus Torvaldsは述べた。</h2>
+<p>2026年最後のLinuxカーネルの主要リリースが公開された。これはオープンソースプロジェクトの歴史の中でも最大級の更新群を提供するものである。</p>
+<p>Linux 7.4リリースには、約3,500人の貢献者による約24,000件近いコミットが含まれており、そのうち1,000人超がカーネル開発に新規参加している。Linux創設者のLinus Torvaldsは、開発活動の増加の一部は、AIツールに促された修正の量の増加によるものだとした。</p>
+<p>ネットワーク専門家にとって、Linux 7.4リリースは、企業、ハイパースケーラー、通信事業者の運用に大きな影響を与え得る一連の新機能および機能強化を統合している。Linuxは、スイッチングおよびルーティング機器を動かす多くのネットワークオペレーティングシステムの基盤となっている。</p>
+<p>Linux 7.4における主なネットワーク改善点は以下のとおり。</p>
+<ul><li><strong>TCPパフォーマンス:</strong> BIG TCPとして知られるLinuxの機能の強化。より大きなTCPデータのまとまりを処理することでCPUオーバーヘッドを削減する。</li><li><strong>ハードウェアパケットペーシング:</strong> 送信パケットのタイミングと間隔の制御を、ホストCPUから対応するネットワークインターフェイスカード（NIC）へオフロードする新たなサポート。</li><li><strong>VLANフォワーディング:</strong> Linuxブリッジの最適化。テストにおいて、パケット転送レートを約10%向上させると同時に、CPUサイクルを同程度削減する。</li><li><strong>TCP ROCCET:</strong> ROCCET（RTT-Oriented CUBIC Congestion Control Extension）は、セルラーネットワークにおける過剰なパケットバッファリング（バッファブロート）と遅延を削減するよう設計された新しい輻輳制御アルゴリズムである。</li><li><strong>データセンターネットワーキング:</strong> Metaの第2世代カスタムNICのサポート。加えて、Nvidia/MellanoxおよびMicrosoftのAzureネットワークアダプター向けのドライバー強化。</li><li><strong>ブリッジnetfilter:</strong> ブリッジされたネットワークトラフィックのiptablesフィルタリングを可能にするレガシーモジュールは、2027年に予定されている削除に先立ち、ユーザー名前空間で無効化された。</li></ul>
+<p>12月20日のリリース告知で、Torvaldsは、開発の最終週の大部分をネットワーキングとGPUドライバーの更新が占めたと述べた。</p>
+<p>「Ok, a pretty big final week to cap off a big release（さて、大きなリリースを締めくくる、かなり大きな最終週だった）」とTorvaldsは書いた。「But nothing particularly scary, just 'more of the same', so no reason to delay the 7.4 release（だが特に恐ろしいものはなく、ただ『いつも通り』のものだったので、7.4リリースを遅らせる理由はない）」</p>
+<h2>BIG TCPが大きなパフォーマンス向上を得る</h2>
+<p>BIG TCPは、ネットワークスタックが一度により大きなTCPデータのまとまりを処理できるようにし、CPUオーバーヘッドを削減するLinuxカーネルの機能である。データは最終的に、送信のためにより小さなパケットに分割される。</p>
+<p>課題は、経路上のすべてのネットワークインターフェイスがBIG TCPをサポートしているわけではないことである。</p>
+<p>「BIG TCP is negotiated per netdevice, so BIG TCP and non-BIG TCP ports can coexist in one path（BIG TCPはnetdevice単位でネゴシエートされるため、BIG TCPのポートと非BIG TCPのポートは1つの経路上に共存し得る）」と、SmartXの開発者Wang Zhanはパッチ提出の中で書いた。</p>
+<p>従来は、まとまりが次のインターフェイスのセグメンテーションオフロードの上限を超えると、そのインターフェイスがより小さなまとまりを自身で分割できる場合であっても、カーネルはそれを個々のTCPパケットに分解していた。</p>
+<p>Linux 7.4はこの問題に対処するため、条件を満たす過大なまとまりを、次のネットワークインターフェイスの上限内に収まるより小さなまとまりに分割し、セグメンテーションをオフロードする能力を維持する。</p>
+<p>Wangが仮想化されたネットワーク経路で行ったテストでは、仮想Ethernetインターフェイスでは BIG TCP を有効にし、ゲスト仮想マシンでは有効にしない条件で、IPv4のTCPスループットは15.85 Gbpsから52.62 Gbpsに向上した。IPv6のTCPスループットも、15.78 Gbpsから51.93 Gbpsへと同様の向上を示した。</p>
+<h2>パケットペーシングがハードウェアによる後押しを得る</h2>
+<p>パケットペーシングは、ネットワークバッファを圧倒しかねないバースト状にすべてを送信するのではなく、パケットの送信を間隔を空けて行うのを助ける。</p>
+<p>Linux 7.4は、パケット送信のタイミングをネットワークハードウェアにオフロードする機能を追加しており、サポートはカーネルのFair Queue（FQ）パケットスケジューラーに統合されている。</p>
+<p>Googleの開発者Willem de Bruijnが主導したこの作業は、当初、Infrastructure Data Path Function（IDPF）ネットワークドライバーでオフロードを有効にする。ホストがパケットの送信期限まで待たなければならない代わりに、ドライバーはNICに送信予定時刻を提供できる。</p>
+<p>この新機能はデフォルトでは有効になっておらず、基盤となるネットワークハードウェアおよびファームウェアのサポートを必要とする。</p>
+<h2>より高速なVLANフォワーディング</h2>
+<p>仮想マシンとそのネットワークを接続するのによく使われるLinuxブリッジも、パフォーマンス向上を得る。</p>
+<p>Linux 7.4は、カーネルが仮想LAN（VLAN）上のトラフィックを転送する方法を最適化する。VLAN情報をブリッジのフォワーディングデータベース（FDB）に直接キャッシュすることで、カーネルは標準的なユニキャスト転送経路における2回のハッシュ検索を回避できる。</p>
+<p>64バイトのVLANパケットを用いたテストで、カーネル開発者Nikolay Aleksandrovは、毎秒転送されるパケット数が約10%増加し、転送に費やされるCPUサイクルがほぼ同じ割合で減少したと報告した。</p>
+<h2>TCP ROCCETがバッファブロートを狙う</h2>
+<p>輻輳制御はLinux 7.0で大きく改善された分野であり、その作業はLinux 7.4でも続いている。</p>
+<p>カーネルに新たに加わったのはTCP ROCCET（RTT-oriented CUBIC congestion control extension）で、広く使われているTCP CUBICアルゴリズムの派生版である。</p>
+<p>CUBICは利用可能な帯域幅の量を判断しようとする際に、ネットワークバッファを満たしてしまうことがある。その結果がバッファブロートであり、パケットがキュー内で待機する時間が長くなり、ネットワーク遅延が増加する状態である。</p>
+<p>「This is particularly a problem with large buffers in mobile networks（これはモバイルネットワークの大きなバッファで特に問題となる）」と、カーネル開発者Tim FuechselはROCCETのパッチ提出の中で書いた。</p>
+<p>ROCCETは、往復時間（RTT）の変化やTCP確認応答が到着する速度などの指標を用いて、追加のデータがスループットを増やすのではなく単にバッファを埋めているだけかどうかを判断する。その上で、データの送信速度を下げることができる。</p>
+<h2>Linuxブリッジnetfilterは廃止に向かっている</h2>
+<p>Linux 7.4は、レガシーなブリッジnetfilter（br_netfilter）モジュールの終わりの始まりを示しており、同モジュールは2027年に削除される予定である。</p>
+<p>このモジュールはもともと、iptablesおよびip6tablesのファイアウォールルールを、Linuxブリッジを通過するトラフィックに適用できるようにするために開発された。ブリッジされたパケットをルーティングされたトラフィックとして扱うことで、iptablesのフィルタリングとコネクショントラッキングを利用できるようにする。</p>
+<p>このアプローチの問題の1つは、ブリッジに接続されたネットワークデバイスを再設定すると、特定の条件下でカーネルがクラッシュし得ることである。</p>
+<p>Linux 7.4では、この機能は、非初期ユーザー名前空間が所有するネットワーク名前空間で無効化される。これらはルートレスのコンテナ展開の一部で使用されている。2027年に予定されている削除は、ブリッジされたトラフィックのフィルタリングにiptablesを利用している企業にも影響がある。Linuxカーネルのドキュメントは、代わりにnftablesの使用を推奨している。</p>
+<p>「br_netfilter has way too many bugs, schedule for removal and disable the feature in user namespaces（br_netfilterにはバグが多すぎるため、削除を予定し、ユーザー名前空間でこの機能を無効化する）」と、netfilter開発者のFlorian Westphalは書いた。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.networkworld.com/article/4262743/linux-7-4-boosts-tcp-performance-and-advances-network-hardware-offload.html" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18377'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
