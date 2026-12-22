@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>本番環境で石炭ゼロ: サンタのためのナインナイン SLA稼働率 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">本番環境で石炭ゼロ: サンタのためのナインナイン SLA稼働率</h1>
+  <div class="r-orig">Zero coal in prod: Nine nines SLA uptime for Santa</div>
+  <div class="r-meta"><span class="site">The Register (Networks)</span><span>2026-12-22 21:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>本番に石炭ゼロ：サンタのための9ナインSLA稼働率</h2>
+<p>祝祭の魔法を取り払えば、クリスマスは実のところ巨大なデータ問題にすぎない。誰かが、何十億もの乱雑なウィッシュリストの取り込みを制御し、「悪い子か良い子か」の台帳の一貫性を保ち、超高速のそりから一瞬のうちに予測を実行しなければならない。The Register は、データベースの第一線の専門家数人に、北極のシステムをどう構築するかを尋ねた。</p>
+<p>昨日は、DuckDB の共同開発者であり、DuckLabs の共同創業者兼 CEO、そしてオランダのラドバウド大学でデータエンジニアリングの元教授であるハンネス・ミューライゼン（Hannes Mühleisen）に話を聞いた。今日は、ルンド大学の准教授であり、AI の進歩を推進する大手企業 DBtune の創業者兼 CEO であるルイジ・ナルディ（Luigi Nardi）による、熱のこもった試算を紹介する。</p>
+<p>サンタには大きな仕事がある。これは究極の SLA だ。一夜、すべての子ども、やり直しなし。できるだけ円滑に進めたい。</p>
+<p>子どもはおよそ20億人いるかもしれないが、本当に恐ろしいのはそこではない。季節性だ。一年を通じて、サンタは子どもたちが良い行いをしているかどうかを示す信号を受け取り、工房は最終的なリストを待てないため、予測に基づいておもちゃを作る。そして12月に分析がピークを迎える。スコアが確定し、リストが二度確認され、すべてのプレゼントが割り当てられる。最後はクリスマスイブで、サンタはそりに飛び乗り、北極から日付変更線まで南へ飛び、その後、30以上のタイムゾーンを真夜中を追って西へ進む。3月には完璧なデータベース設定も、12月には間違いであり、クリスマスイブには危険だ。これほど素早く手作業でデータベースを再チューニングできる者はいないので、データベースは自らチューニングしなければならない。</p>
+<p>子ども1人あたりおそらく1キロバイト、20億行とすれば、データベースは2～3テラバイトになり、サンタはこれを1ノード、つまり単一の PostgreSQL インスタンスに収められる。</p>
+<p>手紙は手書きなので、まず見習いのエルフがデジタル化する。次に、各願い事は手紙から抽出され、埋め込み（embedding）、つまり正確な言葉ではなく子どもが意図するものを捉えたベクトルに変換される。その後、pgvector という PostgreSQL 拡張機能が、工房のカタログから最も近いおもちゃを探し出す。そのため、手紙に「dinasor」（原文ママ）と書かれていても、「吠える青い恐竜」は実在のおもちゃに一致する。</p>
+<p>だがサンタは、各煙突と、各プレゼントを届ける適切な場所も見つける必要がある。ここで PostgreSQL 拡張機能の PostGIS が役立つ。</p>
+<p>すべての埋め込みを加えると、さらに6～7テラバイトになる。それでも10テラバイト程度なので、1ノードで動かせる。しかしサンタはダウンタイムを一切許されないため、即座に引き継ぐレプリカを走らせる。また、テーブルはタイムゾーンごとにパーティション分割する。クリスマスイブには作業がそのように進むからだ。もし1台のマシンを超えて成長する場合は、それらのパーティションがシャードとなり、複数ノードの分散 PostgreSQL システムになる。サンタはロックインされてはならないので、これはオープンソースのデータベース上で動かす必要がある。</p>
+<p>私は、そのようなシステムの試作を自由に作ってみた。スタックは、Python/FastAPI のバックエンド、React のフロントエンド、PostGIS と pgvector の拡張機能を備えた PostgreSQL である。アーキテクチャは Docker Compose でコンテナ化され、DBtune によって自動的にチューニングされる。</p>
+<p>私の設計には複数のユーザーがいる。サンタ、そしてエルフたちだ。手紙を書き起こす郵便室の見習いエルフと、難しいケースを担当する上級エルフである。悪い子か良い子かは、はい／いいえのフラグではなく、変動するスコアであり、ほとんどの子どもは明らかにどちらか一方だ。ちょうど境界線上にいる子どもは上級エルフに回されるので、アルゴリズムがそう言ったからというだけで石炭をもらう子はいない。さらに、そりに荷を積むそりクルーがいる。</p>
+<p>スケールしたデータベースは、10万人の子どもをシミュレートする私のノート PC 上で動く概念実証で、そのうち8万2千人が良い子である。PostGIS はすべての煙突を保存し、地図は OpenStreetMap 上に描かれる。このシステムは工房も運営する。すべてのおもちゃの需要を予測するので、リストが確定する数か月前に、エルフたちは何を作るべきかを知る。エルフは多くのことが得意だが DBA ではないので、サンタには DBtune のような自律型 PostgreSQL システムが必要だ。</p>
+<p>データベースは、そりへの積み込みも管理する。これは後入れ先出しで行う必要がある。そのため、ホノルルの子どもたちは最後にプレゼントを受け取るが、そりには最初に載る。そうしなければ、サンタは適切なプレゼントを探してプレゼントの山を掘り返すことに全時間を費やし、任務全体が軌道を外れ、何百万人もの子どもたちが打ちひしがれることになる。</p>
+<p>サンタのデータベースボックスの技術環境</p>
+<p>ランタイム: Docker Compose が3つのサービスを実行する。db（Postgres）、api（FastAPI）、web（Vite 開発サーバー）である。ホストに必要なのは Docker だけで、ローカルの Python、Node、Postgres のインストールは不要。設定は .env から読み込まれ、デフォルト値があり、コミットされることはない。</p>
+<p>データベース: PostgreSQL 17.12。次の拡張機能がインストールされている。</p>
+<p>PostGIS 3.7。各子どもの自宅は GiST インデックス付きの geography(Point) 列である。ルートは &lt;-&gt; による最近傍検索と、地球上での実距離を使う。</p>
+<p>pgvector 1.0。おもちゃと願い事の埋め込みは、コサイン距離を使う HNSW インデックス付きの vector(384) として保存される。願い事とおもちゃのマッチングは、ORDER BY embedding &lt;=&gt; … という1つのクエリで行う。</p>
+<p>build_route() 用の PL/pgSQL。タイムゾーンを UTC オフセットで東から西へ並べ、各ゾーン内で貪欲法による最近傍経路を構築する。</p>
+<p>パーティショニング: behavior events は地域ごとにリストパーティション分割され、6つのパーティション（north_america、south_america、europe、africa、asia、oceania）がある。スコアリングと保持は地域ごとに行うため、データベースは問い合わせた地域に一致しないパーティションを効率的にスキップする。</p>
+<p>バックエンド:</p>
+<p>Python 3.12: API とジョブ用の言語</p>
+<p>FastAPI: REST API</p>
+<p>Uvicorn: API を実行するサーバー</p>
+<p>psycopg 3 + psycopg_pool: Postgres ドライバとコネクションプール。ORM なしのプレーン SQL</p>
+<p>pydantic-settings: .env から設定を読み込む</p>
+<p>sentence-transformers (all-MiniLM-L6-v2): 願い事とおもちゃ用のローカル384次元埋め込み</p>
+<p>PyTorch (CPU): 埋め込みモデルが動作するエンジン</p>
+<p>pgvector (Python): psycopg がベクトル値を送受信できるようにする</p>
+<p>Faker: シード用の合成データ</p>
+<p>pytest: テスト</p>
+<p>フロントエンド:</p>
+<p>React: ダッシュボード UI</p>
+<p>Vite: 開発サーバーとビルド。/api の呼び出しをバックエンドに渡す</p>
+<p>Leaflet: 良い子スコアの地図</p>
+<p>OpenStreetMap タイル: 地図の背景</p>
+<p>プレーン SVG: 工房のチャート。チャートライブラリなし</p>
+<p>プレーン CSS: スタイリング。ライトモードとダークモード</p>
+<p>運用: データベースは DBtune Autonomous PostgreSQL フレームワークで管理され、サーバーパラメータ、インデックス、autovacuum 設定をチューニングおよび最適化する。この構成により、システムの信頼性が確保され、データベースの健全性が維持され、季節的なワークロードの急増にも対応でき、20億人の子どもたちを支える高性能な運用が可能になる。</p>
+<p>次回のシリーズもお見逃しなく。ClickHouse Labs のリサーチ担当 VP であり、カーネギーメロン大学のデータベース学（Databaseology）教授であるアンディ・パブロ（Andy Pavlo）が考案した、クリスマス運用スキーマである。®</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.theregister.com/databases/2026/12/22/zero-coal-in-prod-nine-nines-sla-uptime-for-santa/5317636" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18417'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>

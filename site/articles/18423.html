@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CVE-2026-143945: Node.js 26のJSON.parse()の欠陥がRCEにつながる可能性 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">CVE-2026-143945: Node.js 26のJSON.parse()の欠陥がRCEにつながる可能性</h1>
+  <div class="r-orig">CVE-2026-143945: Node.js 26 JSON.parse() Flaw Can Lead to RCE</div>
+  <div class="r-meta"><span class="site">SOCRadar</span><span>2026-12-22 21:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>CVE-2026-143945: Node.js 26 の JSON.parse() の欠陥が RCE につながる可能性</h2>
+<p>Node.js は、<strong>JSON.parse()</strong> におけるクリティカルなメモリ破損の欠陥を修正した。この欠陥は Node.js 26 のサーバーをクラッシュさせる可能性があり、特定の条件下では、リモートの攻撃者がそれらのサーバー上でコードを実行できる。<strong>CVE-2026-143945</strong> として追跡されているこのバグは、Node.js が同梱する JavaScript エンジンである V8 の JSON パーサーにあり、認証は不要である。攻撃者は、不正な形式の JSON を、それを解析するアプリケーションに届けるだけでよい。</p>
+<p>修正は 2026年12月17日に Node.js 26.15.1 で提供された。このタイミングは、先週パッチを適用したチームを不意打ちする。<strong>12月9日のセキュリティリリースのビルドである Node.js 26.15.0 は、依然として脆弱だからである</strong>。</p>
+<h2><strong>CVE-2026-143945 とは何か</strong></h2>
+<p>CVE-2026-143945（CVSS 9.8）は、Node.js 26 に同梱されるエンジンバージョンである V8 14.6 の JSON パーサーにおけるメモリ破損の欠陥である。パーサーが、深くネストされた特定の不正な形式の JSON ドキュメントを拒否するとき、想定どおり <strong>SyntaxError</strong> を投げるが、内部状態は不整合なままになる。プロセスは破損したメモリのまま動き続け、use-after-free の状態になる。</p>
+<p>Node.js プロジェクトのアドバイザリは、考えられる結果を 2 つ挙げている。1 つ目はサービス拒否（DoS）で、プロセスがクラッシュする。2 つ目はリモートコード実行（RCE）で、報告されたエクスプロイトは、最小限の HTTP アプリケーションを実行する公式の Node.js 26.15.0 バイナリに対してこれを達成した。</p>
+<h3><strong>SyntaxError を捕捉しても Node.js アプリが守られないのはなぜか</strong></h3>
+<p>Node.js のコードの大半は、すでに <strong>JSON.parse()</strong> を <strong>try/catch</strong> で包んでいるか、解析をフレームワークの JSON ボディパーサーに任せている。いずれもここでは役に立たない。パーサーが入力を拒否した時点で V8 内部の損傷はすでに生じており、エラーを捕捉しても元には戻らない。</p>
+<p>このため攻撃対象領域は広い。クライアントが提供する JSON を解析する、REST API から webhook までのあらゆるインターネット向け Node.js 26 サービスは、少なくともクラッシュにさらされる。</p>
+<h2><strong>CVE-2026-143945 の影響を受ける Node.js のバージョンはどれか</strong></h2>
+<p>プロジェクトは、26.15.1 が通常リリースとしてすでに準備された後になって初めてセキュリティ上の影響の全容を確認したため、そのリリースノートでは修正が通常の V8 のチェリーピックとして示されており、CVE には一切触れていない。変更履歴でセキュリティ修正を探しているチームは、これを見逃す可能性がある。</p>
+<h2><strong>攻撃者は JSON.parse() の欠陥をどのように悪用し得るか</strong></h2>
+<p>脆弱なプロセスをクラッシュさせるのは容易な部分である。リモートの攻撃者は、それを解析するエンドポイントに適切な不正 JSON を送るだけでよい。このバグをコード実行に変えるのはより難しい。プロジェクトに報告されたエクスプロイトは、3 つの条件に依存していた。</p>
+<ul><li><strong>反射するエンドポイント:</strong> アプリケーションが、解析した JSON をそのまま、または包んで応答に返し、それによって攻撃者がレスポンスサイズを制御できる</li><li><strong>正確なバイナリ:</strong> このエクスプロイトは特定の Node.js ビルド向けに書かれており、他のビルドには調整が必要になる</li><li><strong>直接接続:</strong> 間に HTTP リバースプロキシがなく、トラフィックが Node.js に到達する</li></ul>
+<p>プロジェクトのテストでは、アプリケーションの前段に置いた nginx リバースプロキシがそのエクスプロイトを止めた。アドバイザリは、これが修正ではないことを明確にしている。プロキシはクラッシュを防がず、これらの制限を共有しない他の悪用方法が存在する可能性がある。</p>
+<h2><strong>CVE-2026-143945 は実環境で悪用されているか</strong></h2>
+<p>CVE-2026-143945 を悪用する攻撃の公的な報告はない。動作するエクスプロイトは非公開で報告され、Node.js セキュリティチームによって再現されており、公開されていない。</p>
+<p>アドバイザリ以前から、経緯の一部は公開されていた。11月6日に開かれた Node.js の GitHub issue は、約 10,000 階層にネストされた配列の入力に対する、捕捉された <strong>JSON.parse()</strong> の失敗が、その後の異常動作とクラッシュにつながったことを示しており、上流の V8 の修正は 10月1日にコミットされていた。どちらもアドバイザリ以前に公開されていたため、チームはこのバグが目立たないままでいることを当てにすべきではない。</p>
+<h2><strong>Node.js の JSON.parse() の脆弱性を見つけたのは誰か</strong></h2>
+<p>プロジェクトは、Tyler Nighswander が Claude および Anthropic Research と協力して作業したとしている。アドバイザリは、作業のどの部分を研究者が行い、どの部分を AI モデルが行ったかを区別していない。</p>
+<p>今四半期の Node.js における AI 支援による発見はこれが初めてではない。プロジェクトの11月のセキュリティ修正には Chris Rohlf による AI 支援の発見 5 件が含まれ、12月9日のセキュリティリリースでは、Claude および Anthropic Research と協力した Rohlf による別の欠陥が謝辞に挙げられた。</p>
+<h2><strong>チームは CVE-2026-143945 をどのように修正し、検証すべきか</strong></h2>
+<p>Node.js プロジェクトは回避策を提示していない。アップグレードだけが修正である。実践的な手順は次のとおり。</p>
+<ol><li><strong>すべての Node.js 26 ランタイムを見つける:</strong> ホスト、コンテナ、ビルドイメージで <strong>node –version</strong> を実行し、<strong>v26.15.1</strong> 未満の <strong>v26.x.x</strong> をすべて洗い出す</li><li><strong>アップグレードして再起動する:</strong> 26.15.1 以降に移行し、長時間稼働するサービスを含むすべての Node.js プロセスを再起動する。アップグレードされたバイナリは、古いバイナリを実行し続けているプロセスを保護しない</li><li><strong>コンテナイメージを再ビルドする:</strong> 古い Node.js 26 のベースイメージから作成されたイメージは、再ビルドして再デプロイするまで脆弱なランタイムを保持する</li><li><strong>Node.js 27 のアルファビルドを確認する:</strong> 27.0.0-alpha.0.3.0 以前のテスト環境およびプレビュー環境には 27.0.0-alpha.0.4.0 が必要である</li><li><strong>当面は直接の露出を減らす:</strong> 可能であれば Node.js サービスをリバースプロキシの背後に置く。ただし、プロジェクトはこれを緩和策として挙げておらず、クラッシュは防げないことを理解しておくこと</li></ol>
+<p>一部の開発者は、<strong>JSON.parse()</strong> を呼び出す前に受信データのネストの深さを制限している。これは既知のトリガーに対してのみ防御するものであり、プロジェクトは推奨していない。</p>
+<h3><strong>防御側はログで何を探すべきか</strong></h3>
+<p>プロジェクトは侵害指標（IOC）を公開していない。調査の出発点として、不正な形式の JSON を拒否した直後に予期せずクラッシュまたは再起動した Node.js 26 プロセスや、JSON をそのまま返すエンドポイントに到達した異常に大きい、または深くネストされたリクエストボディを探す。これらは仮説であり、ベンダーの指標ではなく、何も見つからなくてもサービスが無傷だったことの証明にはならない。</p>
+<h2><strong>SOCRadar は、チームが露出した Node.js 26 サービスを見つけるのにどう役立つか</strong></h2>
+<p>最もリスクの高い Node.js 26 サービスは、攻撃者が直接到達できるものであるため、最初のステップは、どのアプリケーションがインターネット上にあり、脅威がどのように進展しているかを把握することである。</p>
+<ul><li><strong>Autonomous Exposure Management:</strong> インターネット向けアプリケーションとその背後の技術を検出し、Node.js 上で動作している可能性のある露出サービスをチームが見つける助けとなる</li><li><strong>Vulnerability Intelligence:</strong> 新たな研究、公開エクスプロイトコード、悪用の報告が現れるたびに CVE-2026-143945 を追跡する</li><li><strong>Supply Chain Intelligence:</strong> ベンダーやサービスプロバイダーを監視する。これは、依存しているサードパーティのプラットフォームが裏で Node.js 26 を実行している場合に重要である</li></ul>
+<p>研究者が V8 の修正を調べ、悪用の状況が進展するなかで、SOCRadar は CVE-2026-143945 を監視し続け、リスクが変化したらすぐにチームが対応できるようにする。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://socradar.io/blog/cve-2026-143945-nodejs-json-parse-rce/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18423'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
