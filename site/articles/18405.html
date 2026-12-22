@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>OpenAI、動的なAIエクスプロイト手法を公開：NGINXの脆弱性に対し、従来のスクリプトが失敗する場面でAIが成功 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">OpenAI、動的なAIエクスプロイト手法を公開：NGINXの脆弱性に対し、従来のスクリプトが失敗する場面でAIが成功</h1>
+  <div class="r-orig">OpenAI Reveals Dynamic AI Exploit Method: Traditional Scripts Fail Where AI Succeeds Against NGINX Vulnerability</div>
+  <div class="r-meta"><span class="site">VOCO News</span><span>2026-12-22 13:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>OpenAI は、推論モデルが攻撃の最中に自らの手法をその場で変更し、標的サーバーのリアルタイムの状態に応じて方法を調整できる、Dynamic Weird Machine Programming という新たなエクスプロイト手法を公開した。研究結果は 12 月 15 日に公表された。同じ NGINX のメモリ脆弱性を対照として用いたテストでは、従来のハードコードされた攻撃スクリプトは毎回失敗した一方、モデルを組み込んだバージョンはすべての試行でコード実行に成功した。</p>
+<p>テスト対象は、CVE-2026-123007 として追跡されている NGINX の重大な HTTP/2 脆弱性で、ヒープオーバーフロー型である。この欠陥は、日本のセキュリティ研究企業 Ikotas Labs が OpenAI の Codex を使って最初に発見した。同社は OpenAI に、リモートコード実行が可能なエクスプロイトとパッチ適用の推奨事項を提供した。OpenAI の技術者 Dave Aitel は公式ブログ記事で、このエクスプロイトを分解して作り直し、GPT-6 Cyber が実行中にメモリのどの部分を読み取るか、それをどう解釈するかを判断し、次のステップを選択できるようにしたと説明した。</p>
+<p>結果は、高負荷の Rocky Linux テストサーバー上で明確な差を示した。固定されたロジックに従うバージョンは、開発者が想定した経路に対してのみ書かれていたため、予期しないメモリ状態に遭遇するたびに停止した。これに対し、モデル駆動のバージョンは、標的システムが Rocky Linux であるという事前知識がないにもかかわらず、同じ条件下で毎回コード実行を完了した。OpenAI は、モデルが脆弱性自体が提供するリアルタイムのメモリ読み取り機能から手がかりを集め、それらを NGINX のソースコードと照合し、利用可能な別のオブジェクトを独自に見つけ、仮説を検証した上でその場で攻撃を完了したと述べた。</p>
+<p>概念実証から安定したエクスプロイトへ移行するには、専門家が数週間、場合によっては数か月を費やすことが多い。ヒープオーバーフローは特に厄介である。サーバーは他のクライアントからのリクエストを絶えず処理しており、メモリ割り当ては常に変化するためだ。ある OS とトラフィックパターンの下で動作する攻撃スクリプトが、異なる構成では失敗することがある。</p>
+<p>そのため OpenAI は、防御側が脆弱性評価を見直すことを提案している。同社は記事の中で、脆弱性の影響を測るおおまかな式は「エクスプロイトの安定性 × インターネット上の脆弱なシステムの数 × それらのシステムの重要度」であると書いた。現在、第一の要素を測るために、脆弱性をモデルに渡して実際の展開に近い環境でテストし、成功率、副作用、必要な時間と人手を記録することができ、それらを CVSS のリスクスコアやパッチ適用の優先度の調整に使える。</p>
+<p>過去 2 年間で、同社は社内ツール Aardvark を Codex Security へと発展させ、それは現在 Daybreak 製品ラインに統合されている。記事は最後に、OpenAI と Cisco が共同で公開したオープンソースの実行環境 Shirudo に言及している。これは、まだパッチを適用できない組織が、通常のトラフィックに影響を与えずに一時的な保護措置が実際に攻撃を阻止できるかをテストできるようにするものである。</p>
+<p>脆弱性自体は修正済みである。F5 は NGINX のオープンソース版向けにパッチ 1.31.9 と 1.30.7 を公開した。OpenAI はまた、Ikotas Labs を F5/NGINX のセキュリティ対応チームにつなぎ、影響についての独自の評価を共有したと述べた。</p>
+<p>この研究は管理されたテスト環境で行われたものであり、実際の攻撃事案に基づくものではない。OpenAI は、この手法を公開する目的は、同様の能力が広まる前に、防御側がパッチを適用し高リスクの脆弱性に対処する時間を持てるようにすることだと強調した。</p>
+<p>（AI の支援による報道）</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://news.vocofm.com/en/%E7%BE%8E%E5%9C%8B%E6%96%B0%E8%81%9E/224261/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18405'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>

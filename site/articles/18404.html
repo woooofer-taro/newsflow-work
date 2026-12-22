@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>攻撃がCisco ASA、FortiWeb、Veeam、SAPの22件の脆弱性を標的に — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">攻撃がCisco ASA、FortiWeb、Veeam、SAPの22件の脆弱性を標的に</h1>
+  <div class="r-orig">Attacks target 22 flaws in Cisco ASA, FortiWeb, Veeam and SAP</div>
+  <div class="r-meta"><span class="site">heise online</span><span>2026-12-22 13:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>22件の脆弱性を狙う攻撃：Cisco ASA、FortiWeb、Veeam、SAP</h2>
+<p>CISAは、一夜のうちに22件の脆弱性に対する攻撃を報告した。標的にはバックアップソフトウェア、ファイアウォール、Webサーバが含まれる。</p>
+<p>異例の大量追加：米国のサイバーセキュリティ機関CISAは、水曜日の夜間に、「Known Exploited Vulnerabilities」カタログに22件の新規エントリを追加した。IT部門は、脆弱性を抱える可能性のあるハードウェアやソフトウェアを使用していないかを確認するため、多くの作業を抱えることになる。</p>
+<p>そのため、CISAのアラートに掲載されたリストは今回、異例に長くなっている。CISAがまだ特定していない他の攻撃も進行中である。</p>
+<h3>攻撃を受けるファイアウォール</h3>
+<p>Cisco ASAとFTDのVPN Webサーバにバッファオーバーフローがある（CVE-2026-131524、CVSS <strong>10.0</strong>、リスク：「<strong>クリティカル</strong>」）。認証されていない攻撃者が、root権限でコードを注入できる。ASAのブランチ9.16から9.24向けに、ビルド9.16.4.103から9.24.1.26で初期の修正が提供されている。ただしCisco は、これらには別途報告されたSSL VPNの脆弱性の修正は含まれていないとしており、管理者は代わりにそこに記載されているより新しいバージョンをインストールすべきである。CiscoはFTDのブランチ7.0.10から10.1.0にもパッチが適用されているとしている。この脆弱性をKEVカタログに追加することで、CISAは攻撃が進行中であることを確認している。直近では、10月頃にCiscoファイアウォールのSSL VPNの脆弱性を狙った攻撃があった。</p>
+<p>FortiWebの管理インターフェースにパストラバーサルの脆弱性がある（CVE-2026-142383、CVSS <strong>9.8</strong>、リスク：「<strong>クリティカル</strong>」）。攻撃者はこれを利用して認証を回避し、管理者としてコマンドを実行できる。影響を受けるブランチは、8.0.2から8.0.5、7.6.5から7.6.9、7.4.10から7.4.13、および7.2.12である。Fortinetは、この問題は8.0.6、7.6.10、7.4.14、7.2.13で修正されたとしている。Fortinetは公開時点でもこの脆弱性を悪用されていないものとして記載していたが、Lava Securityはすでに攻撃の分析を公開している。分析によると、攻撃者はこの脆弱性を利用して独自の管理者アカウントを作成し、そのアカウントはアップデート後も機能し続ける。そのため管理者は、FortiWebデバイス上のアカウントを確認すべきである。</p>
+<h3>バックアップとクラウド機能</h3>
+<p>VeeamのService Provider Consoleにある2件の脆弱性が攻撃を受けている。悪意ある者は、先に認証することなく管理対象エージェントになりすまし、その認証情報を盗むことができる（CVE-2026-58073、CVSS4 <strong>9.5</strong>、リスク：「<strong>クリティカル</strong>」）。Veeam Service Provider Consoleのパストラバーサルの脆弱性により、攻撃者は管理サーバに任意のファイルを書き込むこともでき、コード実行につながる可能性がある（CVE-2026-58072、CVSS4 <strong>9.0</strong>、リスク：「<strong>クリティカル</strong>」）。どちらの脆弱性も8月以降修正されており、Veeamによると、バージョン9.3.0.35057でパッチが適用される。これらの脆弱性を悪用する攻撃はすでに知られており、カナダのサイバーセキュリティ機関であるCanadian Centre for Cyber Security（CCCS）が12月初めに警告していた。</p>
+<p>少なくともManagerロールの権限を持つ攻撃者は、F5 BIG-IPのREST APIを通じて悪意あるコードを注入し実行できる（CVE-2026-41225、CVSS <strong>9.1</strong>、リスク：「<strong>クリティカル</strong>」）。F5によると、最高スコアはアプライアンスモードでのみ該当し、同社は標準的なインストールを「高」と評価しており、CVSSスコアは7.2である。CISAのリストには、cPanel &amp; WHM向けAcronis Backup Pluginに対するさらなる攻撃はまだ含まれていない。これに対する攻撃は12月初めに報告された。バージョン1.9.4のユーザーは、問題を修正するために1.9.3ブランチへロールバックする必要がある。Acronisが1.9.4の修正をまだ準備中のためである。Acronisは現在、このプラグインの他の2件の脆弱性を悪用する攻撃について警告しており、これらはAcronis Backup Plugin for cPanel &amp; WHM 1.9.3.1036（HF5）へのアップデートで修正される。</p>
+<h3>Webサーバとウェブアプリケーション</h3>
+<p>Apache HTTP Serverのmod_rewriteを通じてスクリプトが実行され得る（CVE-2024-38474、CVSS <strong>9.8</strong>、リスク：「<strong>クリティカル</strong>」）。攻撃者はSQLインジェクションを利用して、PHPライブラリADOdbで任意のクエリを実行できる（CVE-2025-46337、CVSS <strong>10.0</strong>、リスク：「<strong>クリティカル</strong>」）。Next.jsでは、認可がミドルウェアで処理されている場合、認可を回避され得る（CVE-2025-29927、CVSS <strong>9.1</strong>、リスク：「<strong>クリティカル</strong>」）。Liferay PortalとDXPには、2件のクロスサイトスクリプティングの脆弱性と1件のオープンリダイレクトの脆弱性がある（CVE-2025-4576、CVE-2025-4388；CVSS4 <strong>6.9</strong>、リスク：「<strong>中</strong>」；CVE-2024-25608、CVSS <strong>6.1</strong>、リスク：「<strong>中</strong>」）。Grafanaでは、パストラバーサルとオープンリダイレクトの組み合わせを通じてクロスサイトスクリプティングが可能になる（CVE-2025-4123、CVSS <strong>7.6</strong>、リスク：「<strong>高</strong>」）。TomcatはHTTPヘッダを適切に処理しない（CVE-2023-45648、CVSS <strong>5.3</strong>、リスク：「<strong>中</strong>」）。Argo CDは機密設定を公開する（CVE-2024-37152、CVSS <strong>5.3</strong>、リスク：「<strong>中</strong>」；ただしNVDはリスクを「<strong>高</strong>」、CVSSスコアを<strong>7.5</strong>と評価している）。</p>
+<p>「NemesIIS」と呼ばれる脆弱性を狙った攻撃が明るみに出た後（これを通じてワームがすでに拡散している）、CISAは今回、「iis2bleed」と呼ばれる脆弱性を悪用する攻撃も確認した。この脆弱性により、攻撃者は有効な `machineKey` を入手できる可能性がある（CVE-2026-145705、CVSS <strong>7.5</strong>、リスク：「<strong>高</strong>」）。Microsoftはこの問題を、Windows HTTP.sysドライバにおける範囲外読み取りとして具体的に説明しており、権限のない攻撃者がネットワーク経由で情報を入手できる。</p>
+<h3>その他のアプリケーション</h3>
+<p>SAP NetWeaver AS ABAPは、SAML2 Service Providerにおいて受信する認証情報を十分に検証しておらず、SAPは11月のアップデートでこれを修正した（CVE-2026-120017、CVSS <strong>10.0</strong>、リスク：「<strong>クリティカル</strong>」）。FileMaker Serverでは、攻撃者がWeb Publishing Engineで認可を回避できる（CVE-2026-86934、CVSS <strong>9.1</strong>、リスク：「<strong>クリティカル</strong>」）。攻撃者はAdobe Experience Managerを利用して、サーバサイドリクエストフォージェリ（SSRF）により他のサーバへリクエストを送信できる（CVE-2025-54249、CVSS <strong>6.5</strong>、リスク：「<strong>中</strong>」）。認証回避がUSGおよびATPシリーズのZyxelファイアウォールに影響し、ネットワーク上の攻撃者に管理者アクセスを与える（CVE-2022-0342、CVSS <strong>9.8</strong>、リスク：「<strong>クリティカル</strong>」）。2022年のApple脆弱性2件がmacOSに影響し、うち1件はiOSにも影響する（CVE-2022-32793、CVSS <strong>7.5</strong>、リスク：「<strong>高</strong>」；CVE-2022-26771、NVDによるCVSS <strong>7.8</strong>、CISAによると<strong>8.4</strong>、リスク：「<strong>高</strong>」）。Chromiumの脆弱性により、攻撃者はGPUを侵害した後にサンドボックスから脱出できる（CVE-2024-3157、NVDによるCVSS <strong>9.6</strong>、リスク：「<strong>クリティカル</strong>」；CISAはCVSS <strong>8.3</strong>、リスク：「<strong>高</strong>」と評価している）。</p>
+<p>いつものとおり、CISAは攻撃に関する詳細を提供していない。そのため、管理者が調査を行う助けとなる侵害指標（IOC）はほとんど残されていない。</p>
+<p>（dmk）</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.heise.de/en/news/Attacks-target-22-flaws-in-Cisco-ASA-FortiWeb-Veeam-and-SAP-11563973.html" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18404'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
