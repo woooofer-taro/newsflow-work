@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ストレージネットワーキングのための量子安全な基盤: Cisco MDSモジュラープラットフォームと64Gファブリックスイッチ — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">ストレージネットワーキングのための量子安全な基盤: Cisco MDSモジュラープラットフォームと64Gファブリックスイッチ</h1>
+  <div class="r-orig">A Quantum-Safe Foundation for Storage Networking: Cisco MDS Modular Platforms and 64G Fabric Switches</div>
+  <div class="r-meta"><span class="site">Cisco Blogs</span><span>2026-12-23 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>量子の脅威</h2>
+<p>量子コンピュータは、今日最も強力な古典コンピュータでさえ現実的には手の届かない特定の問題に取り組める可能性がある。その可能性が企業や政府による投資を促している。しかし、量子コンピューティングは、デジタルセキュリティの基盤の一つ、すなわち広く使われている公開鍵暗号にも課題を突きつける可能性がある。</p>
+<p>多くのシステムが公開鍵暗号に依存している。RSA と楕円曲線アルゴリズムはデジタル署名を支え、Diffie–Hellman と楕円曲線鍵交換は保護された通信のための共有鍵を確立する。プロトコルのバージョンと構成によっては、SSH と TLS は認証、鍵確立、またはその両方に公開鍵暗号を使用する。十分に強力でフォールトトレラントな量子コンピュータは、これらの仕組みを損ない、デジタルIDの真正性と保護されたデータの機密性を危険にさらす可能性がある。</p>
+<p>AI を活用した暗号研究は、暗号に関する前提を見直し続けるべきもう一つの理由を加えている。2026年7月、Anthropic は、同社の Claude Mythos Preview モデルが、研究者が HAWK に対する改良された鍵復元攻撃を開発するのを助けたと報告した。HAWK は展開されていなかった、耐量子署名方式の候補である。Anthropic は、この結果は本番システムや他の NIST Post Quantum Cryptography (PQC) 署名候補には影響しないと述べた。AI が広く使われている暗号を破ったという証拠はないが、これは AI を活用した分析が展開前に弱点を明らかにしうることを示しており、厳密な暗号レビューと、計画された標準ベースの PQC 移行の価値を裏づけている。</p>
+<h2>組織はどのように備えるべきか？</h2>
+<p>組織は、スイッチ自体と、スイッチが扱う通信の両方にわたって PQC を評価すべきである。以下のセクションでは、スイッチのソフトウェアの信頼パス、管理通信、および Fibre Channel セキュリティが Cisco MDS の PQC 計画にどのように位置づけられるかを説明する。</p>
+<h2>なぜ今行動するのか？</h2>
+<p>今日の公開鍵暗号を破ることができる量子コンピュータがいつ登場するかは分かっていないが、金融記録、健康情報、製造設計、政府の通信といった機微なデータは、長年にわたり保護が必要になる可能性がある。一方で、暗号の移行には時間がかかり、ソフトウェアとハードウェアの両方にわたる変更が必要である。</p>
+<p>それは今日すでにリスクを生んでいる。「Harvest Now, Decrypt Later」(HNDL) 攻撃では、攻撃者が暗号化された通信を今日取得して保存し、将来、十分な能力を持つ量子コンピュータで復号することを狙う。その通信のセッション鍵が量子に脆弱な公開鍵暗号を使って確立されていた場合、将来の量子コンピュータは、まだ機微なデータを露出させる可能性がある。組織は、依存関係を特定し変更を計画する時間があるうちに、PQC への移行を開始する必要がある。</p>
+<p>だからこそ、政府や標準化団体は今、PQC の要件、推奨事項、移行ロードマップを公表している。2026年12月2日、Anthropic と他の8つの技術企業は、NIST の PQC 標準への移行を加速する米国政府のガイダンスを支持する共同声明を発表した。国家サイバー長官室、NSA、CISA が発表した政府の共同声明は、最近の暗号技術の進展に言及し、デジタルインフラのより迅速なアップグレードを求めた。同日、NSA は NSS の所有者、運用者、ベンダーに PQC への移行を加速するよう促す別の勧告を発表した。</p>
+<h2>CNSA 2.0</h2>
+<p>Commercial National Security Algorithm Suite 2.0 (CNSA 2.0) は、米国の National Security Systems (NSS) を保護するための NSA の暗号アルゴリズム群である。その正式な要件は NSS に適用され、すべての商用ネットワークに適用されるわけではない。NSA はまた、そのガイダンスが、DoD や Defense Industrial Base の組織、ベンダー、および NSS と相互運用する、または同様のセキュリティ上および相互運用性上の目標を追求する組織の助けになりうると述べている。したがって CNSA 2.0 は、正式な適用範囲を超えた参照基準として機能しうるが、商用への一律の義務とは区別されたままである。</p>
+<p>NSA の段階的なタイムラインでは、新規の NSS 調達は 2027年1月1日から CNSA 2.0 の要件を満たすことが求められている。CNSA 2.0 をサポートできない機器とサービスは 2030年12月31日までに段階的に廃止され、CNSA 2.0 アルゴリズムは、適用されるプロファイルと例外を条件として、2031年12月31日までに義務化される。より広い目標は、NSS を 2035年までに量子耐性にすることである。</p>
+<p>CNSA 2.0 は、対称暗号に AES-256、鍵確立に ML-KEM-1024、デジタル署名に ML-DSA-87 を指定している。ハッシュには SHA-384 または SHA-512 を指定している。LMS と XMSS は、特定の場合におけるソフトウェアおよびファームウェアの署名に許可されている。NSA CNSA Suite のページに詳細情報がある。</p>
+<p>CNSA 2.0 アルゴリズムをサポートすること、またはスイートの一部のみに合わせることは、それ自体では、CNSA 2.0 の認証、準拠、あるいは量子の脅威に対する保護を確立するものではない。準拠は、適用されるセキュリティ要件とプロファイル、検証基準、製品構成、およびシステム認可に依存する。</p>
+<h2>耐量子な Cisco MDS プラットフォーム</h2>
+<p><strong>CNSA 2.0 で先頭に立つ</strong></p>
+<p>Supervisor-4A を備えた Cisco MDS 9700 モジュラースイッチは、PQC のためのハードウェア基盤を備えて設計された、業界初の SAN スイッチとなる。MDS 9700 プラットフォームでは、Supervisor-4A は、サポートされるすべての Fibre Channel モジュールにわたってその PQC ハードウェア基盤を提供するように設計されている。このポートフォリオには、ハードウェアベースの耐量子機能を備えた PQC 対応の MDS 64G ファブリックスイッチも含まれ、これは既存の MDS 64G ラインアップとは異なる。</p>
+<p>今後の MDS NX-OS リリースは、ソフトウェアベースの PQC 機能を、利用可能になり次第、段階的に提供する。必要な PQC 機能がインストールされ構成されていれば、サポートされる MDS のハードウェアとソフトウェアの組み合わせは、該当する CNSA 2.0 準拠要件をサポートするように設計されている。CNSA 2.0 準拠は、該当する製品検証を条件とする。</p>
+<p><strong>投資保護</strong></p>
+<p>必要なハードウェアを導入済みのお客様は、ここで説明するサポート対象の PQC 機能を、今後のソフトウェアアップデートによって、将来のシャーシ更改、PQC 専用のハードウェアコンポーネントの追加、または別個の PQC ライセンスなしに導入できる。以前のスーパーバイザを搭載した MDS 9700 スイッチでは、これらのソフトウェア機能を有効にするために Supervisor-4A へのアップグレードが必要だが、既存のスイッチングモジュールはすべて完全な互換性を維持し、交換は不要である。</p>
+<p>PQC 機能を含む今後の MDS NX-OS リリースは、サポート対象のメインフレーム構成について IBM FICON の認定を受ける。</p>
+<h2>CNSA 2.0 準拠に対する Cisco MDS のアプローチ</h2>
+<p>サポートされる Cisco MDS プラットフォームでは、PQC 対応ハードウェアが基盤を提供し、互換性のある MDS NX-OS リリースがソフトウェアベースの PQC 機能を段階的に提供する。サポートはプラットフォームとリリースによって異なる。計画されている対象範囲は次のとおり。</p>
+<ul><li><strong>ブートチェーンを保護する</strong>：ハードウェアをルートとする PQC セキュアブートが、署名されたコードを実行前に検証する。</li><li><strong>ソフトウェアイメージを検証する</strong>：PQC イメージ署名が、耐量子の真正性チェックを提供する。デュアル署名は、互換性のあるシステム間での管理された移行を支援できる。</li><li><strong>管理セッションを保護する</strong>：PQC 鍵確立と、該当する場合は署名が、サポートされる SSH、TLS、および関連する管理プロトコルに耐量子性を拡張する。</li><li><strong>Fibre Channel 通信を保護する</strong>：PQC は耐量子の保護を FC-SP-3 および IPsec で保護された FCIP に拡張する。AES-256 は、サポートされ構成されている場合に Fibre Channel フレームを保護する。</li></ul>
+<p>以下のセクションでは、ストレージファブリックにおいて各レイヤーがなぜ重要かを説明する。</p>
+<h2>ブート時の信頼から始める</h2>
+<p>Cisco MDS スイッチでは、セキュアブートが、スイッチが実行を許可されるソフトウェアを確立する。それはシステムの電源投入時に始まり、各段階が次の段階を検証しながら続く。そのチェーンが量子攻撃に対して脆弱になりうる暗号に依存している場合、データパスが強力な暗号化を使用していても、信頼の基盤は弱まりうる。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://blogs.cisco.com/datacenter/a-quantum-safe-foundation-for-storage-networking-cisco-mds-modular-platforms-and-64g-fabric-switches" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18462'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
