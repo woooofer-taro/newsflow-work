@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ServiceNowが攻撃で悪用されたAI Platformのゼロデイについて警告 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">ServiceNowが攻撃で悪用されたAI Platformのゼロデイについて警告</h1>
+  <div class="r-orig">ServiceNow warns of AI Platform zero-day exploited in attacks</div>
+  <div class="r-meta"><span class="site">BleepingComputer</span><span>2026-12-24 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>ServiceNow は、同社の AI Platform に存在し、脅威アクターによって実環境で悪用されている重大度クリティカルのゼロデイ脆弱性について、顧客にパッチを適用するよう警告した。</p>
+<p>ServiceNow の AI Platform は、かつて Now Platform として知られていたエンタープライズ向けの Platform-as-a-Service (PaaS) であり、生成 AI とエージェント型 AI を中核となる企業ワークフローに組み込み、Fortune 500 企業の 85% において 100,000 を超えるエンタープライズ AI アプリを支えている。</p>
+<p>ServiceNow は、CVE-2026-138442 として追跡されているサンドボックス回避の欠陥にパッチを適用した。この欠陥により、認証されていない攻撃者がスクリプトのサンドボックス制限を回避し、パッチ未適用のインスタンス上で任意のコードを実行できる可能性があった。</p>
+<p>同社は先週公開したセキュリティアドバイザリーで、パッチ適用前に攻撃者がこの脆弱性を悪用したことも警告し、セルフホスト型の顧客に対してできるだけ早くシステムにパッチを適用するよう促した。</p>
+<p>「ServiceNow はホスト型インスタンスに更新を展開し、パートナーおよびセルフホスト型の顧客に更新を提供した。ServiceNow は修正前にこの脆弱性の限定的な悪用を検知しており、影響を受けたと特定された顧客には直接通知した」と同社は述べた。</p>
+<p>「まだ実施していない場合は、顧客が速やかに適切な更新を適用するか、パッチ適用済みのリリースにアップグレードすることを推奨する」</p>
+<p>米国サイバーセキュリティ・インフラストラクチャセキュリティ庁 (CISA) も、火曜日に CVE-2026-138442 を悪用が確認されている脆弱性のカタログに追加し、連邦機関に対して金曜日までにシステムを保護するよう命じた。</p>
+<p>CISA は民間部門のネットワーク防御担当者にも、進行中の攻撃から自組織のネットワークを守るため、CVE-2026-138442 へのパッチ適用を優先するよう求めた。</p>
+<p>「この種の脆弱性は悪意あるサイバーアクターにとって頻繁な攻撃経路であり、連邦のエンタープライズに重大なリスクをもたらす」とサイバーセキュリティ機関は警告した。</p>
+<p>「BOD 26-04 は FCEB 機関にのみ適用されるが、CISA はすべての組織に対し、リスクベースの脆弱性管理を採用し、KEV カタログの脆弱性の修正を優先することを推奨する」</p>
+<p>これは、近年攻撃で悪用された ServiceNow のセキュリティ欠陥が相次ぐ中での最新の事例である。たとえば 2 年前には、脅威アクターが 3 つの ServiceNow の欠陥 (CVE-2024-4879、CVE-2024-5178、CVE-2024-5217) を連鎖させ、公開されているエクスプロイトを用いたデータ窃取攻撃で、世界中の民間企業や政府機関に侵入した。</p>
+<p>より最近では 7 月に、攻撃者が ServiceNow AI Platform の認証前サンドボックス回避である別のクリティカルな脆弱性 (CVE-2026-6875) を悪用し、脆弱なアプライアンス上でリモートコード実行を得た。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18520'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>InfraTrustが悪用されているネットワークデバイスの脆弱性とAI活用攻撃について警告 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">InfraTrustが悪用されているネットワークデバイスの脆弱性とAI活用攻撃について警告</h1>
+  <div class="r-orig">InfraTrust warns of exploited network device flaws, AI-powered attacks</div>
+  <div class="r-meta"><span class="site">BleepingComputer</span><span>2026-12-24 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>Eclypsium の12月の InfraTrust レポートは、脅威アクターが AI エージェントを使って脆弱性を悪用するケースが増えているなか、Fortinet、F5、Cisco、Palo Alto Networks のネットワーク機器を標的とした攻撃について警告している。</p>
+<p>12月のレポートは、11月20日から12月15日の間に18のインフラベンダーが公開した141件の新しいセキュリティアドバイザリを追跡しており、4,499件の個別の脆弱性を対象としている。</p>
+<p>これらのアドバイザリのうち49件は重大（critical）と評価され、92件は攻撃者が認証なしでリモートから悪用できる脆弱性に対処していた。</p>
+<p>今月のレポートはまた、人間の介入がほとんど、あるいはまったくない状態で脆弱性を発見し悪用するために AI エージェントが使われるケースが増えていることを強調している。</p>
+<p>12月16日に CISA の Known Exploited Vulnerabilities（KEV）カタログに追加された22件の脆弱性のうち、15件は、AI エージェントを使った攻撃キャンペーンで標的にされていることが、イタリアの国家コンピュータセキュリティインシデント対応チーム（CSIRT Italia）によって以前に特定されていた。</p>
+<p>Amazon Web Services もまた最近、脅威アクターが AI エージェントを使い、オープンソースの医用画像ツールである MONAI Label のゼロデイ脆弱性を独力で発見し悪用したと報告した。</p>
+<p>先月の InfraTrust レポートで強調されたとおり、悪用されている多くの脆弱性は、インフラ製品に組み込まれたサードパーティ製ソフトウェアに引き続き影響している。</p>
+<p>今月は、16件のセキュリティアドバイザリが、組み込まれたソフトウェアコンポーネントで悪用されている欠陥に対処しており、最も多かったのは Dell 製品における Linux カーネルと VMware vCenter だった。</p>
+<p>このため、企業はハードウェアベンダーが自社のファームウェアにサードパーティのセキュリティ修正を取り込むのを待たざるを得ない。</p>
+<p>InfraTrust は、管理者が今月パッチ適用を優先すべき脆弱性として、次を挙げている。</p>
+<ul><li><strong>Fortinet FortiManager と FortiAnalyzer:</strong> CVE-2026-147577。管理インターフェースに影響し、攻撃で悪用されている重大な認証バイパスの脆弱性。</li><li><strong>F5 BIG-IP APM:</strong> CVE-2026-145717 は、仮想デスクトップインフラ（VDI）プロファイルで構成されたデバイスに影響する、悪用されている重大なコードインジェクションの脆弱性。</li><li>Cisco Secure Email Gateway: CVE-2026-131530 は、細工されたメールを使って root アクセスを得る、もう一つの活発に悪用されている脆弱性。</li><li><strong>Fortinet FortiWeb:</strong> CVE-2026-142383 は、Fortinet が Anthropic の Claude Mythos AI モデルを使って発見した、重大なパストラバーサルの脆弱性。この脆弱性が公開されてから1週間後、ハッカーはこの欠陥を悪用して、公開されているデバイス上に不正な管理者アカウントを作成していた。</li><li><strong>Cisco ASA と FTD:</strong> CVE-2026-131524。リモートアクセス VPN 用に構成されたデバイスに影響する、悪用されている最高深刻度の脆弱性。この欠陥は、デバイスを乗っ取る攻撃で悪用されている。</li><li><strong>Citrix NetScaler:</strong> CVE-2026-141110。管理用仮想マシンに影響する重大な脆弱性で、おとりシステムに対する悪用が報告されている。</li><li><strong>Palo Alto Networks PAN-OS:</strong> CVE-2026-0342。SAML 認証で構成されたデバイスに影響し、攻撃で標的にされている脆弱性。</li></ul>
+<p>InfraTrust はまた、ベンダーのハードニング更新が、脆弱性が公開される数か月前にそれらに対処し得ることにも言及した。</p>
+<p>例えば、Cisco が12月16日に CVE-2026-131524 を開示した際、この脆弱性は9月にリリースされたハードニング更新ですでに対処されていたことが明らかになった。</p>
+<p>AI によって脆弱性の発見と悪用が容易になるなか、InfraTrust は、組織がインターネットから管理パネルを取り除き、ベンダーのハードニングリリースが出たらすぐにインストールすることを推奨している。</p>
+<p>管理者はまた、以前に公開されていたデバイスについて、パッチ適用後も残っている可能性のあるバックドアや不正なアカウントがないかを分析し、侵害された可能性のあるデバイスに保存されている認証情報と秘密鍵をローテーションすべきである。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18515'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
