@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CISA KEV: Liferay、Next.js、Grafana、ADOdbの22件の脆弱性 – 対処方法 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">CISA KEV: Liferay、Next.js、Grafana、ADOdbの22件の脆弱性 – 対処方法</h1>
+  <div class="r-orig">CISA KEV: 22 vulnerabilities in Liferay, Next.js, Grafana and ADOdb – What to do</div>
+  <div class="r-meta"><span class="site">SecNews.gr</span><span>2026-12-23 13:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>米国のサイバーセキュリティ機関 <strong>CISA</strong> は、積極的な悪用の証拠があるとして、2026年12月16日に <strong>22件の新たな脆弱性</strong> を既知の悪用された脆弱性（KEV）リストに追加した。対象には、企業向けポータル、ダッシュボード、Webアプリケーションで使われるソフトウェアである <strong>Liferay</strong>、<strong>Next.js</strong>、<strong>Grafana</strong>、<strong>ADOdb</strong> の欠陥が含まれる。</p>
+<p><strong>概要</strong><br><strong>影響を受ける対象:</strong> Next.js、Liferay Portal または DXP、Grafana、ADOdb ライブラリを使用している組織および開発チーム。<br><strong>修正済みバージョン:</strong> Next.js は 12.3.5、13.5.9、14.2.25、15.2.3 以降が必要。ADOdb は 5.22.9 以降が必要。Grafana は 10.4.18+security-01 以降のセキュリティリリースが必要。Liferay は各社のセキュリティ情報で指定されたバージョンが必要。<br><strong>積極的な悪用:</strong> あり（CISA による）。<br><strong>対処:</strong> バージョンを確認し、パッチを適用し、侵害の痕跡を調べる。</p>
+<h3><strong>今回のバッチはどの製品に関するものか</strong></h3>
+<p>このバッチは単一の製品だけを対象としているわけではない。Liferay Portal と Liferay DXP の3件の脆弱性、Vercel の Next.js の1件、Grafana の1件、ADOdb ライブラリの1件が含まれる。同じリストには、Apache Tomcat と Apache HTTP Server、Argo CD、Adobe Experience Manager、Zyxel、Apple 製品と Chromium、SAP NetWeaver、Claris FileMaker Server、Windows の欠陥のほか、Cisco、F5、Fortinet、Veeam のソリューションの欠陥も含まれる。</p>
+<p><strong>関連記事:</strong> CISA KEV カタログの VMware vCenter と ONLYOFFICE の脆弱性</p>
+<h3><strong>Next.js: アクセス制御のバイパス</strong></h3>
+<p>開発ツールに影響する脆弱性のうち最も深刻なのは、Vercel の React フレームワークである Next.js の <strong>CVE-2025-29927</strong> である。NVD によれば、この欠陥により、アプリケーションがミドルウェアを通じて実装されている場合に、攻撃者が認可チェックを回避でき、スコアは <strong>9.1</strong> である。この問題は 12.3.5、13.5.9、14.2.25、15.2.3 で修正されているため、アップグレードが必要である。</p>
+<p>Next.js 上で社内アプリケーションや顧客向けポータルをホストしている組織にとって、影響は実務的である。保護がミドルウェアのみに依存していた場合、細工されたリクエストが保護されたパスに到達し得た。CISA は、このリストへの掲載は理論上のリスクではなく、積極的な悪用の証拠に基づいていると述べている。</p>
+<h3><strong>ADOdb: スコア10.0のSQLインジェクション</strong></h3>
+<p>PHP アプリケーションで使われる ADOdb ライブラリでは、<strong>CVE-2025-46337</strong> が CVSS の最大スコアである <strong>10.0</strong> に達している。NVD によれば、アプリケーションが PostgreSQL データベースに接続し、ユーザーが入力したデータで pg_insert_id() 関数を呼び出す場合、パラメータのエスケープが不適切なために任意の SQL の実行が可能になる。修正はライブラリのバージョン 5.22.9 で提供されている。</p>
+<h3><strong>Grafana と Liferay: XSS とオープンリダイレクト</strong></h3>
+<p>Grafana では、<strong>CVE-2025-4123</strong> がクライアント側のディレクトリパスとオープンリダイレクトを組み合わせ、クロスサイトスクリプティング、すなわち被害者のブラウザでの悪意ある JavaScript の実行につながる。Grafana Labs の告知によれば、この脆弱性の評価は <strong>7.6</strong> で、10.4.18+security-01、11.2.9+security-01、11.3.6+security-01、11.4.4+security-01、11.5.4+security-01、11.6.1+security-01、12.0.0+security-01 で修正されているため、更新はサポート対象のすべてのシリーズに及ぶ。Image Renderer プラグインがインストールされている場合、同じオープンリダイレクトによりサーバー側からリソースを読み取られる可能性がある。</p>
+<h3>🔒 Proton VPN でプライバシーを守る</h3>
+<p>Proton Mail の開発元によるスイスの VPN — 厳格なノーログポリシー、強力な暗号化、広告・トラッカー・マルウェアをブロックする組み込みの NetShield。</p>
+<ul><li>✔ ノーログ、スイス拠点（14-Eyes を除く）</li><li>✔ NetShield: 広告、トラッカー、悪意あるドメインをブロック</li><li>✔ すべてのデバイスに対応 — 無料版あり</li></ul>
+<p>このリンクはアフィリエイトリンクであり、SecNews は追加費用なしで手数料を受け取る場合がある。記事執筆の独立性には影響しない。</p>
+<p>Liferay では、CISA は3件の脆弱性を挙げている。<strong>CVE-2025-4576</strong> はブログコンポーネントにおける反射型 XSS に関するものである。<strong>CVE-2025-4388</strong> は Marketplace のアプリケーションマネージャにおける反射型 XSS に関するものである。<strong>CVE-2024-25608</strong> はユーザーを任意のアドレスに誘導できるオープンリダイレクトである。3件とも NVD で 6.1 と評価されており、個々の深刻度は高くないことを示しているが、積極的な悪用によってリストに載った。</p>
+<p><strong>関連記事:</strong> F5 BIG-IP: 重大な iControl REST の脆弱性が悪用される – 対処方法</p>
+<h3><strong>ギリシャは影響を受けたか</strong></h3>
+<p>これは被害者が公表されているインシデントではなく、ギリシャの企業も使用しているソフトウェアの脆弱性である。企業ポータルや社内ネットワークでの Liferay、インフラ監視での Grafana、Webサイトやアプリケーションでの Next.js である。われわれが行った検索では、このバッチの脆弱性に特化したギリシャ側の発表は見つからなかった。</p>
+<p>各組織にとっての実務上の問いは、運用しているバージョンにパッチが適用されているかどうかである。確認はバージョンファイルまたはインストール情報ページで行い、Next.js と ADOdb の場合はプロジェクトの依存関係ファイルで行う。更新を所管する当局は国家サイバーセキュリティ庁（cyber.gov.gr）であり、脆弱性に関する情報を定期的に発行している。</p>
+<h3><strong>対処方法</strong></h3>
+<p>優先順位は単純である。まずインターネットに公開されているインストールからである。Next.js では、修正にはパッケージのアップグレードと新たなビルドが必要で、ADOdb ではライブラリを更新し SQL クエリが組み立てられるすべての箇所を確認し、Grafana と Liferay では上記のセキュリティバージョンをインストールする。</p>
+<p>CISA は、これらのリスト掲載は積極的な悪用の兆候に基づいていると強調しており、したがって是正は予防的な作業ではない。公開されていたシステムでは、不審なリクエストがないかログを確認する価値があり、疑わしい場合は、そうでないと証明されるまでそのシステムを侵害されたものとして扱うべきである。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.secnews.gr/en/759805/liferay-nextjs-grafana-cisa-kev-22/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18477'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
