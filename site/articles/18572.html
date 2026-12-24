@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>4日目: 最初のACLを設定する: ネットワークセキュリティの実践的な入門 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">4日目: 最初のACLを設定する: ネットワークセキュリティの実践的な入門</h1>
+  <div class="r-orig">Day 4: Configure Your First ACL: A Hands-On Start to Network Security</div>
+  <div class="r-meta"><span class="site">Cisco Blogs</span><span>2026-12-25 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>Day 4へようこそ！アクセスコントロールリストは、ネットワーキングとセキュリティが最初に出会う場所の一つです。新米ネットワークエンジニアにとって、スイッチングやルーティングと同じくらい習得が重要です。</p>
+<p>また、静かな日のプロジェクトとしても適しています。1つの概念、いくつかのルール、そして最後には実際に構築できるものがあります。</p>
+<h2>CCNA: 最初のACLを設定する</h2>
+<p>今日は、最初のアクセスコントロールリストの構築を順を追って説明する無料のチュートリアル、CCNA: Configure Your First ACL に取り組みます。<strong>チュートリアルを受ける &gt;&gt;</strong></p>
+<p>その後、この動画をご覧ください。ここでは、標準および拡張アクセスコントロールリスト（ACL）、番号付きACLと名前付きACL、ワイルドカードマスクについて掘り下げます。</p>
+<h3>ACLの役割</h3>
+<p>ACLは、ネットワークトラフィックに一致させるために使われるルールの順序付きリストです。各ルールは、送信元アドレス、宛先アドレス、プロトコル、ポートなどの詳細に基づいて、パケットを許可または拒否します。</p>
+<p><strong>標準ACL</strong>は送信元IPアドレスのみで一致を判定します。<strong>拡張ACL</strong>は送信元および宛先IP、プロトコル、ポートで一致を判定するため、はるかに細かい制御ができます。</p>
+<h3>覚えておくべき3つのこと</h3>
+<ul><li><strong>順序が重要です。</strong>ルーターはルールを上から下へ確認し、最初に一致した時点で停止します。</li><li><strong>暗黙の拒否があります。</strong>どのルールにも一致しないトラフィックは破棄されます。拒否ルールだけのACLはすべてをブロックします。</li><li><strong>ワイルドカードマスクはサブネットマスクではありません。</strong>0ビットは「一致しなければならない」、1ビットは「無視する」を意味するため、/24ネットワークでは0.0.0.255を使います。</li></ul>
+<h3>実際の見た目</h3>
+<p>この拡張ACLは、ゲストネットワーク内のユーザーがSSHでどのデバイスにも到達できないようにし、それ以外はすべて許可します。</p>
+<p>これは、ルーターのGigabitEthernet 0/1インターフェースの入力方向のトラフィックをフィルタリングするために適用されます。</p>
+<p>permit文がないと、<strong>暗黙の拒否</strong>によってゲストのトラフィックを含むすべてのトラフィックがブロックされます。ラボで削除して、何が起こるか試してみてください。</p>
+<h3>今後の予定</h3>
+<p>Day 8では、攻撃者がルーターやスイッチへのアクセスを得ようとしたときに何が起こるかを見ていきます。管理用VTYラインにACLを設定することは、そのリスクを軽減する方法の一つです。</p>
+<h2>ネットワーキングは初めてですか？ここから始めましょう</h2>
+<p>ACLはIPアドレッシングとネットワークトラフィックの基礎に依存しています。それらが初めての場合は、Cisco Networking Academy の <strong>Networking Basics</strong> がそれらを扱っており、Cisco Certified Support Technician（CCST）の準備を始めるための無料の方法でもあります。</p>
+<p>CCNA試験の準備をしていますか？2027年2月2日に、12枚の無料試験バウチャーをプレゼントします！</p>
+<h3>CCNA試験の無料バウチャーに応募する</h3>
+<h2>1日も見逃さないために</h2>
+<p>新しいトピックの準備ができたときにリマインダーが欲しいですか？12 Days of Learning をカレンダーに追加すると、特集トピック、予告、アクセスリンクが記載された毎日のリマインダーが届きます。</p>
+<p>*注：カレンダーのリマインダーはプレゼントへの応募にはなりませんので、別途登録してください。*</p>
+<p><strong>質問がありますか？専門家とコミュニティがお手伝いします。Cisco Learning Network のディスカッション投稿で質問してください &gt;&gt;</strong></p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://blogs.cisco.com/learning/12-days-of-learning-2026-day-4" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18572'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
