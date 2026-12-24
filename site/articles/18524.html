@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>3日目: Vim入門: コマンドラインから設定ファイルとスクリプトをより速く編集する — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">3日目: Vim入門: コマンドラインから設定ファイルとスクリプトをより速く編集する</h1>
+  <div class="r-orig">Day 3: Introduction to Vim: Edit Configs and Scripts Faster from the Command Line</div>
+  <div class="r-meta"><span class="site">Cisco Blogs</span><span>2026-12-24 13:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>Vim入門</h2>
+<p>私は「Vimを使う必要は決してない。使う必要が生じるまでは」と言うのが好きだ。</p>
+<p>ジャンプホストや、グラフィカルなエディターがなく、インストールする時間もないリモートのLinuxシステムを思い浮かべてほしい。ViかVimはおそらくすでにそこにあり、修正すべき設定ファイルがある。いくつかの基本的なコマンドを知っているかどうかで、素早い編集で済むか、終了方法を検索することになるかが分かれる。</p>
+<h2>Vim入門</h2>
+<p>Vim入門では、設定ファイルやスクリプトの高速で効率的な編集を学ぶ。<strong>チュートリアルを見る &gt;&gt;</strong></p>
+<h3>Vimが腑に落ちる考え方</h3>
+<p>ほとんどのエディターは、キーを押すと一つのことをする。それを入力する。Vimにはモードがあり、同じキーでもモードごとに異なる動作をする。</p>
+<ul><li><strong>ノーマルモード</strong>は、移動やコマンドの発行のためのモード。Vimはここで開く。</li><li><strong>挿入モード</strong>は、テキストを入力するためのモード。<strong>*i</strong>* を押して入り、<strong>*Esc</strong>* で抜ける。</li><li><strong>コマンドラインモード</strong>は、保存や終了などの操作のためのモード。ノーマルモードから <strong>:</strong> を押す。</li><li>*（ビジュアル選択のための他のモードも存在するが、気にする必要はない。「ビジュアル」モードに入ってしまったら、* Esc *を押して「ノーマル」モードに戻ればよい。）*</li></ul>
+<p>モードが理解できれば、Vimが自分を無視しているようには感じられなくなる。</p>
+<h3>最初のコマンド</h3>
+<p>これだけあれば、どんなシステムに行き着いても安全に編集できる。 間違えたら、いつでも :<strong>q!</strong> で終了し、ファイルを開き直して最初からやり直せることを覚えておこう。</p>
+<h3>自動化にとって重要な理由</h3>
+<p>自動化は今でもテキストファイル、つまりスクリプト、インベントリ、テンプレートの上で動いている。どのシステムでもそれらを素早く編集できることは、このシリーズの後半、5日目のGitや11日目のMCPサーバーの構築のときを含め、後で役に立つ。</p>
+<h2>Linuxが初めての方へ：ここから始めよう</h2>
+<p>シェア自体が初めての場合は、<strong>Linux Unhatched</strong> が基本的な足場を提供する、Cisco Networking Academyの無料の8時間コースだ。その後、準備ができたらVimに戻ってきてほしい。</p>
+<p>このシリーズを進めるにあたり、もう一つ大きな特典を提供したい。Cisco Associateレベルの認定試験を無料で受験できるチャンスが当たる！ <strong>プレゼントに応募する &gt;&gt;</strong></p>
+<p><strong>質問はありますか？ 私たちの専門家とコミュニティがお手伝いします。Cisco Learning Networkのディスカッション投稿で質問する &gt;&gt;</strong></p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://blogs.cisco.com/learning/12-days-of-learning-2026-day-3" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18524'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>

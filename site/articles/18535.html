@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cisco、攻撃で悪用されている最高深刻度のファイアウォールの脆弱性について警告 — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">Cisco、攻撃で悪用されている最高深刻度のファイアウォールの脆弱性について警告</h1>
+  <div class="r-orig">Cisco Warns of Maximum-Severity Firewall Flaw Being Exploited in Attacks</div>
+  <div class="r-meta"><span class="site">UrduPoint</span><span>2026-12-24 13:00</span><span>報道</span></div>
+  <article class="r-body">
+<p>Cisco は、同社の Secure Firewall ソフトウェアにおける、すでにハッカーによって悪用されている最大深刻度の欠陥を公表した。この欠陥は Cisco Secure Firewall Adaptive Security Appliance (ASA) および Secure Firewall Threat Defense (FTD) ソフトウェアに影響し、攻撃者はこれを利用して、影響を受けるデバイスの完全な制御を奪う可能性がある。</p>
+<p>Cisco は 2026年12月16日に、この欠陥に関するセキュリティアドバイザリを公開した。この欠陥は CVE-2026-131524 として追跡されており、CVSS スコアは 10.0、すなわち可能な限り最高の深刻度評価である。</p>
+<h2>欠陥の仕組み</h2>
+<p>この脆弱性は、ファイアウォールの VPN Web サーバーにおける内部バッファの不適切な処理に起因する。VPN、すなわち仮想プライベートネットワークは、従業員が自宅や出張中に会社のネットワークへ安全に接続するために使うサービスである。</p>
+<p>リモートの攻撃者は、影響を受けるデバイスに特別に細工した HTTP リクエストを送信することで、ユーザー名やパスワードなしにこれを悪用できる。Cisco によると、悪用に成功すると、デバイスがクラッシュしてサービス拒否を引き起こすか、攻撃者が最高の権限レベルである root として任意のコードを実行できるようになり、デバイスの完全な侵害につながる可能性がある。</p>
+<h2>影響を受けるファイアウォール</h2>
+<p>Cisco によると、この欠陥は、脆弱なソフトウェアリリースを実行しており、かつ次のいずれかの機能が有効になっているファイアウォールに影響する。</p>
+<ul><li>クライアントサービス付き IKEv2 Remote Access VPN</li><li>SSL VPN</li></ul>
+<p>Cisco は、同社の Secure Firewall Management Center (FMC) ソフトウェアは影響を受けないことを確認している。ネットワーク管理者は、コマンドラインインターフェースで <strong>show running-config</strong> コマンドを実行して、ファイアウォールの構成が脆弱かどうかを確認できる。</p>
+<h2>欠陥が明らかになった時期</h2>
+<p>Cisco によると、同社はテクニカルアシスタンスセンター (TAC) のサポートケースを解決する中でこの欠陥を発見し、2026年11月にそれが積極的に悪用されていることを知った。Cisco が最初にこの欠陥を発見した時期や、9月の更新がこれを修正するためのものだったのかどうかは明らかではない。</p>
+<p>興味深いことに、Cisco は、この欠陥が公に開示されたのは12月16日になってからだが、2026年9月のセキュリティ強化アドバイザリに記載されたソフトウェアリリースですでに対処されていたと述べている。同社は、攻撃の開始時期、攻撃の背後にいる者、攻撃者が影響を受けたファイアウォールの侵害に成功したかどうかなど、攻撃に関する詳細を共有していない。</p>
+<h2>ネットワーク管理者がすべきこと</h2>
+<p>Cisco によると、この欠陥に対する回避策はないため、顧客に対して修正済みのソフトウェアリリースへアップグレードするよう促している。管理者は Cisco Software Checker を使用して、デバイスがどのソフトウェアリリースを実行しているか、またどの更新が必要かを確認することもできる。</p>
+<p>Cisco はもう一つの重要な点も指摘している。9月のアドバイザリに記載されたリリースはこの欠陥を修正するが、別のアドバイザリで開示された他の SSL VPN 脆弱性に対する修正は含まれていない。そのため、最も完全な保護を得るために、同社は SSL VPN 脆弱性アドバイザリに記載された修正済みリリースへのアップグレードを推奨している。</p>
+<p>Cisco のファイアウォールおよび VPN システムは、パキスタンの銀行、政府機関、IT 企業、大規模組織で広く使われているため、この更新は当地のネットワークチームにとっても重要である。スタッフが在宅勤務できるよう VPN を開放している組織は、早急に更新を適用すべきである。</p>
+<h2>Cisco ファイアウォールに対する過去の攻撃</h2>
+<p>Cisco のファイアウォールや VPN デバイスに対する攻撃は以前にも表面化している。今月初め、Cisco は、SSL VPN デバイスをクラッシュさせるために使われていた、同社のファイアウォールにおける別のゼロデイ欠陥について警告し、米国のサイバーセキュリティ機関 CISA は、積極的に悪用されている Cisco の欠陥に完全にパッチを適用するよう連邦機関に指示した。</p>
+<p>Cisco によると、この欠陥に対する唯一の修正は更新であるため、影響を受けるファイアウォールを運用している組織は、できるだけ早くソフトウェアのバージョンを確認すべきである。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.urdupoint.com/technology/en/detail/cybersecurity/cisco-warns-of-maximum-severity-firewall-flaw-being-exploited-in-attacks-8267.html" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18535'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
