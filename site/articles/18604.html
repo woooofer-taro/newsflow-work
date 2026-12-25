@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>私のスマートフォンにもようやく独自のWrappedが登場。2026年のアプリをランク付けするアワードシステムを作った — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">私のスマートフォンにもようやく独自のWrappedが登場。2026年のアプリをランク付けするアワードシステムを作った</h1>
+  <div class="r-orig">My phone finally got its own Wrapped; I built the awards system that ranks my 2026 apps</div>
+  <div class="r-meta"><span class="site">Android Police</span><span>2026-12-26 07:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>私のスマートフォンにもついに独自の Wrapped が登場。2026年のアプリをランク付けするアワードシステムを作った</h2>
+<p>年末が近づき、モバイルでの習慣のさまざまな側面について多くの知見を得た。</p>
+<p>Spotify、YouTube Music、PlayStation、YouTube、Deezer の年間まとめを見て、自分のモバイル端末も1年をまとめられるのか知りたくなった。</p>
+<p>Android の Digital Wellbeing メニューでは、最もよく使うアプリやスマートフォンのロック解除の頻度が表示されるが、日単位と週単位の表示のみである。さらに遡るには、効果の薄いアプリや有料のサードパーティ製アプリを使うことになる。</p>
+<p>そこで Claude を使って自分で解決策を作った。驚くほど徹底しており、画面時間、データ、バッテリー、ストレージを消費したアプリに対するアワードがある。</p>
+<h2>Digital Wellbeing には年末の本格的なアップグレードが切実に必要だった</h2>
+<h3>1年分のログをアワードカードに変えるものを作った</h3>
+<p>最近、年の最後の月に集中して取り組み、自分の習慣を振り返った。インサイトアプリを作ることは、Digital Wellbeing の日単位・週単位の画面時間のインサイトを超えて習慣を測る方法だった。</p>
+<p>App Wrapped は、スマートフォンでの1年を1つのスクロール式にまとめたもので、アワードカードに分かれている。下部の共有ボタンを除き、ほかのメニューはなく、セットアップで求められたのは名前と使用状況へのアクセスだけだった。</p>
+<p>アワードカードは全部で10枚あり、主にアプリの上位5位のランキングを表示する。</p>
+<p>例のプロンプト: [start date] から今日までの私のスマートフォン利用の Wrapped 風まとめを、[app name] という名前の Kotlin による完全な Android Studio プロジェクトとして作成してください。[categories] について上位 [number] のランキングを表示するアワードカードを表示してください。バッテリー使用量を読み取り、[number] 時間ごとにスナップショットを保存して、今後のまとめが更新されるようにしてください。</p>
+<p>Claude はこのアプリを、Google が Android 開発で推奨する言語である Kotlin で書いた。難易度は初級から中級で、コードの大半はシステム組み込みの使用記録を読み取るものだ。</p>
+<p>アプリは ZIP ファイルで受け取った。これは AI で Android アプリを作る場合には普通のことである。Android SDK と Gradle を提供しない限り、AI がコンパイル済みで署名済みの APK を渡すことはまれだ。</p>
+<p>したがって、ほかの開発者と同じように Android Studio が必要になる。これは、バイブコーディングをして即座に結果が得られると期待する人への教訓的な話だ。</p>
+<p>Android Studio はプロジェクトの同期を開始したが、最初の同期は失敗した。Java 25 のランタイムがプロジェクトの Gradle ビルドツールと互換性がなかったためだ。エラーでは、同期を通す前に JVM 21 を使うよう提案されていた。</p>
+<p><strong>開発者向けオプション</strong>で USB デバッグはすでにオンになっていたので、USB ケーブルで Mac とスマートフォンを接続し、この機能を許可するかを尋ねるポップアップを承認した。</p>
+<p>すると、Android Studio 上部のデバイスメニューに Infinix のスマートフォンが表示された。それを選択し、緑色の <strong>Run</strong> ボタンをクリックした。Android Studio は App Wrapped をインストールして開いた。</p>
+<p>アプリは名前を尋ね、その後、使用状況へのアクセスを許可できるよう Android の設定を開いた。これが最も重要な権限で、これがなければアプリは端末の記録を読み取れない。</p>
+<p>付与する必要があったもう1つの権限は、Android のバッテリーレポート用である。システムはこれを開発者レベルの認可として扱うため、コンピューターから Android Debug Bridge (ADB) 経由でしか付与できない。</p>
+<p>ADB は Google の無料の Platform Tools パッケージをダウンロードすれば入手できる。ただし Android Studio にすでに含まれているため、別途ダウンロードする必要はなかった。</p>
+<p>スマートフォンを接続したまま、Mac で <strong>Terminal</strong> を開き、<strong>adb devices</strong> と入力してスマートフォンのシリアル番号を一覧表示し、MacBook からコマンドを送信できることを確認した。</p>
+<p>その後、App Wrapped が必要とする権限ごとに1つずつ、2つのコマンドを実行した。1つ目は、アプリが Android のバッテリーレポートを読み取れるようにするものだ。</p>
+<p>adb shell pm grant com.irene.appwrapped android.permission.DUMP</p>
+<p>2つ目は使用状況へのアクセスを付与するものだ。設定ではすでにオンにしていたが、私のスマートフォンでは完全には有効にならなかった。有効にするために使ったコマンドは次のとおり。</p>
+<p>adb shell pm grant com.irene.appwrapped android.permission.PACKAGE_USAGE_STATS</p>
+<h2>画面時間の目標達成まであと1分</h2>
+<h3>手早いバッテリーの修正で、1年分の意外なデータが明らかに</h3>
+<p>App Wrapped のまとめは興味深いものだった。今年の目標の1つが画面時間を減らすことだったからだ。目標は1日平均7時間だった。</p>
+<p>今年は7時間1分で、156個のアプリにわたって合計2,484時間になる。目標を1日あたり1分上回ってしまった。</p>
+<p>Screen Time Champion は WhatsApp で616時間、次いで Chrome が329時間、Instagram が272時間、Docs が173時間、Discord が165時間だった。</p>
+<p>上位5つのうち2つは仕事用アプリで、それを誇りに思う。Docs は、Mac に移す前に何でも下書きする場所で、Discord は同僚が連絡してくる場所であり、開発者と会う場所でもある。</p>
+<p>Most Opened カードは過去6日間しか対象にしていない。Android は約1週間後に起動回数を削除するからだ。その間、WhatsApp は947回、つまり1日約158回開いた。</p>
+<p>2位は Chrome の449回で、次いで Instagram が329回、Google が210回、Gmail が197回だった。Pickups からは、スマートフォンのロック解除が1日約67回であることがわかる。最も忙しかった日は12月19日(土)で、ロック解除は93回だった。</p>
+<p>データ使用量からは、今年のモバイルデータ消費が354.4GBだったことがわかった。Instagram だけで77.4GBを占め、次いで Brave が61.4GB、Chrome が54.8GB、WhatsApp が49.9GB、Netflix が13GBだった。</p>
+<p>通信事業者に使用記録を請求して合計をクロスチェックする必要がまだある。だが、Wi-Fi をほとんど使わないので、モバイルの数値のほうが実態に近いと感じる。</p>
+<p>Wi-Fi はずっと少ない81.1GBで、Instagram が22.9GBでトップだった。Battery Drainer はまだ追跡を始めて間もないため、前回のフル充電以降の使用量しか表示されない。だが TikTok が1,080mAhでトップだ。</p>
+<p>Heavyweight では、Call of Duty: Mobile が29.6GBのストレージを占めてトップで、次いで Fortnite が10GB、Deezer が8.3GB、Farlight 84 と Netflix がそれぞれ6.7GBだった。</p>
+<p>New Favorite と Old Faithful はどちらも WhatsApp に言及している。4月13日にこのスマートフォンに移行したからだ。その日に再インストールしたアプリはすべて今年の新規として数えられ、その数は159個にのぼる。おそらく、この2枚のカードは来年のまとめでもっと意味を持つだろう。</p>
+<h2>あなたのスマートフォンの次の章がもうすぐ始まる</h2>
+<p>1年が終わりを迎えた今、さらなるモバイルの目標に挑戦するのが楽しみだ。まだ済ませていないなら、まとめに追いつき、新年に向けて先んじる時間はまだある。</p>
+<p>自分を試す一風変わった方法の1つは、AI チャットボットに読書リストのまとめを頼んだり、長い本を要約してもらったりすることだ。</p>
+<p>平均読書速度が1分あたり約240語なら、1日1時間足らずで、年が終わる前に300ページの本を読み終えられる。</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.androidpolice.com/yearly-app-usage-recap/" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18604'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
