@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ZJITが本番利用可能となったRuby 4.1がリリース — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">ZJITが本番利用可能となったRuby 4.1がリリース</h1>
+  <div class="r-orig">Ruby 4.1 released with ZJIT ready for production</div>
+  <div class="r-meta"><span class="site">Pasquale Pillitteri</span><span>2026-12-26 13:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>Ruby 4.1 が ZJIT を本番利用可能として公開</h2>
+<h3>Ruby 4.1.0 が公開された。ZJIT は本番利用可能となり、railsbench ではメモリ使用量が 16% 減って 96 MB になり、16 ワーカーの Ractor は 4.0 より 8.6 倍高速に動作する。</h3>
+<p>12月25日、Ruby チームは言語のバージョン 4.1.0 をリリースし、新しいジャストインタイムコンパイラである <strong>ZJIT</strong> を本番利用可能と宣言した。同じリリースでは、railsbench で Ruby 4.0 より 16% 少ないメモリ（96 MB）を使用し、各 Ractor に独立したガベージコレクタが導入される。</p>
+<p>Ruby は、日本の Yukihiro "Matz" Matsumoto が作ったオープンソースの言語であり、多くのウェブアプリケーションの基盤となるフレームワーク Rails がその上に構築されていることでよく知られている。ジャストインタイム（JIT）コンパイラは、プログラムの実行中に最も頻繁に使われるメソッドを機械語に変換する。Ruby には現在、そうしたコンパイラが 2 つある。YJIT は長年、本番環境でアプリケーションを高速化してきており、ZJIT はその後継として 4.0 とともに登場した。今年も予定どおりのクリスマスプレゼントではあるが、ZJIT は多くのテストで勝ち、他のテストでは負けるため、数値は注意深く読む必要がある。</p>
+<p>Ruby 4.1.0 は公式ウェブサイトから無料でダウンロードでき、アカウントは不要。ZJIT には、x86-64 または arm64 上の Linux、macOS、または BSD が必要。ソースからビルドする場合は、Rust 1.85.0 以降も必要。</p>
+<p>Ruby 4.1.0 のリリースをお知らせします。Ruby 4.1 は ZJIT をより高速にし、メモリ使用量を減らし、OpenSSL と RubyGems でポスト量子暗号をサポートし、Ractor ごとにガベージコレクションを実行し、YJIT と公式バイナリを Windows に提供し、その他多くの改善を加えています。</p>
+<p>— NARUSE, Yui (@nalsh) 2026年12月25日</p>
+<h2>ZJIT と YJIT、どちらが速いのか？</h2>
+<p><strong>アプリケーションによる。</strong> 12月22日時点で、ZJIT は 49 のベンチマーク（マイクロベンチマークを除く）のうち 30 で YJIT に勝っているが、実際のアプリケーションに最も近い 16 のテストでは平均してまだ約 3% 遅い。チーム自身は、両方を試して速いほうを使うことを提案している。</p>
+<p>データは、Ruby の開発を毎日測定するテストスイートである rubybench から得られたものだ。この比較に取り組んだ Takashi Kokubun は、Shopify（カナダの電子商取引プラットフォーム）が運営する Rails at Scale ブログで、この問いに「ほぼ」と答えている。12月23日に更新された彼のグラフでは、主要なテストでの差は約 1% に縮まり、ZJIT は YJIT の 0.99 倍の速度となっている。2 つの読み取りの間は 1 日で、パーセンテージは 2 通りになっている。</p>
+<p>最後の行は割り引いて受け取ること。マイクロベンチマークは単一の操作をループで繰り返すもので、ZJIT がほぼすべての作業を消し去ることがあり、そのうちの 1 つ（throw）は約 70 倍高速になっている。Kokubun 自身、自分のアプリケーションでそのようなことを期待しないよう警告している。</p>
+<h3>実際の Shopify アプリケーションでのテスト</h3>
+<p>最も有用な比較は Storefront Renderer、すなわち Shopify がオンラインストアのページを生成するために使うサービスに関するものだ。2 台の同一構成のマシン（1 台は YJIT、もう 1 台は ZJIT）が、12 時間にわたり同じ実際のリクエスト、約 171 万組を受け取った。ZJIT は平均で 0.49% 遅く、中央値で 1.32% 遅く、最も遅いリクエスト（p95 と p99）では差は 0.4% 未満だった。小さな数値で、測定ノイズに近い。</p>
+<p>弱点は<strong>ウォームアップ</strong>、すなわち再起動後にコンパイラが最もよく使われるコードを変換するのに必要な時間だ。ZJIT は 35〜45 分、YJIT は 5〜10 分かかり、最初の 30 分間はリクエストが平均で 4.5% 遅かった。したがって、1 日に何度も新バージョンのサイトをデプロイするチームは、最も悪い段階で多くの時間を過ごすことになる。ZJIT はまた、リクエストごとにガベージコレクタでの時間が 24% 多かった。</p>
+<h2>Rails を含め、ZJIT を有効にする方法</h2>
+<p>`--yjit` の代わりに `--zjit` オプションを付けて Ruby を起動するだけだ。Rails アプリケーションについては、チームはもう 1 つの手順、すなわち YJIT の自動有効化をオフにし、イニシャライザ（起動時に実行されるファイル）から ZJIT をオンにすることを推奨している。こうすると、コンパイラは起動時にのみ必要なコードに費やす労力が少なくなる。</p>
+<h2>terminal</h2>
+<p>ruby --zjit app.rb</p>
+<h2>config/application.rb</h2>
+<p>config.yjit = false</p>
+<h2>config/initializers/zjit.rb</h2>
+<p>RubyVM::ZJIT.enable</p>
+<p>技術面では、飛躍は主に<strong>インライン化</strong>によるものだ。ZJIT は現在、小さなメソッドとそれらが受け取るブロックをインライン化するため、数値のリストを合計する `each` は呼び出しのない単一のループになる。`super` を使う多くの呼び出しや、ブロックおよびキーワード引数を伴う呼び出しも高速になり、複数の Ractor が動作しているときもより多くのコードがコンパイルされたまま残る。</p>
+<h2>Ruby 4.1 はどれだけメモリを節約するか</h2>
+<p>テストベッドとして使われる Rails アプリケーションである railsbench では、Ruby 4.1 は <strong>96 MB</strong> を占め、Ruby 4.0 より 16% 少なく、3.2（そのテストが対応する最初のバージョン）以来の最低値である。Peter Zhu は、2 番目のプレビューで測定された 18.4 MB の節約の内訳を示した。</p>
+<ul><li>その大部分である 13 MB は、命令シーケンス（コードの内部表現）によるもので、より コンパクトに保存されるようになった。</li><li>ガベージコレクタは、スロットサイズが 5 から 12 に、32 から 1,024 バイトまでになり、1.5 MB を節約した。</li><li>小さなハッシュは 160 バイトの代わりに 64 バイトを占めることができる。</li></ul>
+<p>裏面もある。空で作成され、後で 8 要素で埋められたハッシュは、より大きな構造に変換されるため、以前の 160 バイトに対して 256 バイトを占めるようになった。Zhu はこれを、日常的なコードではまれな特殊なケースとして示している。さらに、JIT が有効な場合、フォークするウェブサーバー（Pitchfork、Unicorn、またはクラスターモードの Puma）は、プロセス間でより多くのメモリを共有する。</p>
+<h2>ガベージコレクタが各 Ractor にローカルになる</h2>
+<p>Ractor は、Ruby が複数のコアで並列にコードを実行するために使う仕組みで、ユニット間でデータが隔離される。4.0 までは、メモリのクリーンアップはそれらすべてを一度に停止していた。Ruby 4.1 では、各 Ractor が自分のスペースを独自のスレッドでクリーンアップし、グローバルな停止は本当に必要なときにのみ発生する。</p>
+<p>発表とともに公開されたテストは、各ワーカーに 20,000 件の JSON ドキュメントを生成し、パース用に配布する。Linux x86_64、16 論理 CPU、json 3.3.2、5 回の実行の中央値で行われた。時間は秒単位で、低いほうが良い。</p>
+<p>16 ワーカーでは、4.1 の Ractor は 4.0 のものより 8.6 倍高速になり、8 ワーカー以上では別々のプロセスを上回る。しかし、ワーカーが 1 つの場合は、以前よりわずかに遅いままである（0.46 に対して 0.49 秒）。`Ractor.new` はもう警告を表示しなくなったが、Ractor はまだ実験的である。</p>
+<h2>YJIT が Windows に登場、その他の変更</h2>
+<p>Microsoft Visual C++（mswin と呼ばれるバリアント）で Ruby をビルドする人は、x64 と arm64 で YJIT を使えるようになった。チームは両方のアーキテクチャ向けの公式バイナリも公開している。Windows 上の ZJIT は今のところない。64 ビットビルドでは、C 拡張が再コンパイルされていれば、文字列と配列が 2 GiB を超えられる。</p>
+<p>言語への追加には、`autoload_relative`、`Module#descendants`、`Dir.mkdir` によるネストしたフォルダの作成、文字列に対するビット演算がある。標準ライブラリは、将来の量子コンピュータに耐えるよう設計された<strong>ポスト量子暗号</strong>のサポートを広げる。たとえば RubyGems は、OpenSSL が許す場合に ML-DSA アルゴリズムでパッケージに署名する。これは、最近悪意あるパッケージの波に狙われたエコシステムにとって重要な一歩だ。最後に、`rdbg` デバッガには、コーディングエージェント向けに設計された 2 つのオプション、`--batch` と `--break` が加わる。</p>
+<h2>アップグレード前に確認すること</h2>
+<p>Ruby 4.1 は、既存のコードが当然のものと見なしていたかもしれないいくつかの動作を変更する。ステージング環境で、できれば Docker コンテナ内で隔離して、テストスイートを実行し、次の点を確認すること。</p>
+<ol><li>すべての正規表現がフリーズされ、`Symbol#to_s` はフリーズされた文字列を返すため、それらを変更していたコードはエラーを発生させる。</li><li>`prism`、`tsort`、`win32-registry` はバンドル gem になる。Bundler では Gemfile で宣言しなければならない。</li><li>`net-ftp` と `net-pop` はディストリビューションから外れ、rubygems.org からインストールされる。</li><li>`require "net/http"` はもう `resolv` を読み込まない。</li><li>`ObjectSpace._id2ref` は削除された。`ruby2_keywords` は非推奨で、Ruby 4.4 で消える。</li><li>Ractor は、別の Ractor が作成したクラスを変更できなくなる。</li></ol>
+  </article>
+  <nav class="r-foot">
+    <a href="https://pasqualepillitteri.it/en/news/47078/ruby-4-1-zjit-ready-for-production" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18625'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
