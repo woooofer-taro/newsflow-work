@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>どうしてもバイブコーディングをするなら、我々が見てみたいプロジェクト — 仕事まとめ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="r-wrap">
+  <nav class="r-nav"><a href="../index.html" class="back">← 一覧へ</a></nav>
+  <h1 class="r-title">どうしてもバイブコーディングをするなら、我々が見てみたいプロジェクト</h1>
+  <div class="r-orig">If you must vibe code, here are some projects we&#39;d like to see</div>
+  <div class="r-meta"><span class="site">The Register (Networks)</span><span>2026-12-26 21:00</span><span>報道</span></div>
+  <article class="r-body">
+<h2>「どうしてもバイブコーディングをするなら、私たちが見てみたいプロジェクトはこれだ」</h2>
+<p>ターボ充電されたLLM支援ソフトウェア開発という勇敢な新時代が到来し、新しいプロジェクトが雑草のように次々と生えてきている……そこで、私たちはいくつか種をまいておこうと考えた。</p>
+<p>The Reg FOSS デスクは生成AIの支持者ではないが、私たちの立場はますます孤立しているように感じられる。LLMで拡張された開発で可能になる奇跡について耳にし続けており、私たちが好印象を持ったプロジェクトもいくつか取り上げてきた。たとえば DR GEM の Linux への移植、復活した NextBSD、そしてクラシック MacOS の Platinum 風 Finder の巧みな再現などである。</p>
+<p>しかし、これらは一般的な法則に対する例外である。LLMが生成するソフトウェアの多くは、あまりにも独創性がなく、独自性に欠けていて、私たちはうんざりしている。まったく新しい Linux デスクトップ、たいていは Wayland ベースの環境で、タイル型や Mac 風であることが多い。ゼロから作られた自家製オペレーティングシステム、とりわけ POSIX 風のもの。（そもそも、後者はすでに数百もあった……それはほぼ標準的な学生の課題である。もちろん、それは GitHub 上にボットを訓練するためのコードが大量にあったということでもある。）</p>
+<p>私たちが感心するプロジェクトは、停滞した手書きのソフトウェアを復活させるもの、既存のツールを再現するもの、あるいは古いコードを意外なハードウェアやプラットフォームに持ち込むものである傾向がある。LLMが生成したコードが、人間が書いたコンポーネント同士をつなぐ場合や、プロジェクトが労力のかかる山場を越えて使えるものになる手助けをする場合には、私たちはそれほど抵抗を感じない。</p>
+<p>そこで、The Register のために書いてきた5年間を振り返り、いくつかの候補を選ぶことにした。まず、小さくて簡単な対象から始めよう。</p>
+<h3>デスクトップ改善計画</h3>
+<p>私たちは最近、Panel Profiles と呼ばれる、Xfce デスクトップの注目すべきあまり知られていない部分について書いた。この小さなアプリを使うと、わずか数クリックで Xfce デスクトップ全体のレイアウトを再構成できる。Windows の複数のバージョン、macOS、GNOME 2、GNOME Shell、Unity、Xubuntu の複数のバージョンなどの模倣に変えることができる。</p>
+<p>完全に唯一無二というわけではないが、これほど多用途なものを提供するデスクトップは他にない。Zorin OS には、Zorin Appearance という GNOME 向けの似たツールが含まれている。実際、有料の Zorin OS Pro のセールスポイントの一つは、デスクトップレイアウトの選択肢が広いことである。しかし Zorin Appearance は主に、Zorin が用意したプリインストール済みの GNOME 拡張機能の豊富なライブラリに依存している。GNOME 自体に欠けている、必要な設定可能性を提供しているのはこれらである。</p>
+<p>Xfce と同じくらい設定可能な主流の Linux デスクトップは、他に KDE Plasma だけだが、こちらは手間のかかる作業をユーザーに任せている。私たちが調べた限り、Panel-Profiles の KDE 版に相当するものはなく、あれば非常に便利だろう。Zorin OS が Zorin の拡張機能のおかげで GNOME に対してそれを実現できるなら、理論上は純粋な GNOME 版も可能なはずだが、必要な GNOME 拡張機能を自動的にインストールする必要もある。そのため、かなり複雑な作業になる。とはいえ、よくある使い方は、単に GNOME を少し Windows らしくしたい人たちだと私たちは推測しており、そのためには、特別な Flashback セッションをインストールして設定する GNOME-panel-profiles アプリのほうが、むしろ簡単かもしれない。</p>
+<p>私たちは2022年に Linux デスクトップの多様性の欠如を嘆いた。長らくメンテナンスされていない Linux デスクトップが復活するのを見るのは楽しいだろうと思う。</p>
+<p>元 Acorn Archimedes ユーザーとして、私たちは ROX Desktop がずっと好きだった。これは独特な RISC OS デスクトップを Linux 上で再現した、非常に高速なものである。ごく軽量な Linux ディストリビューションのいくつかは今も ROX-Filer を使っているが、アプレットや ROX-Session セッションマネージャーを含む、より広いデスクトップ環境は含まれていない。ROX は長年更新されておらず、いまだにとうに廃れた Python 2 に依存していると読んだことがある。開発者の Thomas Leonard は、クロスプラットフォームの 0install パッケージングシステムもデスクトップに組み込んだが、それがないほうが、そしてアプレットがネイティブパッケージとして提供されるほうが、よりすっきりして簡単になると私たちは考える。同じコードベースを Python 3 を使うように近代化し、0install を外したものは、たちまち私たちのお気に入りのデスクトップの一つになるだろう。</p>
+<p>あなたが生きようが死のうが気にしない大きなデスクトッププロジェクトのツールに依存することは、ニッチなデスクトップにとって問題になりうる。私たちは1月に、Mint が Cinnamon で GNOME コンポーネントを使う際の問題について書き、その記事で、それ以前の同様の事例へのリンクを張った。Cinnamon だけではない。Xfce と MATE はどちらも Gtk2 から Gtk3 への長い移行過程を経たが、いまや GNOME チームは Gtk4 に移り、Gtk5 を議論している。私たちの最新の Mint 関連記事では、Gtk2 ベースの LXDE の Qt ベースの後継である LXQt が、Plasma が X11 サポートを打ち切ったことで、KDE Plasma から継承したライブラリで抱えている問題についても論じた。</p>
+<p>Gtk も Qt も使わず、したがってこれらの問題を回避しているデスクトップもある。EDE Desktop は小さくて高速で、代わりに FLTK ツールキットを使っている。13年を経て、FLTK バージョン1.4は2024年に登場した。開発は続き、FLTK は現在、今年4月にリリースされた1.4.5まで進み、バージョン1.5が開発中である。現代の軽量ディストリビューション向けに更新された新しい EDE は、素晴らしい選択肢になるだろう。それは LXDE や LXQt よりもさらに小さかった。</p>
+<p>もう一つは XPde で、Borland の Delphi-for-Linux である Kylix だけで実装された Windows XP 風デスクトップである。このテーマについては、ロシアドメインの単一のウェブページ以外、今日ほとんど何も残っていない。FreePascal とその Lazarus IDE は健在で、活発に開発されている。Lazarus は最近、新しい動的パッケージのサポートを獲得し、Lazarus 5 も近づいている。XPde を Kylix から Lazarus に移植し、現代の Linux で動かすことは、いくらかのトークンを使う妥当な方法だろう。</p>
+<p>2023年に、私たちは GNUstep ベースの GSDE をかなり気に入ったが、Debian 13 でコンパイルして動かすのは厄介だと分かった。誰かがボットを使って Debian や Devuan 上の GSDE のパッケージ化と設定を手伝えれば、興味深いプロジェクトになるだろう……ただし公平に言えば、これは進行中の、LLM支援による Gershwin デスクトップの目標とかなり似ている。</p>
+<p>Amiga ファンは非常に熱心な人々である。古い Amiga ゲームを動かすことを目的とした Linux ディストリビューションが少なくとも2つある。Commodore OS と PiMiga である。完全に FOSS の AmigaOS 再現である AROS もあり、近年ではブート可能な USB キーと、AI支援による Raspberry Pi 版が登場した。AROS には、Amiga Workbench 風のデスクトップが3つ用意されている。Wanderer、Scalos、Magellan である。AROS に加えて、MorphOS という別の AmigaOS 互換品もあり、すべてが FOSS というわけではないが、その Ambient デスクトップは FOSS である。</p>
+<p>Linux 向けのネイティブな Amiga Workbench 風デスクトップは、非常に楽しいものになると私たちは考える。理想的には、既存の AmigaOS 風ウィンドウマネージャー AmiWM を使えるだろう。</p>
+<h3>古いカーネル、新しい芸</h3>
+<p>1970年代にウォータールー大学で Concurrent Euclid で書かれた、Unix 互換 OS の TUNIS のソースコードが残っているかどうかは分からない……しかし、より最近では、Modula-2 で書かれた、米国国防総省が資金を出した Unix 互換 OS の KSOS が再び現れた。GCC は現在 Modula-2 をコンパイルできる。KSOS が復活するのを見るのは魅力的だろう。それは自己ホスト型になったことがなく、他のマシン上の本物の Unix で構築されていたので、それが明白な拡張になる。骨董品の OS が対象とすべき実ハードウェアはあまりにも多いため、x86-64 向けに復活した OpenVMS のように、実機の寄せ集めではなく、明確に定義された一つの仮想ハードウェアプラットフォームを対象にするのが最も安全な選択肢だろう。私たちが予見する一つの困難は、大手クラウドボットの訓練コーパスにはおそらく Modula-2 が大量にはないため、より一般的な言語ほど効果的に吐き出せないかもしれないことである。</p>
+<p>あるいは、メニーコア CPU が20世紀よりも一般的になった今、故 Dr Tim King の、クラスタ規模の Unix 風 Transputer OS である Helios/NG を復活させてはどうだろうか。私たちはすでにこれを提案していた――2021年、ChatGPT が存在する前のことである。</p>
+<h3>Symbian にもう一度チャンスを</h3>
+<p>Modula-2 が無名すぎるなら、代わりに C++ のプロジェクトはどうだろう？</p>
+  </article>
+  <nav class="r-foot">
+    <a href="https://www.theregister.com/ai-and-ml/2026/12/26/an-amiga-workbench-like-desktop-for-linux-would-be-great-fun-and-other-cool-llm-ideas/5308528" target="_blank" rel="noopener">原文を読む →</a>
+    <a href="../index.html" class="back">← 一覧へ</a>
+  </nav>
+</main>
+<script>
+// 直接開かれても既読に（一覧と同じ localStorage）。一覧から来たなら戻る＝読んでいた場所に戻る
+try { const k = 'nfw-read', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add('18633'); localStorage.setItem(k, JSON.stringify([...s].slice(-3000))); } catch (e) {}
+document.querySelectorAll('a.back').forEach((el) => el.addEventListener('click', (e) => {
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+  } catch (err) {}
+}));
+</script>
+</body>
+</html>
